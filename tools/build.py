@@ -11,7 +11,7 @@ Crea o actualiza, en la raíz del repo:
   sitemap.xml, robots.txt
 Necesita Pillow (pip install pillow). Las fotos grandes tienen que estar en fotos/<id>.jpg.
 """
-import base64, datetime, html, json, re, shutil, sys, unicodedata
+import base64, datetime, hashlib, html, json, re, shutil, sys, unicodedata
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -169,6 +169,11 @@ COLAB_HTML = '''<section class="colab" id="colab"><div class="wrap"><div class="
 COLAB_HTML_FICHA = COLAB_HTML.replace('Colabora <span>conmigo</span>', 'Colabora conmigo')
 
 
+def ver(name):
+    # versión del fichero en la URL, para que el móvil no use una copia vieja guardada
+    return '/assets/' + name + '?v=' + hashlib.sha1((ROOT / 'assets' / name).read_bytes()).hexdigest()[:8]
+
+
 def head_common(title, title_en, desc, url, image, image_alt, ld):
     return f'''<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -193,8 +198,8 @@ def head_common(title, title_en, desc, url, image, image_alt, ld):
 <noscript><link rel="stylesheet" href="{FONTS}"></noscript>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')}</script>
 <script data-goatcounter="https://fitnessdpr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="/assets/i18n.js" defer></script>
-<script src="/assets/site.js" defer></script>'''
+<script src="{ver('i18n.js')}" defer></script>
+<script src="{ver('site.js')}" defer></script>'''
 
 
 def main():
@@ -404,7 +409,7 @@ def write_ficha(p, pub, slugs, cdir, wordmark, socials, dm, email, has_thumb):
     page = f'''<!doctype html>
 <html lang="es" data-title-es="{E(title)}" data-title-en="{E(title_en)}"><head>
 {head_common(title, title_en, meta_desc, url, img, f'{who} · {tipo}', ld)}
-<link rel="stylesheet" href="/assets/ficha.css">
+<link rel="stylesheet" href="{ver('ficha.css')}">
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/">{logo}</a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
