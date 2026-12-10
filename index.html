@@ -328,6 +328,30 @@ button.social{cursor:pointer}
 dl.facts dt{font-size:13px}
 dl.facts dd{font-size:16px}
 .sports{flex-wrap:wrap}
+/* ordenador: la misma cabecera compacta que en el móvil */
+@media (min-width:601px){
+  .hero{padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:16px}
+  .brandrow .avatar{width:88px;height:88px}
+  .wordmark{max-width:340px}
+  .hero p{margin-top:8px}
+  .board{margin-top:14px}
+  .board div{padding:8px 14px;display:flex;align-items:center;gap:10px}
+  .board b{font-size:28px;flex:none}
+  .board b small{font-size:14px!important}
+  .board span{font-size:11px;margin-top:0;line-height:1.2}
+  #v-list .sec-h{display:none}
+  main.wrap{padding-top:16px}
+  .summary .lead{display:none}
+  .ftoggle{display:block;width:100%;margin:0 0 12px;font:600 15px var(--body);padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;text-align:left}
+  .ftoggle::after{content:"▾";float:right}
+  #v-list.showf .ftoggle::after{content:"▴"}
+  #v-list:not(.showf) .summary,#v-list:not(.showf) .filters{display:none}
+  .sheets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .sheet{flex:none;padding:6px 14px;border-radius:999px;display:flex;align-items:baseline;gap:6px}
+  .sheet .y{font-size:17px;white-space:nowrap}
+  .sheet .c{font-size:13px}
+  .sheet .c .w{display:none}
+}
 @media (max-width:600px){
   .sheets{flex-wrap:wrap;overflow:visible;margin:0 0 10px;padding:0;gap:6px}
   .sports{flex-wrap:wrap;overflow:visible;margin:0 0 10px;padding:0}
