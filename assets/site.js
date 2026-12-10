@@ -62,10 +62,10 @@ async function story(p, fmt) {
     const g = ctx.createRadialGradient(W * .85, 0, 50, W * .85, 0, H * .9);
     g.addColorStop(0, '#1d2a0c'); g.addColorStop(.6, '#121518'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     // logo
-    try { const lg = await load('/assets/wordmark.webp'); const lw = lg.width * L.logoH / lg.height; ctx.drawImage(lg, (W - lw) / 2, L.logoY, lw, L.logoH); } catch (e) {}
+    try { const lg = await load((window.FDPR_LOGO && FDPR_LOGO()) || '/assets/wordmark.webp'); const lw = lg.width * L.logoH / lg.height; ctx.drawImage(lg, (W - lw) / 2, L.logoY, lw, L.logoH); } catch (e) {}
     // fotos
     const ids = (p.fotos || []).slice(0, 2), imgs = [];
-    for (const id of ids) { try { imgs.push(await load('/fotos/' + encodeURIComponent(id) + '.jpg')); } catch (e) {} }
+    for (const id of ids) { try { imgs.push(await load(window.FDPR_PHOTO ? FDPR_PHOTO(id) : '/fotos/' + encodeURIComponent(id) + '.jpg')); } catch (e) {} }
     const top = L.top, ph = L.ph, one = post ? 580 : 780;
     const boxes = imgs.length >= 2 ? [[40, top, 490, ph], [550, top, 490, ph]] : imgs.length ? [[(W - one) / 2, top, one, ph]] : [];
     let bottom = boxes.length ? 0 : L.top + L.ph;
@@ -99,7 +99,9 @@ async function story(p, fmt) {
     const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .9));
     const name = 'fitnessdpr-' + (post ? 'post-' : '') + (String(p.jugador || p.equipo || 'story').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'story') + '.jpg';
     const file = new File([blob], name, {type: 'image/jpeg'});
-    if (navigator.canShare && navigator.canShare({files: [file]})) {
+    if (window.FDPR_SAVE && await window.FDPR_SAVE(blob, name)) {
+      // la vitrina de Claude guarda o comparte la imagen a su manera
+    } else if (navigator.canShare && navigator.canShare({files: [file]})) {
       try { await navigator.share({files: [file]}); } catch (e) {}
     } else {
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
