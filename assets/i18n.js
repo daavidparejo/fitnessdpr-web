@@ -112,7 +112,7 @@ function toggle() {
   b.id = 'fdpr-lang'; b.type = 'button';
   b.textContent = lang === 'en' ? 'ES' : 'EN';
   b.setAttribute('aria-label', lang === 'en' ? 'Ver en español' : 'View in English');
-  b.onclick = () => { try { localStorage.setItem(KEY, lang === 'en' ? 'es' : 'en'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.href); };
+  b.onclick = () => { try { localStorage.setItem(KEY, lang === 'en' ? 'es' : 'en'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(history.state, '', u.href); location.reload(); };
   const slot = document.getElementById('lang-slot');
   (slot || document.body).appendChild(b);
   if (slot) b.className = 'in-slot';
