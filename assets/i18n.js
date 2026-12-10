@@ -51,16 +51,17 @@ const D = {
   '▶ Mira de qué va el reto en Instagram': '▶ Watch what the challenge is about on Instagram', 'equipos conseguidos': 'teams collected',
   // colabora
   'Colabora conmigo': 'Work with me',
-  '¿Eres un club, un jugador, un medio o coleccionista?': 'Are you a club, a player, the media or a collector?',
-  'Cuento la historia de cada camiseta usada en partido en Instagram, TikTok y YouTube. Si tienes una camiseta para el Reto 26/27, quieres que haga contenido sobre tu club o te apetece una entrevista o un intercambio, escríbeme.':
-    'I tell the story behind every match-worn shirt on Instagram, TikTok and YouTube. If you have a shirt for the 26/27 Challenge, want content about your club, or fancy an interview or a swap, get in touch.',
+  '¿Tienes una idea? Escríbeme y la hacemos juntos.': 'Got an idea? Message me and let’s make it happen.',
+  'Si eres un club, una marca, un jugador, un medio o un coleccionista y te apetece hacer algo conmigo, escríbeme. Me encanta colaborar con gente que vive el fútbol y las camisetas tanto como yo.':
+    'If you are a club, a brand, a player, the media or a collector and fancy doing something with me, get in touch. I love working with people who live football and shirts as much as I do.',
+  'Camisetas y cuadros': 'Shirts and frames', 'Contenido para redes': 'Social media content', 'Marcas y clubes': 'Brands and clubs',
   '💬 Escríbeme por Instagram': '💬 Message me on Instagram', '✉ Enviar un email': '✉ Send an email',
   'Contenido sobre tu club': 'Content about your club', 'Camisetas para el reto': 'Shirts for the challenge',
   'Entrevistas e intercambios': 'Interviews and swaps',
 };
 const COUNTRY = {'España':'Spain','Bélgica':'Belgium','Egipto':'Egypt','Perú':'Peru','Estados Unidos':'United States','Reino Unido':'United Kingdom',
   'Francia':'France','Italia':'Italy','Alemania':'Germany','Países Bajos':'Netherlands','Brasil':'Brazil','México':'Mexico','Marruecos':'Morocco',
-  'Suiza':'Switzerland','Turquía':'Turkey','Grecia':'Greece','Arabia Saudí':'Saudi Arabia','Emiratos Árabes':'UAE','Catar':'Qatar','Japón':'Japan',
+  'Suiza':'Switzerland','Cabo Verde':'Cape Verde','Colombia':'Colombia','Austria':'Austria','Turquía':'Turkey','Grecia':'Greece','Arabia Saudí':'Saudi Arabia','Emiratos Árabes':'UAE','Catar':'Qatar','Japón':'Japan',
   'Canadá':'Canada','Irlanda':'Ireland','Dinamarca':'Denmark','Suecia':'Sweden','Noruega':'Norway','Polonia':'Poland','Chequia':'Czechia',
   'Croacia':'Croatia','Serbia':'Serbia','Rumanía':'Romania','Ucrania':'Ukraine','Rusia':'Russia','Sudáfrica':'South Africa','Costa de Marfil':'Ivory Coast',
   'Argelia':'Algeria','Túnez':'Tunisia','Corea del Sur':'South Korea'};

@@ -130,6 +130,9 @@ EXTRA_CSS = r'''
 #fdpr-menu b{font-size:16px;font-weight:700}
 #fdpr-menu span{font-size:13px;color:#a6adb3}
 .ftoggle{display:none}
+footer{text-align:center}
+footer .socials{justify-content:center}
+@media (max-width:600px){footer .socials{display:grid;grid-template-columns:1fr 1fr;gap:8px}footer .socials .social{justify-content:center}footer .socials .social:first-child{grid-column:1/-1;justify-self:center}}
 .dha{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .dha .btn{padding:8px 12px}
 @media (max-width:600px){.dh{flex-wrap:wrap}.dh h2{flex-basis:100%;font-size:24px}.dha{width:100%}.dha .btn{flex:1 1 auto}}
@@ -192,10 +195,23 @@ dl.facts dd{font-size:16px}
 }
 '''
 
+# código ISO numérico ("C" + código) o provincia INE (2 cifras), clave = equipo normalizado
+EXTRA_COUNTRY = {"132": "Cabo Verde"}
+EXTRA_TEAM_GEO = {
+    "cabo verde": "C132", "hellas verona": "C380",
+    "barca vs leverkusen": "08", "barca vs valencia": "08", "lleida": "25", "sevilla": "41",
+    "malaga": "29", "madrid": "28", "bilbao": "48", "tenerife": "38",
+    "deportivo de la coruna": "15", "espana": "C724", "laliga": "C724",
+    "galatasaray": "C792", "sparta praga": "C203", "panathinaikos": "C300", "oporto": "C620",
+    "ajax": "C528", "holanda": "C528", "england": "C826", "chelsea": "C826",
+    "manchester": "C826", "tottenham": "C826", "sampdoria": "C380", "inter de milan": "C380",
+    "milan": "C380", "napoli": "C380", "roma": "C380", "osterreich": "C040",
+    "river vs boca": "C032", "colombia": "C170",
+}
+
 COLAB_HTML = '''<section class="colab" id="colab"><div class="wrap"><div class="colab-in">
-  <div><h2>Colabora <span>conmigo</span></h2><p class="q">¿Eres un club, un jugador, un medio o coleccionista?</p>
-  <p>Cuento la historia de cada camiseta usada en partido en Instagram, TikTok y YouTube. Si tienes una camiseta para el Reto 26/27, quieres que haga contenido sobre tu club o te apetece una entrevista o un intercambio, escríbeme.</p>
-  <ul><li>Contenido sobre tu club</li><li>Camisetas para el reto</li><li>Entrevistas e intercambios</li></ul></div>
+  <div><h2>Colabora <span>conmigo</span></h2><p class="q">¿Tienes una idea? Escríbeme y la hacemos juntos.</p>
+  <ul><li>Camisetas y cuadros</li><li>Contenido para redes</li><li>Marcas y clubes</li><li>Entrevistas e intercambios</li></ul></div>
   <div class="colab-btns"><a class="btn primary" href="__DM__" target="_blank" rel="noopener">💬 Escríbeme por Instagram</a><a class="btn" href="mailto:__EMAIL__?subject=Colaboraci%C3%B3n%20con%20FitnessDPR" target="_blank" rel="noopener">✉ Enviar un email</a></div>
 </div></div></section>'''
 # en la ficha "Colabora conmigo" es una sola palabra traducible
@@ -282,6 +298,11 @@ def main():
     has_thumb = lambda fid: (tdir / f'{fid}.jpg').exists()
 
     # ---- cambios en el código de la vitrina ----
+    # países de equipos que la vitrina no conoce (tienda y bufandas), por nombre de equipo
+    code = patch(code, "const PROV = Object.fromEntries(",
+                 "Object.assign(COUNTRY, " + json.dumps(EXTRA_COUNTRY, ensure_ascii=False) + ");\n"
+                 "for (const [k, v] of Object.entries(" + json.dumps(EXTRA_TEAM_GEO, ensure_ascii=False) + ")) if (!TEAM_GEO[k]) TEAM_GEO[k] = v;\n"
+                 "const PROV = Object.fromEntries(", 'países extra')
     code = patch(code, r"const blob = id => [^\n]*;",
                  "const blob = id => '/fotos/' + encodeURIComponent(id) + '.jpg';\n"
                  "const thumb = id => '/thumbs/' + encodeURIComponent(id) + '.jpg';\n"
