@@ -124,6 +124,11 @@ def patch(code, old, new, what, regex=False):
 
 
 EXTRA_CSS = r'''
+#fdpr-menu{position:absolute;z-index:1001;width:220px;background:#191c1f;color:#f4f5f3;border:1px solid #2e3337;border-radius:12px;padding:6px;box-shadow:0 12px 36px rgba(0,0,0,.35);display:grid;gap:4px}
+#fdpr-menu button{all:unset;cursor:pointer;display:grid;gap:2px;padding:10px 12px;border-radius:8px;font-family:Inter,system-ui,sans-serif}
+#fdpr-menu button:hover,#fdpr-menu button:focus-visible{background:#2a3036}
+#fdpr-menu b{font-size:16px;font-weight:700}
+#fdpr-menu span{font-size:13px;color:#a6adb3}
 .dha{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .dha .btn{padding:8px 12px}
 @media (max-width:600px){.dh{flex-wrap:wrap}.dh h2{flex-basis:100%;font-size:24px}.dha{width:100%}.dha .btn{flex:1 1 auto}}
@@ -263,13 +268,12 @@ def main():
     code = patch(code, '<div class="dh"><h2>${esc(p.jugador || p.equipo)}</h2><button class="btn" data-close>Cerrar</button></div><div class="db">',
                  '<div class="dh"><h2>${esc(p.jugador || p.equipo)}</h2><div class="dha">'
                  '${SLUGS[p.id] ? \'<button class="btn" id="d-share">Compartir</button>\' : \'\'}'
-                 '${f.length ? \'<button class="btn primary" id="d-story">Subir a story</button><button class="btn primary" id="d-post">Subir a post</button>\' : \'\'}'
+                 '${f.length ? \'<button class="btn primary" id="d-story" aria-haspopup="menu">Subir a Instagram ▾</button>\' : \'\'}'
                  '<button class="btn" data-close>Cerrar</button></div></div><div class="db">',
                  'botones de la ficha')
     code = patch(code, "  dlg.showModal();\n}\n\n/* ---------- edición",
                  """  if ($('#d-share')) $('#d-share').onclick = () => window.FDPR && FDPR.share({...p, tipo: tipoLbl(p.tipo)}, SITE + '/camiseta/' + SLUGS[p.id] + '/');
-  if ($('#d-story')) $('#d-story').onclick = () => window.FDPR && FDPR.story({...p, tipo: tipoLbl(p.tipo)});
-  if ($('#d-post')) $('#d-post').onclick = () => window.FDPR && FDPR.post({...p, tipo: tipoLbl(p.tipo)});
+  if ($('#d-story')) $('#d-story').onclick = e => window.FDPR && FDPR.igMenu(e.currentTarget, {...p, tipo: tipoLbl(p.tipo)});
   dlg.showModal();
   fichaPush(p);
 }
@@ -414,7 +418,7 @@ def write_ficha(p, pub, slugs, cdir, wordmark, socials, dm, email, has_thumb):
 <header class="top"><div class="wrap"><a class="logo" href="/">{logo}</a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#{tab}">{E(tab_lbl)}</a><span>›</span><b>{E(who)}</b></nav>
-<div class="actions top-actions"><button class="btn" id="share" type="button">Compartir</button>{'<button class="btn primary" id="story" type="button">Subir a story</button><button class="btn primary" id="post" type="button">Subir a post</button>' if fotos else ''}</div>
+<div class="actions top-actions"><button class="btn" id="share" type="button">Compartir</button>{'<button class="btn primary" id="story" type="button" aria-haspopup="menu">Subir a Instagram ▾</button>' if fotos else ''}</div>
 <article class="ficha">
   <div class="media">{gal}</div>
   <div class="info">
@@ -432,7 +436,7 @@ def write_ficha(p, pub, slugs, cdir, wordmark, socials, dm, email, has_thumb):
 <script>
 (() => {{ const P = {piece_js}, URL_ = {json.dumps(url)};
   const go = (id, f) => {{ const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); }};
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); }})();
+  go('share', () => FDPR.share(P, URL_)); const ig = document.getElementById('story'); if (ig) ig.onclick = () => window.FDPR && FDPR.igMenu(ig, P); }})();
 </script>
 </body></html>
 '''

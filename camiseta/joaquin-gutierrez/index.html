@@ -23,14 +23,14 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FitnessDPR", "item": "https://fitnessdpr.com/"}, {"@type": "ListItem", "position": 2, "name": "Colección", "item": "https://fitnessdpr.com/#coleccion"}, {"@type": "ListItem", "position": 3, "name": "Joaquín Gutiérrez", "item": "https://fitnessdpr.com/camiseta/joaquin-gutierrez/"}]}</script>
 <script data-goatcounter="https://fitnessdpr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="/assets/i18n.js?v=bf27b40b" defer></script>
-<script src="/assets/site.js?v=362749a5" defer></script>
-<link rel="stylesheet" href="/assets/ficha.css?v=b6e57321">
+<script src="/assets/i18n.js?v=5ab4b7ae" defer></script>
+<script src="/assets/site.js?v=3ef939b4" defer></script>
+<link rel="stylesheet" href="/assets/ficha.css?v=5198d788">
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#coleccion">Colección</a><span>›</span><b>Joaquín Gutiérrez</b></nav>
-<div class="actions top-actions"><button class="btn" id="share" type="button">Compartir</button><button class="btn primary" id="story" type="button">Subir a story</button><button class="btn primary" id="post" type="button">Subir a post</button></div>
+<div class="actions top-actions"><button class="btn" id="share" type="button">Compartir</button><button class="btn primary" id="story" type="button" aria-haspopup="menu">Subir a Instagram ▾</button></div>
 <article class="ficha">
   <div class="media"><div class="gal" id="gal"><figure><img src="/fotos/b748a35506069c872aee933edd77c3ad.jpg" alt="Joaquín Gutiérrez · Camiseta de partido · foto 1" decoding="async"><span class="wm" aria-hidden="true">@fitnessdpr</span></figure><figure><img src="/fotos/b20c3785e9ff0a7f4a34fe64e29519b1.jpg" alt="Joaquín Gutiérrez · Camiseta de partido · foto 2" loading="lazy" decoding="async"><span class="wm" aria-hidden="true">@fitnessdpr</span></figure></div><p class="galhint">2 fotos · desliza</p></div>
   <div class="info">
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": "Joaquín Gutiérrez", "equipo": "Melistar FS", "partido": "Sala 5 - Melistar FS", "competicion": "2ª division futsal", "seccion": "Otros deportes", "fecha": "2026-02-28", "temporada": "2025/2026", "fotos": ["b748a35506069c872aee933edd77c3ad", "b20c3785e9ff0a7f4a34fe64e29519b1"], "tipo": "Camiseta de partido"}, URL_ = "https://fitnessdpr.com/camiseta/joaquin-gutierrez/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
+  go('share', () => FDPR.share(P, URL_)); const ig = document.getElementById('story'); if (ig) ig.onclick = () => window.FDPR && FDPR.igMenu(ig, P); })();
 </script>
 </body></html>

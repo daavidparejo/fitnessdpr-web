@@ -89,7 +89,7 @@ async function story(p, fmt) {
     if (L.url) { ctx.fillStyle = '#a6adb3'; ctx.font = `500 34px ${B}`; ctx.fillText('fitnessdpr.com', W / 2, H - 70); }
 
     const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .9));
-    const name = 'fitnessdpr-' + (post ? 'post-' : '') + (norm(p.jugador || p.equipo || 'story').replace(/[^a-z0-9]+/g, '-') || 'story') + '.jpg';
+    const name = 'fitnessdpr-' + (post ? 'post-' : '') + (String(p.jugador || p.equipo || 'story').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'story') + '.jpg';
     const file = new File([blob], name, {type: 'image/jpeg'});
     if (navigator.canShare && navigator.canShare({files: [file]})) {
       try { await navigator.share({files: [file]}); } catch (e) {}
@@ -102,5 +102,23 @@ async function story(p, fmt) {
   finally { if (btn && btn.tagName === 'BUTTON') btn.disabled = false; }
 }
 
-window.FDPR = {SITE, share, story, post: p => story(p, 'post'), toast, _division: division, _fecha: fecha};
+/* ---- botón único "Subir a Instagram" con desplegable Story / Post ---- */
+function igMenu(btn, p) {
+  const old = document.getElementById('fdpr-menu');
+  if (old) { old.remove(); if (old.dataset.for === btn.id) return; }
+  const m = document.createElement('div');
+  m.id = 'fdpr-menu'; m.dataset.for = btn.id; m.setAttribute('role', 'menu');
+  const opt = (fmt, t, d) => `<button type="button" role="menuitem" data-f="${fmt}"><b>${t}</b><span>${d}</span></button>`;
+  m.innerHTML = en()
+    ? opt('story', 'Story', 'Vertical 9:16') + opt('post', 'Post', 'Feed 4:5')
+    : opt('story', 'Story', 'Vertical 9:16') + opt('post', 'Post', 'Para el feed, 4:5');
+  (btn.closest('dialog') || document.body).appendChild(m);
+  const r = btn.getBoundingClientRect(), host = m.parentElement === document.body ? {left: -scrollX, top: -scrollY} : m.parentElement.getBoundingClientRect();
+  m.style.left = Math.max(8, Math.min(r.left - host.left, (m.parentElement.clientWidth || innerWidth) - 228)) + 'px';
+  m.style.top = (r.bottom - host.top + 6 + (m.parentElement === document.body ? 0 : m.parentElement.scrollTop)) + 'px';
+  m.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { m.remove(); story(p, b.dataset.f); });
+  setTimeout(() => document.addEventListener('click', function off(e) { if (!m.contains(e.target)) { m.remove(); document.removeEventListener('click', off, true); } }, true));
+}
+
+window.FDPR = {SITE, share, story, igMenu, post: p => story(p, 'post'), toast, _division: division, _fecha: fecha};
 })();

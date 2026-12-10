@@ -42,7 +42,7 @@ const D = {
   // ficha
   'Cerrar': 'Close', 'Anterior': 'Previous', 'Siguiente': 'Next', 'desliza': 'swipe', 'Jugador': 'Player', 'Tipo': 'Type',
   'Partido': 'Match', 'Fecha': 'Date', 'Resultado': 'Result', 'Detalles': 'Details', 'Compartir': 'Share',
-  'Subir a story': 'Share to story', 'Subir a post': 'Share as post', 'Compartir enlace': 'Share link', 'Ver toda la colección': 'See the whole collection', 'Más del mismo equipo': 'More from this team',
+  'Subir a story': 'Share to story', 'Subir a Instagram ▾': 'Share to Instagram ▾', 'Para el feed, 4:5': 'Feed 4:5', 'Subir a post': 'Share as post', 'Compartir enlace': 'Share link', 'Ver toda la colección': 'See the whole collection', 'Más del mismo equipo': 'More from this team',
   'Más de la colección': 'More from the collection', 'Inicio': 'Home', 'Copiar enlace': 'Copy link',
   // mapa y reto
   'Mapa de la colección': 'Collection map', 'Toca un país o una provincia para ver sus piezas': 'Tap a country or province to see its pieces',
