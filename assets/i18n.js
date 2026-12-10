@@ -1,0 +1,138 @@
+/* FitnessDPR: versión en inglés. Traduce los textos fijos de la página al vuelo.
+   Los nombres de jugadores, equipos y competiciones no se tocan. */
+(() => {
+const KEY = 'fdpr-lang';
+const q = new URLSearchParams(location.search).get('lang');
+if (q === 'en' || q === 'es') try { localStorage.setItem(KEY, q); } catch (e) {}
+let lang = 'es';
+try { lang = localStorage.getItem(KEY) || ''; } catch (e) {}
+if (lang !== 'en') lang = 'es'; // siempre en español salvo que se elija inglés
+
+const D = {
+  // pestañas y cabecera
+  'Colección': 'Collection', 'Bufandas': 'Scarves', 'De tienda': 'Retail', 'Mapa': 'Map', 'Reto 26/27': 'Challenge 26/27',
+  'Camisetas usadas': 'Worn shirts', 'Botas y accesorios': 'Boots & accessories',
+  '▶ De qué va el reto': '▶ What the challenge is about', 'Entrevistas': 'Interviews', 'Contacto': 'Contact',
+  'Escríbeme': 'Message me', 'por Instagram': 'on Instagram', 'Email': 'Email', '🤝 Colabora': '🤝 Work with me',
+  'Colección personal de camisetas usadas en partido por los propios jugadores. Botas, guantes, bufandas, etc.\nTodo desde Noviembre de 2025':
+    'Personal collection of shirts worn in matches by the players themselves. Boots, gloves, scarves and more.\nAll since November 2025',
+  // hojas y filtros
+  'Todo': 'All', 'Todas': 'All', 'Todos': 'All', 'pieza': 'piece', 'piezas': 'pieces',
+  'Femenino': 'Women', 'Selecciones y otros países': 'National teams & other countries', 'Otros': 'Other',
+  'Otros (fútbol base y regional)': 'Youth & regional football', 'Otros deportes': 'Other sports', 'Selecciones': 'National teams',
+  'Fútbol': 'Football', 'Fútbol sala': 'Futsal', 'Vóley': 'Volleyball', 'Básquet': 'Basketball',
+  'Elige una categoría y filtra por temporada, equipo o tipo': 'Pick a category and filter by season, team or type',
+  'Camisetas de tienda': 'Retail shirts', 'Bufandas de clubes, selecciones y partidos': 'Club, national team and match scarves',
+  'Camisetas de tienda, aparte de las usadas en partido': 'Retail shirts, kept apart from the match-worn ones',
+  'Todas las competiciones': 'All competitions', 'Todos los países': 'All countries', 'Países': 'Countries',
+  'Provincias de España': 'Provinces of Spain', 'Todas las temporadas': 'All seasons', 'Sin temporada': 'No season',
+  'Todos los equipos': 'All teams', 'Quitar': 'Remove', 'Ver todas': 'Show all', 'Toda la colección': 'Whole collection',
+  'No hay piezas con estos filtros.': 'No pieces match these filters.', 'Oculta': 'Hidden',
+  'Buscar jugador, equipo, partido…': 'Search player, team, match…', 'Buscar': 'Search', 'Temporada': 'Season', 'Equipo': 'Team',
+  'Competición': 'Competition', 'País o provincia': 'Country or province', 'Secciones': 'Sections',
+  // tipos
+  'Camiseta de partido': 'Match shirt', 'Camiseta de entreno': 'Training shirt', 'Pantalón': 'Shorts', 'Botas': 'Boots',
+  'Zapatillas': 'Trainers', 'Guantes': 'Gloves', 'Espinilleras': 'Shin pads', 'Tarjeta': 'Card', 'Camiseta de árbitro': 'Referee shirt',
+  'Camiseta (edición especial)': 'Shirt (special edition)', 'Bufanda': 'Scarf', 'Camiseta de tienda': 'Retail shirt',
+  'Camiseta de tienda (réplica)': 'Retail shirt (replica)', 'Otro': 'Other',
+  'camiseta de partido': 'match shirt', 'camisetas de partido': 'match shirts', 'camiseta de entreno': 'training shirt',
+  'camisetas de entreno': 'training shirts', 'tarjeta': 'card', 'tarjetas': 'cards', 'pantalón': 'shorts', 'pantalones': 'shorts',
+  'botas': 'boots', 'guantes': 'gloves', 'espinilleras': 'shin pads', 'bufanda': 'scarf', 'bufandas': 'scarves',
+  'de tienda': 'retail', 'otra': 'other', 'otras': 'other',
+  // ficha
+  'Cerrar': 'Close', 'Anterior': 'Previous', 'Siguiente': 'Next', 'desliza': 'swipe', 'Jugador': 'Player', 'Tipo': 'Type',
+  'Partido': 'Match', 'Fecha': 'Date', 'Resultado': 'Result', 'Detalles': 'Details', 'Compartir': 'Share',
+  'Subir a story': 'Share to story', 'Compartir en Instagram': 'Share on Instagram', '🔍 Buscar y filtrar': '🔍 Search and filter', 'Subir a Instagram ▾': 'Share to Instagram ▾', 'Para el feed, 4:5': 'Feed 4:5', 'Subir a post': 'Share as post', 'Compartir enlace': 'Share link', 'Ver toda la colección': 'See the whole collection', 'Más del mismo equipo': 'More from this team',
+  'Más de la colección': 'More from the collection', 'Inicio': 'Home', 'Copiar enlace': 'Copy link',
+  // mapa y reto
+  'Mapa de la colección': 'Collection map', 'Toca un país o una provincia para ver sus piezas': 'Tap a country or province to see its pieces',
+  'El mundo': 'The world',
+  'Una camiseta usada de cada equipo de LaLiga, LaLiga 2, 1ª, 2ª y 3ª RFEF': 'One worn shirt from every team in LaLiga, LaLiga 2 and the 1st, 2nd and 3rd RFEF',
+  '▶ Mira de qué va el reto en Instagram': '▶ Watch what the challenge is about on Instagram', 'equipos conseguidos': 'teams collected',
+  // colabora
+  'Colabora conmigo': 'Work with me',
+  '¿Tienes una idea? Escríbeme y la hacemos juntos.': 'Got an idea? Message me and let’s make it happen.',
+  'Si eres un club, una marca, un jugador, un medio o un coleccionista y te apetece hacer algo conmigo, escríbeme. Me encanta colaborar con gente que vive el fútbol y las camisetas tanto como yo.':
+    'If you are a club, a brand, a player, the media or a collector and fancy doing something with me, get in touch. I love working with people who live football and shirts as much as I do.',
+  'Camisetas y cuadros': 'Shirts and frames', 'Contenido para redes': 'Social media content', 'Marcas y clubes': 'Brands and clubs',
+  '💬 Escríbeme por Instagram': '💬 Message me on Instagram', '✉ Enviar un email': '✉ Send an email',
+  'Contenido sobre tu club': 'Content about your club', 'Camisetas para el reto': 'Shirts for the challenge',
+  'Entrevistas': 'Interviews',
+  'Camisetas y bufandas. Toca un país o una provincia para verlas': 'Shirts and scarves. Tap a country or province to see them',
+};
+const COUNTRY = {'España':'Spain','Bélgica':'Belgium','Egipto':'Egypt','Perú':'Peru','Estados Unidos':'United States','Reino Unido':'United Kingdom',
+  'Francia':'France','Italia':'Italy','Alemania':'Germany','Países Bajos':'Netherlands','Brasil':'Brazil','México':'Mexico','Marruecos':'Morocco',
+  'Suiza':'Switzerland','Cabo Verde':'Cape Verde','Colombia':'Colombia','Austria':'Austria','Turquía':'Turkey','Grecia':'Greece','Arabia Saudí':'Saudi Arabia','Emiratos Árabes':'UAE','Catar':'Qatar','Japón':'Japan',
+  'Canadá':'Canada','Irlanda':'Ireland','Dinamarca':'Denmark','Suecia':'Sweden','Noruega':'Norway','Polonia':'Poland','Chequia':'Czechia',
+  'Croacia':'Croatia','Serbia':'Serbia','Rumanía':'Romania','Ucrania':'Ukraine','Rusia':'Russia','Sudáfrica':'South Africa','Costa de Marfil':'Ivory Coast',
+  'Argelia':'Algeria','Túnez':'Tunisia','Corea del Sur':'South Korea'};
+Object.assign(D, COUNTRY);
+const MES = {ene:'Jan',feb:'Feb',mar:'Mar',abr:'Apr',may:'May',jun:'Jun',jul:'Jul',ago:'Aug',sep:'Sep',oct:'Oct',nov:'Nov',dic:'Dec'};
+const pl = (n, s, p) => n + ' ' + (+n === 1 ? s : p);
+const RULES = [
+  [/^Ver también (\d+) (bufandas?|piezas?) de (.+)$/, (m, n, w, g) => 'See ' + (w[0] === 'b' ? pl(n, 'scarf', 'scarves') : pl(n, 'piece', 'pieces')) + ' from ' + (COUNTRY[g] || g)],
+  [/^(\d+) piezas?$/, (m, n) => pl(n, 'piece', 'pieces')],
+  [/^(\d+) bufandas?$/, (m, n) => pl(n, 'scarf', 'scarves')],
+  [/^(\d+) fotos?$/, (m, n) => pl(n, 'photo', 'photos')],
+  [/^(\d+) (países|país)$/, (m, n) => pl(n, 'country', 'countries')],
+  [/^(\d+) (provincias|provincia)$/, (m, n) => pl(n, 'province', 'provinces')],
+  [/^Faltan (\d+)$/, (m, n) => n + ' to go'],
+  [/^Ver más \((\d+)\)$/, (m, n) => `Show more (${n})`],
+  [/^(\d{1,2}) (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic) (\d{4})$/, (m, d, mo, y) => `${d} ${MES[mo]} ${y}`],
+  [/^(.+) \((\d+)\)$/, (m, a, n) => D[a] ? `${D[a]} (${n})` : m],
+  [/^(.+): (\d+)$/, (m, a, n) => D[a] ? `${D[a]}: ${n}` : m],
+];
+const CAT = Object.entries(D).filter(([k]) => /^[a-zó ]+$/.test(k) && k === k.toLowerCase()).sort((a, b) => b[0].length - a[0].length);
+function tr(s, el) {
+  const t = s.trim(); if (!t) return s;
+  const pre = s.slice(0, s.indexOf(t)), post = s.slice(s.indexOf(t) + t.length);
+  let r = D[t];
+  if (r === undefined) for (const [re, f] of RULES) { if (re.test(t)) { r = t.replace(re, f); if (r === t) r = undefined; break; } }
+  if (r === undefined && el && el.closest && el.closest('.lead')) {
+    // "Toda la colección: 3 camisetas de partido, 2 botas y 1 bufanda"
+    const i = t.lastIndexOf(': ');
+    if (i > 0) {
+      let who = t.slice(0, i).split(' · ').map(x => D[x] || x).join(' · '), rest = t.slice(i + 2);
+      if (rest === 'nada todavía') rest = 'nothing yet';
+      else { CAT.forEach(([k, v]) => { rest = rest.replace(new RegExp('(\\d+) ' + k + '(?=,| y |$)', 'g'), '$1 ' + v); }); rest = rest.replace(/ y (?=\d)/, ' and '); }
+      r = who + ': ' + rest;
+    }
+  }
+  if (r === undefined && t.includes(' · ')) { const parts = t.split(' · ').map(x => tr(x)); const j = parts.join(' · '); if (j !== t) r = j; }
+  return r === undefined ? s : pre + r + post;
+}
+const ATTRS = ['placeholder', 'aria-label', 'label', 'title'];
+function walk(root) {
+  if (root.nodeType === 3) { const n = tr(root.data, root.parentElement); if (n !== root.data) root.data = n; return; }
+  if (root.nodeType !== 1 || root.tagName === 'SCRIPT' || root.tagName === 'STYLE' || root.tagName === 'INPUT' && root.type !== 'search') return;
+  if (root.dataset && root.dataset.en !== undefined) { if (root.textContent !== root.dataset.en) root.textContent = root.dataset.en; return; }
+  ATTRS.forEach(a => { const v = root.getAttribute && root.getAttribute(a); if (v) { const n = tr(v, root); if (n !== v) root.setAttribute(a, n); } });
+  for (const c of [...root.childNodes]) walk(c);
+}
+
+function toggle() {
+  const b = document.createElement('button');
+  b.id = 'fdpr-lang'; b.type = 'button';
+  b.textContent = lang === 'en' ? 'ES' : 'EN';
+  b.setAttribute('aria-label', lang === 'en' ? 'Ver en español' : 'View in English');
+  b.onclick = () => { try { localStorage.setItem(KEY, lang === 'en' ? 'es' : 'en'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(history.state, '', u.href); location.reload(); };
+  const slot = document.getElementById('lang-slot');
+  (slot || document.body).appendChild(b);
+  if (slot) b.className = 'in-slot';
+}
+
+function start() {
+  toggle();
+  if (lang !== 'en') return;
+  document.documentElement.lang = 'en';
+  if (document.documentElement.dataset.titleEn) document.title = document.documentElement.dataset.titleEn;
+  walk(document.body);
+  new MutationObserver(ms => { for (const m of ms) {
+    if (m.type === 'characterData') walk(m.target);
+    else if (m.type === 'attributes') walk(m.target);
+    else m.addedNodes.forEach(walk);
+  } }).observe(document.body, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS});
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+window.FDPR_LANG = lang;
+})();

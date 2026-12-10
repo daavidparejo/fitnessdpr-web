@@ -1,0 +1,5 @@
+# La web son ficheros estáticos ya generados (tools/build.py se ejecuta antes de hacer push).
+# Netlify no tiene que compilar nada: publica la raíz del repo tal cual.
+[build]
+  publish = "."
+  command = ""
