@@ -116,6 +116,8 @@ def patch(code, old, new, what, regex=False):
     if regex:
         code2, n = re.subn(old, lambda m: new, code, count=1)
     else:
+        if new in code:  # ya aplicado (la vitrina de Claude ya lleva este cambio)
+            return code
         n = code.count(old)
         code2 = code.replace(old, new, 1)
     if n != 1:
@@ -233,6 +235,53 @@ COLAB_HTML = '''<section class="colab" id="colab"><div class="wrap"><div class="
 COLAB_HTML_FICHA = COLAB_HTML.replace('Colabora <span>conmigo</span>', 'Colabora conmigo')
 
 
+VIT_RE = re.compile(r'/\*<fdpr-vitrina>\*/[\s\S]*?/\*</fdpr-vitrina>\*/\n?')
+CSS_RE = re.compile(r'/\*<fdpr>\*/[\s\S]*?/\*</fdpr>\*/')
+
+
+def portable_patches(code):
+    """Cambios que lleva también la vitrina de Claude (tools/vitrina.py). Si ya están, no se repiten."""
+    # mapa: cuenta también las bufandas y enlaza camisetas <-> bufandas del mismo sitio
+    code = patch(code, "function renderMapa(V){\n  const C = V.filter(p => inTab(p,'coleccion'));",
+                 "function renderMapa(V){\n  const C = V.filter(p => inTab(p,'coleccion') || inTab(p,'bufandas'));", 'mapa con bufandas')
+    code = patch(code, "Toca un país o una provincia para ver sus piezas</span>",
+                 "Camisetas y bufandas. Toca un país o una provincia para verlas</span>", 'texto del mapa')
+    code = patch(code, "const g = el.dataset.g; S.sheet = 'Todas'; S.dep = ''; setTab('coleccion');",
+                 "const g = el.dataset.g; S.sheet = 'Todas'; S.dep = ''; setTab(visible().some(p => inTab(p,'coleccion') && geoMatch(p,g)) ? 'coleccion' : 'bufandas');",
+                 'clic en el mapa')
+    code = patch(code, "addEventListener('hashchange', () => setTab(location.hash.slice(1)));",
+                 "addEventListener('hashchange', () => setTab(location.hash.slice(1)));\n" + GEO_ALSO_JS, 'ver también bufandas')
+    # países de equipos que la vitrina no conoce (tienda y bufandas), por nombre de equipo
+    code = patch(code, "const PROV = Object.fromEntries(",
+                 "Object.assign(COUNTRY, " + json.dumps(EXTRA_COUNTRY, ensure_ascii=False) + ");\n"
+                 "for (const [k, v] of Object.entries(" + json.dumps(EXTRA_TEAM_GEO, ensure_ascii=False) + ")) if (!TEAM_GEO[k]) TEAM_GEO[k] = v;\n"
+                 "const PROV = Object.fromEntries(", 'países extra')
+    code = patch(code, '<div class="dh"><h2>${esc(p.jugador || p.equipo)}</h2><button class="btn" data-close>Cerrar</button></div><div class="db">',
+                 '<div class="dh"><h2>${esc(p.jugador || p.equipo)}</h2><div class="dha">'
+                 '${SLUGS[p.id] ? \'<button class="btn" id="d-share">Compartir</button>\' : \'\'}'
+                 '${f.length ? \'<button class="btn primary" id="d-story">Compartir en Instagram</button>\' : \'\'}'
+                 '<button class="btn" data-close>Cerrar</button></div></div><div class="db">',
+                 'botones de la ficha')
+    code = patch(code, "  dlg.showModal();\n}\n\n/* ---------- edición",
+                 """  if ($('#d-share')) $('#d-share').onclick = () => window.FDPR && FDPR.share({...p, tipo: tipoLbl(p.tipo)}, SITE + '/camiseta/' + SLUGS[p.id] + '/');
+  if ($('#d-story')) $('#d-story').onclick = () => window.FDPR && FDPR.story({...p, tipo: tipoLbl(p.tipo)});
+  dlg.showModal();
+}
+
+/* ---------- edición""", 'botones compartir')
+    code = patch(code, '<div class="active" id="active" hidden></div>',
+                 '<button type="button" class="ftoggle" id="ftoggle" onclick="this.parentElement.classList.toggle(\'showf\');this.setAttribute(\'aria-expanded\',this.parentElement.classList.contains(\'showf\'))" aria-expanded="false">🔍 Buscar y filtrar</button>'
+                 '<div class="active" id="active" hidden></div>',
+                 'filtros plegables')
+    code = patch(code, '<div class="row"><h4>Contacto</h4>',
+                 '<div class="row"><h4>Contacto</h4><button type="button" class="social hl" onclick="document.getElementById(\'colab\').scrollIntoView({behavior:\'smooth\'})">🤝 Colabora</button>',
+                 'botón Colabora')
+    code = patch(code, '<footer><div class="wrap" id="foot"></div></footer>',
+                 COLAB_HTML.replace('__DM__', '${LINKS.dm}').replace('__EMAIL__', '${LINKS.email}') + '\n<footer><div class="wrap" id="foot"></div></footer>',
+                 'bloque Colabora')
+    return code
+
+
 def ver(name):
     # versión del fichero en la URL, para que el móvil no use una copia vieja guardada
     return '/assets/' + name + '?v=' + hashlib.sha1((ROOT / 'assets' / name).read_bytes()).hexdigest()[:8]
@@ -271,6 +320,8 @@ def main():
     css = grab(src, r'<style id="css">(.*?)</style>', 'el CSS')
     raw = grab(src, r'<script id="data" type="application/json">(.*?)</script>', 'los datos')
     code = grab(src, r'<script id="code">(.*?)</script>', 'el código')
+    code = VIT_RE.sub('', code)
+    css = CSS_RE.sub('', css)
     data = json.loads(raw)
     cfg, pieces = data['cfg'], data['piezas']
     links_m = re.search(r"dm: '([^']+)'[\s\S]*?email: '([^']+)'", code)
@@ -313,21 +364,7 @@ def main():
     has_thumb = lambda fid: (tdir / f'{fid}.jpg').exists()
 
     # ---- cambios en el código de la vitrina ----
-    # mapa: cuenta también las bufandas y enlaza camisetas <-> bufandas del mismo sitio
-    code = patch(code, "function renderMapa(V){\n  const C = V.filter(p => inTab(p,'coleccion'));",
-                 "function renderMapa(V){\n  const C = V.filter(p => inTab(p,'coleccion') || inTab(p,'bufandas'));", 'mapa con bufandas')
-    code = patch(code, "Toca un país o una provincia para ver sus piezas</span>",
-                 "Camisetas y bufandas. Toca un país o una provincia para verlas</span>", 'texto del mapa')
-    code = patch(code, "const g = el.dataset.g; S.sheet = 'Todas'; S.dep = ''; setTab('coleccion');",
-                 "const g = el.dataset.g; S.sheet = 'Todas'; S.dep = ''; setTab(visible().some(p => inTab(p,'coleccion') && geoMatch(p,g)) ? 'coleccion' : 'bufandas');",
-                 'clic en el mapa')
-    code = patch(code, "addEventListener('hashchange', () => setTab(location.hash.slice(1)));",
-                 "addEventListener('hashchange', () => setTab(location.hash.slice(1)));\n" + GEO_ALSO_JS, 'ver también bufandas')
-    # países de equipos que la vitrina no conoce (tienda y bufandas), por nombre de equipo
-    code = patch(code, "const PROV = Object.fromEntries(",
-                 "Object.assign(COUNTRY, " + json.dumps(EXTRA_COUNTRY, ensure_ascii=False) + ");\n"
-                 "for (const [k, v] of Object.entries(" + json.dumps(EXTRA_TEAM_GEO, ensure_ascii=False) + ")) if (!TEAM_GEO[k]) TEAM_GEO[k] = v;\n"
-                 "const PROV = Object.fromEntries(", 'países extra')
+    code = portable_patches(code)
     code = patch(code, r"const blob = id => [^\n]*;",
                  "const blob = id => '/fotos/' + encodeURIComponent(id) + '.jpg';\n"
                  "const thumb = id => '/thumbs/' + encodeURIComponent(id) + '.jpg';\n"
@@ -339,16 +376,8 @@ def main():
     code = patch(code, "const img = v => /^data:image\\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v||'') ? v : '';",
                  "const img = v => /^data:image\\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v||'') || /^\\/assets\\/[\\w.-]+$/.test(v||'') ? v : '';",
                  'logo como fichero')
-    code = patch(code, '<div class="dh"><h2>${esc(p.jugador || p.equipo)}</h2><button class="btn" data-close>Cerrar</button></div><div class="db">',
-                 '<div class="dh"><h2>${esc(p.jugador || p.equipo)}</h2><div class="dha">'
-                 '${SLUGS[p.id] ? \'<button class="btn" id="d-share">Compartir</button>\' : \'\'}'
-                 '${f.length ? \'<button class="btn primary" id="d-story">Compartir en Instagram</button>\' : \'\'}'
-                 '<button class="btn" data-close>Cerrar</button></div></div><div class="db">',
-                 'botones de la ficha')
     code = patch(code, "  dlg.showModal();\n}\n\n/* ---------- edición",
-                 """  if ($('#d-share')) $('#d-share').onclick = () => window.FDPR && FDPR.share({...p, tipo: tipoLbl(p.tipo)}, SITE + '/camiseta/' + SLUGS[p.id] + '/');
-  if ($('#d-story')) $('#d-story').onclick = () => window.FDPR && FDPR.story({...p, tipo: tipoLbl(p.tipo)});
-  dlg.showModal();
+                 """  dlg.showModal();
   fichaPush(p);
 }
 /* enlace propio por camiseta: al abrir la ficha la dirección pasa a /camiseta/<nombre>/ */
@@ -361,16 +390,6 @@ dlg.addEventListener('close', () => { if (pageTitle()) document.title = pageTitl
 addEventListener('popstate', () => { if (dlg.open && !location.pathname.startsWith('/camiseta/')) dlg.close(); });
 
 /* ---------- edición""", 'enlace por camiseta')
-    code = patch(code, '<div class="active" id="active" hidden></div>',
-                 '<button type="button" class="ftoggle" id="ftoggle" onclick="this.parentElement.classList.toggle(\'showf\');this.setAttribute(\'aria-expanded\',this.parentElement.classList.contains(\'showf\'))" aria-expanded="false">🔍 Buscar y filtrar</button>'
-                 '<div class="active" id="active" hidden></div>',
-                 'filtros plegables')
-    code = patch(code, '<div class="row"><h4>Contacto</h4>',
-                 '<div class="row"><h4>Contacto</h4><button type="button" class="social hl" onclick="document.getElementById(\'colab\').scrollIntoView({behavior:\'smooth\'})">🤝 Colabora</button>',
-                 'botón Colabora')
-    code = patch(code, '<footer><div class="wrap" id="foot"></div></footer>',
-                 COLAB_HTML.replace('__DM__', '${LINKS.dm}').replace('__EMAIL__', '${LINKS.email}') + '\n<footer><div class="wrap" id="foot"></div></footer>',
-                 'bloque Colabora')
 
     data_json = json.dumps({'cfg': cfg, 'piezas': pieces, 'equipos': data['equipos']}, ensure_ascii=False).replace('<', '\\u003c')
 
