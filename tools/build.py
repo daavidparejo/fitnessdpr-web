@@ -1,0 +1,427 @@
+#!/usr/bin/env python3
+"""Genera fitnessdpr.com a partir de la vitrina exportada (src/vitrina.html).
+
+Uso:  python3 -I tools/build.py
+
+Crea o actualiza, en la raíz del repo:
+  index.html               portada (la vitrina con enlaces por camiseta, compartir, story, colabora...)
+  camiseta/<slug>/         una página por pieza pública (para Google y para compartir)
+  thumbs/<foto>.jpg        miniaturas de 600 px para la cuadrícula y las vistas previas
+  assets/wordmark.*, assets/avatar.*  logo y foto sacados del HTML
+  sitemap.xml, robots.txt
+Necesita Pillow (pip install pillow). Las fotos grandes tienen que estar en fotos/<id>.jpg.
+"""
+import base64, datetime, html, json, re, shutil, sys, unicodedata
+from pathlib import Path
+
+from PIL import Image, ImageOps
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / 'src' / 'vitrina.html'
+SITE = 'https://fitnessdpr.com'
+FONTS = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap'
+THUMB_W = 600
+
+E = lambda v: html.escape(str(v if v is not None else ''), quote=True)
+
+
+def die(msg):
+    sys.exit('build.py: ' + msg)
+
+
+def grab(src, pattern, what):
+    m = re.search(pattern, src, re.S)
+    if not m:
+        die('no encuentro ' + what + ' en src/vitrina.html')
+    return m.group(1)
+
+
+def slugify(s):
+    s = unicodedata.normalize('NFD', str(s).lower())
+    s = ''.join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+
+
+def short_t(t):
+    m = re.match(r'^(\d{4})/(\d{4})$', t or '')
+    return f'{m[1][2:]}/{m[2][2:]}' if m else (t or '')
+
+
+MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+
+
+def fmt_date(iso):
+    m = re.match(r'^(\d{4})-(\d\d)-(\d\d)$', iso or '')
+    return f'{int(m[3])} {MESES[int(m[2]) - 1]} {m[1]}' if m else (iso or '')
+
+
+def tipo_lbl(t):
+    return re.sub('comprada', 'de tienda', str(t or ''), flags=re.I)
+
+
+TIPO_EN = {'Camiseta de partido': 'Match shirt', 'Camiseta de entreno': 'Training shirt', 'Pantalón': 'Shorts', 'Botas': 'Boots',
+           'Zapatillas': 'Trainers', 'Guantes': 'Gloves', 'Espinilleras': 'Shin pads', 'Tarjeta': 'Card',
+           'Camiseta de árbitro': 'Referee shirt', 'Camiseta (edición especial)': 'Shirt (special edition)', 'Bufanda': 'Scarf',
+           'Camiseta de tienda': 'Retail shirt', 'Camiseta de tienda (réplica)': 'Retail shirt (replica)', 'Otro': 'Item'}
+SHEET_LBL = {'Otros (fútbol base y regional)': 'Fútbol base y regional', 'Compradas': 'De tienda'}
+
+
+def tab_of(p):
+    return 'bufandas' if p.get('seccion') == 'Bufandas' else 'compradas' if p.get('seccion') == 'Compradas' else 'coleccion'
+
+
+def year_key(p):
+    m = re.search(r'(\d{4})', p.get('temporada') or '')
+    return m[1] if m else (p.get('fecha') or '')[:4]
+
+
+def recent_first(L):
+    # mismo orden que la portada: año de temporada, fecha, id (lo más reciente primero)
+    return sorted(L, key=lambda p: (year_key(p), p.get('fecha') or '', str(p.get('id') or '')), reverse=True)
+
+
+def id_key(p):
+    i = str(p.get('id') or '')
+    m = re.match(r'^p(\d+)$', i)
+    return (0, int(m[1]), '') if m else (1, 0, i)
+
+
+def make_slugs(pieces):
+    """jugador -> nombre-jugador; sin jugador -> tipo-equipo. Si se repite, la pieza más antigua
+    se queda el nombre corto y las demás añaden equipo, tipo, temporada o un número."""
+    used, out = set(), {}
+    for p in sorted(pieces, key=id_key):
+        eq, tp, te = slugify(p.get('equipo') or ''), slugify(tipo_lbl(p.get('tipo') or 'pieza')), slugify(p.get('temporada') or '')
+        if p.get('jugador'):
+            base = slugify(p['jugador'])
+            if base.isdigit():
+                base = f'{eq}-{base}'
+            cands = [base, f'{base}-{eq}', f'{base}-{eq}-{te}']
+        else:
+            base = f'{tp}-{eq}'.strip('-') or 'pieza'
+            cands = [base, f'{base}-{te}', f"{base}-{te}-{slugify(p.get('partido') or p.get('info') or '')}"]
+        cands = [re.sub(r'-+', '-', c).strip('-') for c in cands]
+        s = next((c for c in cands if c and c not in used), None)
+        n = 2
+        while not s:
+            if f'{base}-{n}' not in used:
+                s = f'{base}-{n}'
+            n += 1
+        used.add(s)
+        out[p['id']] = s
+    return out
+
+
+def patch(code, old, new, what, regex=False):
+    if regex:
+        code2, n = re.subn(old, lambda m: new, code, count=1)
+    else:
+        n = code.count(old)
+        code2 = code.replace(old, new, 1)
+    if n != 1:
+        die(f'no puedo aplicar el cambio "{what}" (encontrado {n} veces). ¿Ha cambiado el código de la vitrina?')
+    return code2
+
+
+EXTRA_CSS = r'''
+.dha{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.dha .btn{padding:7px 12px}
+@media (max-width:560px){.dh{flex-wrap:wrap}.dh h2{flex-basis:100%;font-size:24px}.dha{width:100%;justify-content:stretch}.dha .btn{flex:1}}
+.colab{margin:34px 0 0;padding:0}
+.colab-in{background:radial-gradient(120% 120% at 100% 0%,#1d2a0c 0%,var(--ink) 65%);color:var(--ink-fg);border-radius:16px;padding:26px 24px;display:grid;gap:18px;grid-template-columns:1.6fr 1fr;align-items:center}
+.colab h2{font:800 34px/1 var(--display);margin:0 0 6px;text-transform:uppercase;letter-spacing:.01em}
+.colab h2 span{color:var(--accent)}
+.colab .q{font-weight:600;margin:0 0 8px;color:var(--accent)}
+.colab p{margin:0 0 10px;color:var(--ink-muted);line-height:1.5;max-width:62ch}
+.colab ul{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:6px 0 0;padding:0}
+.colab li{border:1px solid var(--ink-line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--ink-fg)}
+.colab-btns{display:grid;gap:10px}
+.colab-btns .btn{text-align:center;text-decoration:none;padding:12px 16px;font-size:15px;color:var(--ink-fg);border-color:var(--ink-line);background:transparent}
+.colab-btns .btn.primary{color:var(--accent-fg);background:var(--accent)}
+@media (max-width:720px){.colab-in{grid-template-columns:1fr;padding:22px 18px}}
+button.social{cursor:pointer}
+#fdpr-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#121518;color:#f4f5f3;padding:10px 16px;border-radius:10px;font:500 14px Inter,system-ui,sans-serif;opacity:0;pointer-events:none;transition:.2s;z-index:1000;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+#fdpr-toast.show{opacity:1;transform:translate(-50%,0)}
+#fdpr-lang{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:calc(14px + env(safe-area-inset-right,0px));box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:50;font:700 12px Inter,system-ui,sans-serif;letter-spacing:.06em;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(18,21,24,.75);color:#f4f5f3;cursor:pointer;backdrop-filter:blur(6px)}
+#fdpr-lang:hover{border-color:#9be02a}
+.noscript-list{padding:20px}
+'''
+
+COLAB_HTML = '''<section class="colab" id="colab"><div class="wrap"><div class="colab-in">
+  <div><h2>Colabora <span>conmigo</span></h2><p class="q">¿Eres un club, un jugador, un medio o coleccionista?</p>
+  <p>Cuento la historia de cada camiseta usada en partido en Instagram, TikTok y YouTube. Si tienes una camiseta para el Reto 26/27, quieres que haga contenido sobre tu club o te apetece una entrevista o un intercambio, escríbeme.</p>
+  <ul><li>Contenido sobre tu club</li><li>Camisetas para el reto</li><li>Entrevistas e intercambios</li></ul></div>
+  <div class="colab-btns"><a class="btn primary" href="__DM__" target="_blank" rel="noopener">💬 Escríbeme por Instagram</a><a class="btn" href="mailto:__EMAIL__?subject=Colaboraci%C3%B3n%20con%20FitnessDPR" target="_blank" rel="noopener">✉ Enviar un email</a></div>
+</div></div></section>'''
+# en la ficha "Colabora conmigo" es una sola palabra traducible
+COLAB_HTML_FICHA = COLAB_HTML.replace('Colabora <span>conmigo</span>', 'Colabora conmigo')
+
+
+def head_common(title, title_en, desc, url, image, image_alt, ld):
+    return f'''<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{E(url)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FitnessDPR">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="{E(url)}">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:image" content="{E(image)}">
+<meta property="og:image:alt" content="{E(image_alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121518">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="{FONTS}" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="{FONTS}"></noscript>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')}</script>
+<script data-goatcounter="https://fitnessdpr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/assets/i18n.js" defer></script>
+<script src="/assets/site.js" defer></script>'''
+
+
+def main():
+    src = SRC.read_text(encoding='utf-8')
+    css = grab(src, r'<style id="css">(.*?)</style>', 'el CSS')
+    raw = grab(src, r'<script id="data" type="application/json">(.*?)</script>', 'los datos')
+    code = grab(src, r'<script id="code">(.*?)</script>', 'el código')
+    data = json.loads(raw)
+    cfg, pieces = data['cfg'], data['piezas']
+    links_m = re.search(r"dm: '([^']+)'[\s\S]*?email: '([^']+)'", code)
+    dm, email = (links_m[1], links_m[2]) if links_m else ('https://ig.me/m/fitnessdpr', '')
+
+    # ---- logo y avatar a ficheros (el HTML pasa de ~226 KB a mucho menos) ----
+    (ROOT / 'assets').mkdir(exist_ok=True)
+    for k in ('wordmark', 'avatar'):
+        m = re.match(r'^data:image/(webp|png|jpeg);base64,(.+)$', cfg.get(k) or '')
+        if m:
+            ext = {'jpeg': 'jpg'}.get(m[1], m[1])
+            for old in (ROOT / 'assets').glob(k + '.*'):
+                old.unlink()
+            (ROOT / 'assets' / f'{k}.{ext}').write_bytes(base64.b64decode(m[2]))
+            cfg[k] = f'/assets/{k}.{ext}'
+    wordmark = cfg.get('wordmark') if str(cfg.get('wordmark', '')).startswith('/assets/') else ''
+
+    pub = [p for p in pieces if not p.get('oculto')]
+    slugs = make_slugs(pub)
+
+    # ---- miniaturas ----
+    tdir = ROOT / 'thumbs'
+    tdir.mkdir(exist_ok=True)
+    want = set()
+    for p in pub:
+        for fid in p.get('fotos') or []:
+            want.add(fid)
+            out, big = tdir / f'{fid}.jpg', ROOT / 'fotos' / f'{fid}.jpg'
+            if out.exists() or not big.exists():
+                if not big.exists():
+                    print('aviso: falta la foto', big.relative_to(ROOT))
+                continue
+            im = ImageOps.exif_transpose(Image.open(big)).convert('RGB')
+            if im.width > THUMB_W:
+                im = im.resize((THUMB_W, round(im.height * THUMB_W / im.width)), Image.LANCZOS)
+            im.save(out, 'JPEG', quality=74, optimize=True, progressive=True)
+    for f in tdir.glob('*.jpg'):
+        if f.stem not in want:
+            f.unlink()
+    has_thumb = lambda fid: (tdir / f'{fid}.jpg').exists()
+
+    # ---- cambios en el código de la vitrina ----
+    code = patch(code, r"const blob = id => [^\n]*;",
+                 "const blob = id => '/fotos/' + encodeURIComponent(id) + '.jpg';\n"
+                 "const thumb = id => '/thumbs/' + encodeURIComponent(id) + '.jpg';\n"
+                 f"const SITE = '{SITE}';\nconst SLUGS = {json.dumps(slugs, ensure_ascii=False)};",
+                 'rutas de fotos', regex=True)
+    code = patch(code, 'src="${blob(f[0])}" draggable="false">',
+                 'src="${thumb(f[0])}" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(\'/thumbs/\',\'/fotos/\')" draggable="false">',
+                 'miniaturas en la cuadrícula')
+    code = patch(code, "const img = v => /^data:image\\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v||'') ? v : '';",
+                 "const img = v => /^data:image\\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v||'') || /^\\/assets\\/[\\w.-]+$/.test(v||'') ? v : '';",
+                 'logo como fichero')
+    code = patch(code, '<div class="dh"><h2>${esc(p.jugador || p.equipo)}</h2><button class="btn" data-close>Cerrar</button></div><div class="db">',
+                 '<div class="dh"><h2>${esc(p.jugador || p.equipo)}</h2><div class="dha">'
+                 '${SLUGS[p.id] ? \'<button class="btn" id="d-share">Compartir</button>\' : \'\'}'
+                 '${f.length ? \'<button class="btn primary" id="d-story">Subir a story</button>\' : \'\'}'
+                 '<button class="btn" data-close>Cerrar</button></div></div><div class="db">',
+                 'botones de la ficha')
+    code = patch(code, "  dlg.showModal();\n}\n\n/* ---------- edición",
+                 """  if ($('#d-share')) $('#d-share').onclick = () => window.FDPR && FDPR.share({...p, tipo: tipoLbl(p.tipo)}, SITE + '/camiseta/' + SLUGS[p.id] + '/');
+  if ($('#d-story')) $('#d-story').onclick = () => window.FDPR && FDPR.story({...p, tipo: tipoLbl(p.tipo)});
+  dlg.showModal();
+  fichaPush(p);
+}
+/* enlace propio por camiseta: al abrir la ficha la dirección pasa a /camiseta/<nombre>/ */
+const pageTitle = () => document.documentElement.lang === 'en' ? document.documentElement.dataset.titleEn : document.documentElement.dataset.titleEs;
+function fichaPush(p){ const s = SLUGS[p.id]; if (!s || S.edit) return; const path = '/camiseta/' + s + '/';
+  if (location.pathname !== path) history.pushState({ficha: p.id}, '', path);
+  document.title = (p.jugador || p.equipo) + ' · ' + tipoLbl(p.tipo) + ' | FitnessDPR';
+  try { if (window.goatcounter && goatcounter.count) goatcounter.count({path}); } catch {} }
+dlg.addEventListener('close', () => { if (pageTitle()) document.title = pageTitle(); if (history.state && history.state.ficha) history.back(); });
+addEventListener('popstate', () => { if (dlg.open && !location.pathname.startsWith('/camiseta/')) dlg.close(); });
+
+/* ---------- edición""", 'enlace por camiseta')
+    code = patch(code, '<div class="row"><h4>Contacto</h4>',
+                 '<div class="row"><h4>Contacto</h4><button type="button" class="social hl" onclick="document.getElementById(\'colab\').scrollIntoView({behavior:\'smooth\'})">🤝 Colabora</button>',
+                 'botón Colabora')
+    code = patch(code, '<footer><div class="wrap" id="foot"></div></footer>',
+                 COLAB_HTML.replace('__DM__', '${LINKS.dm}').replace('__EMAIL__', '${LINKS.email}') + '\n<footer><div class="wrap" id="foot"></div></footer>',
+                 'bloque Colabora')
+
+    data_json = json.dumps({'cfg': cfg, 'piezas': pieces, 'equipos': data['equipos']}, ensure_ascii=False).replace('<', '\\u003c')
+
+    n_cam = sum(1 for p in pub if tab_of(p) == 'coleccion')
+    n_buf = sum(1 for p in pub if tab_of(p) == 'bufandas')
+    socials = [f"https://www.instagram.com/{cfg.get('instagram') or 'fitnessdpr'}/", f"https://www.tiktok.com/@{cfg.get('tiktok') or 'fitnessdpr'}",
+               f"https://www.youtube.com/@{cfg.get('youtube') or 'fitnessdpr'}"]
+    title = 'FitnessDPR · Colección de camisetas de fútbol usadas en partido'
+    desc = (f'Colección de FitnessDPR: {n_cam} piezas usadas en partido (camisetas, botas, guantes) de LaLiga, 1ª, 2ª y 3ª RFEF, '
+            f'selecciones y más, {n_buf} bufandas y el Reto 26/27.')
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebSite', 'name': 'FitnessDPR', 'url': SITE + '/', 'inLanguage': 'es'},
+        {'@type': 'Person', 'name': 'FitnessDPR', 'alternateName': '@fitnessdpr', 'url': SITE + '/', 'sameAs': socials}]}
+    noscript = '\n'.join(f'<li><a href="/camiseta/{slugs[p["id"]]}/">{E(p.get("jugador") or p.get("equipo"))} · {E(tipo_lbl(p.get("tipo")))}</a></li>'
+                         for p in recent_first(pub))
+    base_style = (':root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
+                  'html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}'
+                  'img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}')
+    index = f'''<!doctype html>
+<html lang="es" data-title-es="{E(title)}" data-title-en="FitnessDPR · Match-worn football shirt collection"><head>
+{head_common(title, '', desc, SITE + '/', SITE + '/thumb.jpg', 'Colección FitnessDPR', ld)}
+<script>window.claude={{use:async()=>null}};</script>
+<style>{base_style}</style>
+<style id="css">{css}{EXTRA_CSS}</style>
+</head><body>
+<div id="app"></div>
+<noscript><div class="noscript-list"><h1>Colección FitnessDPR</h1><ul>{noscript}</ul></div></noscript>
+<script id="data" type="application/json">{data_json}</script>
+<script id="code">{code}</script>
+</body></html>
+'''
+    (ROOT / 'index.html').write_text(index, encoding='utf-8')
+
+    # ---- páginas por camiseta ----
+    cdir = ROOT / 'camiseta'
+    if cdir.exists():
+        for d in cdir.iterdir():
+            if d.is_dir() and d.name not in slugs.values():
+                shutil.rmtree(d)
+    cdir.mkdir(exist_ok=True)
+    for p in pub:
+        write_ficha(p, pub, slugs, cdir, wordmark, socials, dm, email, has_thumb)
+
+    # ---- sitemap y robots ----
+    today = datetime.date.today().isoformat()
+    urls = [SITE + '/'] + [f'{SITE}/camiseta/{slugs[p["id"]]}/' for p in recent_first(pub)]
+    (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                      + ''.join(f'<url><loc>{E(u)}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')
+    (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n', encoding='utf-8')
+    print(f'ok: index.html, {len(pub)} páginas en camiseta/, {len(want)} miniaturas, sitemap con {len(urls)} direcciones')
+
+
+def write_ficha(p, pub, slugs, cdir, wordmark, socials, dm, email, has_thumb):
+    slug = slugs[p['id']]
+    url = f'{SITE}/camiseta/{slug}/'
+    who = p.get('jugador') or p.get('equipo') or 'Pieza'
+    tipo = tipo_lbl(p.get('tipo'))
+    tipo_en = TIPO_EN.get(tipo, tipo)
+    temp = p.get('temporada') or ''
+    team = p.get('equipo') if p.get('jugador') else ''
+    sec = p.get('seccion') or ''
+    sec_lbl = SHEET_LBL.get(sec, sec)
+    comp = p.get('competicion') or ''
+    fotos = p.get('fotos') or []
+
+    # textos
+    bits = [b for b in [tipo, team, short_t(temp)] if b]
+    title = f"{who} · {' '.join(bits)} | FitnessDPR"
+    title_en = f"{who} · {' '.join(b for b in [tipo_en, team, short_t(temp)] if b)} | FitnessDPR"
+    of_es = f'{tipo} de {who}' + (f' ({team})' if team else '')
+    of_en = f'{tipo_en} of {who}' + (f' ({team})' if team else '')
+    tail_es = ''.join([f', temporada {temp}' if temp else '', f', {comp}' if comp else ''])
+    tail_en = ''.join([f', {temp} season' if temp else '', f', {comp}' if comp else ''])
+    match_es = f" Partido: {p['partido']}" + (f" ({fmt_date(p.get('fecha'))})" if p.get('fecha') else '') + (f", {p['resultado']}" if p.get('resultado') else '') + '.' if p.get('partido') else ''
+    match_en = match_es.replace(' Partido:', ' Match:') if match_es else ''
+    desc_es = f'{of_es}{tail_es}.{match_es} Pieza de la colección de FitnessDPR.'
+    desc_en = f'{of_en}{tail_en}.{match_en} Part of the FitnessDPR collection.'
+    meta_desc = desc_es + (f" {p['info']}." if p.get('info') else '')
+
+    img = f'{SITE}/thumbs/{fotos[0]}.jpg' if fotos and has_thumb(fotos[0]) else f'{SITE}/thumb.jpg'
+    tab = tab_of(p)
+    tab_lbl = {'coleccion': 'Colección', 'bufandas': 'Bufandas', 'compradas': 'De tienda'}[tab]
+    ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'FitnessDPR', 'item': SITE + '/'},
+        {'@type': 'ListItem', 'position': 2, 'name': tab_lbl, 'item': f'{SITE}/#{tab}'},
+        {'@type': 'ListItem', 'position': 3, 'name': who, 'item': url}]}
+
+    facts = [('Jugador', p.get('jugador')), ('Equipo', p.get('equipo')), ('Tipo', tipo), ('Temporada', short_t(temp)),
+             ('Competición', comp or sec_lbl), ('Partido', p.get('partido')), ('Fecha', fmt_date(p.get('fecha'))),
+             ('Resultado', p.get('resultado')), ('Detalles', p.get('info'))]
+    facts_html = ''.join(f'<dt>{E(k)}</dt><dd>{E(v)}</dd>' for k, v in facts if v)
+    if fotos:
+        gal = ''.join(f'<figure><img src="/fotos/{E(f)}.jpg" alt="{E(who)} · {E(tipo)} · foto {i + 1}" {"" if i == 0 else "loading=\"lazy\" "}decoding="async"><span class="wm" aria-hidden="true">@fitnessdpr</span></figure>'
+                      for i, f in enumerate(fotos))
+        gal = f'<div class="gal" id="gal">{gal}</div>' + (f'<p class="galhint">{len(fotos)} fotos · desliza</p>' if len(fotos) > 1 else '')
+    else:
+        gal = f'<div class="gal empty"><span>{E("".join(w[0] for w in who.split()[:2]).upper())}</span></div>'
+
+    rel = [q for q in pub if q is not p and q.get('equipo') and q.get('equipo') == p.get('equipo')]
+    rel_title = 'Más del mismo equipo'
+    if len(rel) < 2:
+        rel = [q for q in pub if q is not p and q.get('seccion') == sec]
+        rel_title = 'Más de la colección'
+    rel = recent_first(rel)[:8]
+
+    def card(q):
+        f = (q.get('fotos') or [None])[0]
+        ph = (f'<img src="/thumbs/{E(f)}.jpg" alt="{E(q.get("jugador") or q.get("equipo"))}" loading="lazy" decoding="async">' if f
+              else f'<span class="mono">{E("".join(w[0] for w in (q.get("jugador") or q.get("equipo") or "?").split()[:2]).upper())}</span>')
+        sub = ' · '.join(b for b in [q.get('equipo') if q.get('jugador') else '', tipo_lbl(q.get('tipo')), short_t(q.get('temporada'))] if b)
+        return f'<a class="card" href="/camiseta/{slugs[q["id"]]}/"><div class="ph">{ph}</div><div class="meta"><b>{E(q.get("jugador") or q.get("equipo"))}</b><span>{E(sub)}</span></div></a>'
+
+    rel_html = f'<section class="rel"><h2>{rel_title}</h2><div class="grid">{"".join(card(q) for q in rel)}</div></section>' if rel else ''
+    logo = f'<img src="{E(wordmark)}" alt="FitnessDPR">' if wordmark else 'FitnessDPR'
+    piece_js = json.dumps({k: p.get(k) for k in ('jugador', 'equipo', 'partido', 'competicion', 'seccion', 'fecha', 'temporada', 'fotos')} | {'tipo': tipo},
+                          ensure_ascii=False).replace('<', '\\u003c')
+    soc = ''.join(f'<a href="{E(u)}" target="_blank" rel="noopener">{n}</a>' for n, u in zip(['Instagram', 'TikTok', 'YouTube'], socials))
+    page = f'''<!doctype html>
+<html lang="es" data-title-es="{E(title)}" data-title-en="{E(title_en)}"><head>
+{head_common(title, title_en, meta_desc, url, img, f'{who} · {tipo}', ld)}
+<link rel="stylesheet" href="/assets/ficha.css">
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/">{logo}</a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#{tab}">{E(tab_lbl)}</a><span>›</span><b>{E(who)}</b></nav>
+<article class="ficha">
+  <div class="media">{gal}</div>
+  <div class="info">
+    <p class="kicker">{E(tipo)}</p>
+    <h1>{E(who)}</h1>
+    {f'<p class="team">{E(team)}{" · " + E(short_t(temp)) if temp else ""}</p>' if team or temp else ''}
+    <p class="desc" data-en="{E(desc_en)}">{E(desc_es)}</p>
+    <dl class="facts">{facts_html}</dl>
+    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button>{'<button class="btn" id="story" type="button">Subir a story</button>' if fotos else ''}</div>
+  </div>
+</article>
+{rel_html}
+{COLAB_HTML_FICHA.replace('__DM__', E(dm)).replace('__EMAIL__', E(email))}
+</main>
+<footer><div class="wrap"><a href="/">fitnessdpr.com</a><span class="soc">{soc}</span></div></footer>
+<script>
+(() => {{ const P = {piece_js}, URL_ = {json.dumps(url)};
+  const go = (id, f) => {{ const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); }};
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); }})();
+</script>
+</body></html>
+'''
+    d = cdir / slug
+    d.mkdir(exist_ok=True)
+    (d / 'index.html').write_text(page, encoding='utf-8')
+
+
+if __name__ == '__main__':
+    main()
