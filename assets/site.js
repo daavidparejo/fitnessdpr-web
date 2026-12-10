@@ -52,7 +52,7 @@ async function story(p, fmt) {
     const W = 1080, H = post ? 1350 : 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
     const L = post
       ? {logoY: 36, logoH: 60, top: 120, ph: 720, nameGap: 92, name: 92, l1: 52, l2: 44, l3: 38, gap: 16, pillH: 84, pillY: H - 124, url: false}
-      : {logoY: 70, logoH: 78, top: 200, ph: 900, nameGap: 130, name: 112, l1: 60, l2: 50, l3: 44, gap: 26, pillH: 104, pillY: H - 230, url: true};
+      : {logoY: 190, logoH: 74, top: 300, ph: 800, nameGap: 108, name: 104, l1: 56, l2: 48, l3: 42, gap: 20, pillH: 96, pillY: 1500, url: true};
     const ctx = c.getContext('2d');
     const g = ctx.createRadialGradient(W * .85, 0, 50, W * .85, 0, H * .9);
     g.addColorStop(0, '#1d2a0c'); g.addColorStop(.6, '#121518'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -80,13 +80,13 @@ async function story(p, fmt) {
       [division(p), L.l2, 600, D, '#9be02a'],
       [fecha(p), L.l3, 500, B, '#a6adb3'],
     ].filter(l => l[0]);
-    y += post ? 6 : 30;
+    y += post ? 6 : 14;
     for (const [t, s, w, f, col] of lines) { y += s + L.gap; ctx.fillStyle = col; ctx.font = fit(ctx, t, 980, s, w, f); ctx.fillText(t, W / 2, y); }
     // @fitnessdpr
     ctx.font = `800 ${Math.round(L.pillH * .62)}px ${D}`; const tag = '@fitnessdpr', tw = ctx.measureText(tag).width + 90;
     ctx.fillStyle = '#9be02a'; rr(ctx, (W - tw) / 2, L.pillY, tw, L.pillH, L.pillH / 2); ctx.fill();
     ctx.fillStyle = '#0c0f08'; ctx.textBaseline = 'middle'; ctx.fillText(tag, W / 2, L.pillY + L.pillH / 2 + 3); ctx.textBaseline = 'alphabetic';
-    if (L.url) { ctx.fillStyle = '#a6adb3'; ctx.font = `500 34px ${B}`; ctx.fillText('fitnessdpr.com', W / 2, H - 70); }
+    if (L.url) { ctx.fillStyle = '#a6adb3'; ctx.font = `500 34px ${B}`; ctx.fillText('fitnessdpr.com', W / 2, H - 200); }
 
     const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .9));
     const name = 'fitnessdpr-' + (post ? 'post-' : '') + (String(p.jugador || p.equipo || 'story').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'story') + '.jpg';
@@ -103,7 +103,9 @@ async function story(p, fmt) {
 }
 
 /* ---- botón único "Subir a Instagram" con desplegable Story / Post ---- */
+let menuLock = 0;
 function igMenu(btn, p) {
+  if (Date.now() < menuLock) return;
   const old = document.getElementById('fdpr-menu');
   if (old) { old.remove(); if (old.dataset.for === btn.id) return; }
   const m = document.createElement('div');
@@ -116,7 +118,7 @@ function igMenu(btn, p) {
   const r = btn.getBoundingClientRect(), host = m.parentElement === document.body ? {left: -scrollX, top: -scrollY} : m.parentElement.getBoundingClientRect();
   m.style.left = Math.max(8, Math.min(r.left - host.left, (m.parentElement.clientWidth || innerWidth) - 228)) + 'px';
   m.style.top = (r.bottom - host.top + 6 + (m.parentElement === document.body ? 0 : m.parentElement.scrollTop)) + 'px';
-  m.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { m.remove(); story(p, b.dataset.f); });
+  m.querySelectorAll('[data-f]').forEach(b => b.onclick = e => { e.stopPropagation(); m.remove(); menuLock = Date.now() + 2500; btn.blur(); story(p, b.dataset.f).finally(() => { menuLock = Date.now() + 800; }); });
   setTimeout(() => document.addEventListener('click', function off(e) { if (!m.contains(e.target)) { m.remove(); document.removeEventListener('click', off, true); } }, true));
 }
 

@@ -24,7 +24,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "FitnessDPR", "url": "https://fitnessdpr.com/", "inLanguage": "es"}, {"@type": "Person", "name": "FitnessDPR", "alternateName": "@fitnessdpr", "url": "https://fitnessdpr.com/", "sameAs": ["https://www.instagram.com/fitnessdpr/", "https://www.tiktok.com/@fitnessdpr", "https://www.youtube.com/@fitnessdpr"]}]}</script>
 <script data-goatcounter="https://fitnessdpr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="/assets/i18n.js?v=5ab4b7ae" defer></script>
-<script src="/assets/site.js?v=3ef939b4" defer></script>
+<script src="/assets/site.js?v=bd1707c4" defer></script>
 <script>window.claude={use:async()=>null};</script>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style id="css">
@@ -326,7 +326,22 @@ dl.facts dd{font-size:16px}
 @media (max-width:600px){
   .sheets{flex-wrap:wrap;overflow:visible;margin:0 0 10px;padding:0;gap:6px}
   .sports{flex-wrap:wrap;overflow:visible;margin:0 0 10px;padding:0}
-  .links .row{flex-wrap:wrap;overflow:visible}
+  /* cabecera compacta para que la colección se vea antes */
+  .hero{padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:12px}
+  .brandrow .avatar{width:46px;height:46px;margin:0 10px 0 0}
+  .wordmark{max-width:230px}
+  .hero p{font-size:13px;margin-top:8px;line-height:1.35}
+  .socials{margin-top:8px}
+  .hero .social.ico{width:34px;height:34px}
+  .hero .social{font-size:13px;padding:6px 11px}
+  .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .links .row{display:contents}
+  .links h4{display:none}
+  .links .social{font-size:13px;padding:6px 11px}
+  .board{margin-top:10px}
+  .board div{padding:6px 8px 7px}
+  .board b{font-size:22px}
+  .summary .lead{display:none}
   .filters input,.filters select{font-size:15px}
   .hero .brandrow{padding-right:38px}
   #fdpr-lang{top:calc(8px + env(safe-area-inset-top,0px));right:8px;padding:5px 8px;font-size:11px}

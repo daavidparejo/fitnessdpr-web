@@ -157,7 +157,22 @@ dl.facts dd{font-size:16px}
 @media (max-width:600px){
   .sheets{flex-wrap:wrap;overflow:visible;margin:0 0 10px;padding:0;gap:6px}
   .sports{flex-wrap:wrap;overflow:visible;margin:0 0 10px;padding:0}
-  .links .row{flex-wrap:wrap;overflow:visible}
+  /* cabecera compacta para que la colección se vea antes */
+  .hero{padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:12px}
+  .brandrow .avatar{width:46px;height:46px;margin:0 10px 0 0}
+  .wordmark{max-width:230px}
+  .hero p{font-size:13px;margin-top:8px;line-height:1.35}
+  .socials{margin-top:8px}
+  .hero .social.ico{width:34px;height:34px}
+  .hero .social{font-size:13px;padding:6px 11px}
+  .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .links .row{display:contents}
+  .links h4{display:none}
+  .links .social{font-size:13px;padding:6px 11px}
+  .board{margin-top:10px}
+  .board div{padding:6px 8px 7px}
+  .board b{font-size:22px}
+  .summary .lead{display:none}
   .filters input,.filters select{font-size:15px}
   .hero .brandrow{padding-right:38px}
   #fdpr-lang{top:calc(8px + env(safe-area-inset-top,0px));right:8px;padding:5px 8px;font-size:11px}
