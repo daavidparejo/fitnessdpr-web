@@ -293,8 +293,9 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);fo
 .aclear{font:600 13px var(--body);background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:5px 12px;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-.dact{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 16px}
-.dact .btn{padding:12px 14px;font-size:16px}
+.dha{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.dha .btn{padding:8px 12px}
+@media (max-width:600px){.dh{flex-wrap:wrap}.dh h2{flex-basis:100%;font-size:24px}.dha{width:100%}.dha .btn{flex:1 1 auto}}
 .colab{margin:34px 0 0;padding:0}
 .colab-in{background:radial-gradient(120% 120% at 100% 0%,#1d2a0c 0%,var(--ink) 65%);color:var(--ink-fg);border-radius:16px;padding:26px 24px;display:grid;gap:18px;grid-template-columns:1.6fr 1fr;align-items:center}
 .colab h2{font:800 34px/1 var(--display);margin:0 0 6px;text-transform:uppercase;letter-spacing:.01em}
@@ -783,10 +784,10 @@ function openView(p){
   const f = p.fotos || [];
   const facts = [['Jugador',p.jugador],['Equipo',p.equipo],['Tipo',tipoLbl(p.tipo)],['Temporada',p.temporada && shortT(p.temporada)],['Competición',p.competicion||p.seccion],
     ['Partido',p.partido],['Fecha',fmtDate(p.fecha)],['Resultado',p.resultado],['Detalles',p.info]].filter(x => x[1]);
-  $('#dlgc').innerHTML = `<div class="dh"><h2>${esc(p.jugador || p.equipo)}</h2><button class="btn" data-close>Cerrar</button></div><div class="db">
+  $('#dlgc').innerHTML = `<div class="dh"><h2>${esc(p.jugador || p.equipo)}</h2><div class="dha">${SLUGS[p.id] ? '<button class="btn" id="d-share">Compartir</button>' : ''}${f.length ? '<button class="btn primary" id="d-story">Subir a story</button><button class="btn primary" id="d-post">Subir a post</button>' : ''}<button class="btn" data-close>Cerrar</button></div></div><div class="db">
     ${f.length ? `<div class="gal" id="gal">${f.map((id,i) => `<div class="gi"><img alt="Foto ${i+1}" src="${blob(id)}" draggable="false">${wm()}</div>`).join('')}</div>
       ${f.length > 1 ? `<div class="galnav"><button class="btn" id="gprev">Anterior</button><span>${f.length} fotos · desliza</span><button class="btn" id="gnext">Siguiente</button></div>` : '<div style="height:14px"></div>'}` : ''}
-    <div class="dact">${SLUGS[p.id] ? '<button class="btn" id="d-share">Compartir enlace</button>' : ''}${f.length ? '<button class="btn primary" id="d-story">Subir a story</button><button class="btn primary" id="d-post">Subir a post</button>' : ''}</div><dl class="facts">${facts.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`;
+    <dl class="facts">${facts.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`;
   $('#dlgc').querySelectorAll('[data-close]').forEach(b => b.onclick = () => dlg.close());
   const g = $('#gal'), step = d => g.scrollBy({left: d * g.clientWidth, behavior:'smooth'});
   if ($('#gprev')) { $('#gprev').onclick = () => step(-1); $('#gnext').onclick = () => step(1); }

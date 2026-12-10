@@ -124,8 +124,9 @@ def patch(code, old, new, what, regex=False):
 
 
 EXTRA_CSS = r'''
-.dact{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 16px}
-.dact .btn{padding:12px 14px;font-size:16px}
+.dha{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.dha .btn{padding:8px 12px}
+@media (max-width:600px){.dh{flex-wrap:wrap}.dh h2{flex-basis:100%;font-size:24px}.dha{width:100%}.dha .btn{flex:1 1 auto}}
 .colab{margin:34px 0 0;padding:0}
 .colab-in{background:radial-gradient(120% 120% at 100% 0%,#1d2a0c 0%,var(--ink) 65%);color:var(--ink-fg);border-radius:16px;padding:26px 24px;display:grid;gap:18px;grid-template-columns:1.6fr 1fr;align-items:center}
 .colab h2{font:800 34px/1 var(--display);margin:0 0 6px;text-transform:uppercase;letter-spacing:.01em}
@@ -254,10 +255,11 @@ def main():
     code = patch(code, "const img = v => /^data:image\\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v||'') ? v : '';",
                  "const img = v => /^data:image\\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v||'') || /^\\/assets\\/[\\w.-]+$/.test(v||'') ? v : '';",
                  'logo como fichero')
-    code = patch(code, '<dl class="facts">${facts.map',
-                 '<div class="dact">${SLUGS[p.id] ? \'<button class="btn" id="d-share">Compartir enlace</button>\' : \'\'}'
-                 '${f.length ? \'<button class="btn primary" id="d-story">Subir a story</button><button class="btn primary" id="d-post">Subir a post</button>\' : \'\'}</div>'
-                 '<dl class="facts">${facts.map',
+    code = patch(code, '<div class="dh"><h2>${esc(p.jugador || p.equipo)}</h2><button class="btn" data-close>Cerrar</button></div><div class="db">',
+                 '<div class="dh"><h2>${esc(p.jugador || p.equipo)}</h2><div class="dha">'
+                 '${SLUGS[p.id] ? \'<button class="btn" id="d-share">Compartir</button>\' : \'\'}'
+                 '${f.length ? \'<button class="btn primary" id="d-story">Subir a story</button><button class="btn primary" id="d-post">Subir a post</button>\' : \'\'}'
+                 '<button class="btn" data-close>Cerrar</button></div></div><div class="db">',
                  'botones de la ficha')
     code = patch(code, "  dlg.showModal();\n}\n\n/* ---------- edición",
                  """  if ($('#d-share')) $('#d-share').onclick = () => window.FDPR && FDPR.share({...p, tipo: tipoLbl(p.tipo)}, SITE + '/camiseta/' + SLUGS[p.id] + '/');
@@ -407,6 +409,7 @@ def write_ficha(p, pub, slugs, cdir, wordmark, socials, dm, email, has_thumb):
 <header class="top"><div class="wrap"><a class="logo" href="/">{logo}</a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#{tab}">{E(tab_lbl)}</a><span>›</span><b>{E(who)}</b></nav>
+<div class="actions top-actions"><button class="btn" id="share" type="button">Compartir</button>{'<button class="btn primary" id="story" type="button">Subir a story</button><button class="btn primary" id="post" type="button">Subir a post</button>' if fotos else ''}</div>
 <article class="ficha">
   <div class="media">{gal}</div>
   <div class="info">
@@ -415,7 +418,6 @@ def write_ficha(p, pub, slugs, cdir, wordmark, socials, dm, email, has_thumb):
     {f'<p class="team">{E(team)}{" · " + E(short_t(temp)) if temp else ""}</p>' if team or temp else ''}
     <p class="desc" data-en="{E(desc_en)}">{E(desc_es)}</p>
     <dl class="facts">{facts_html}</dl>
-    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button>{'<button class="btn primary" id="story" type="button">Subir a story</button><button class="btn primary" id="post" type="button">Subir a post</button>' if fotos else ''}</div>
   </div>
 </article>
 {rel_html}
