@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tienda · FitnessDPR</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Merch oficial de FitnessDPR: camisetas, sudaderas, tazas y láminas de la colección.">
+<meta name="theme-color" content="#121518">
+<link rel="icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/ficha.css">
+<style>
+.preview{background:var(--accent);color:var(--accent-fg);text-align:center;font:600 14px var(--body);padding:8px 12px}
+.shead{padding:30px 0 10px}
+.shead h1{margin:4px 0 8px}
+.shead p{margin:0;max-width:62ch;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 20px}
+.chip{font:600 15px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 15px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--ink-fg);border-color:var(--ink)}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.prod{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.prod[hidden]{display:none}
+.prod .ph{aspect-ratio:1/1;background:var(--surface-2);display:grid;place-items:center;position:relative}
+.prod .ph svg{width:82%;height:82%}
+.prod .ph.poster img{height:88%;width:auto;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.prod .tag{position:absolute;left:10px;top:10px;background:var(--ink);color:var(--ink-fg);font:700 12px var(--body);text-transform:uppercase;letter-spacing:.06em;border-radius:999px;padding:4px 10px}
+.prod .tag.new{background:var(--accent);color:var(--accent-fg)}
+.prod .meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod h2{font:700 24px/1.05 var(--display);margin:0;text-transform:uppercase}
+.prod p{margin:0;font-size:15px;color:var(--muted)}
+.prod .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px}
+.prod .price{font:800 28px var(--display)}
+.prod .btn{font-size:15px;padding:9px 14px}
+.prod .btn:disabled{cursor:default;opacity:.75}
+.sizes{display:flex;gap:5px;flex-wrap:wrap}
+.sizes span{font:600 12px var(--body);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--muted)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:34px 0 0}
+.how div{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface)}
+.how b{display:block;font:700 22px var(--display);margin-bottom:4px}
+.how span{font-size:15px;color:var(--muted)}
+footer{margin-top:40px;padding:22px 0 30px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{text-decoration:none}.soc{display:flex;gap:14px}
+</style>
+</head><body>
+<div class="preview">Vista previa · La tienda aún no está abierta y los precios son orientativos</div>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver la colección</a></div></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="tee" viewBox="0 0 200 200"><path d="M62 22 L40 30 L8 56 L26 86 L44 76 L44 186 L156 186 L156 76 L174 86 L192 56 L160 30 L138 22 C132 36 118 42 100 42 C82 42 68 36 62 22 Z"/></symbol>
+  <symbol id="hood" viewBox="0 0 200 200"><path d="M70 20 C70 8 130 8 130 20 L162 32 L194 70 L176 150 L158 146 L158 190 L42 190 L42 146 L24 150 L6 70 L38 32 Z"/></symbol>
+ </defs>
+</svg>
+
+<main class="wrap">
+ <section class="shead">
+  <p class="kicker">Merch oficial</p>
+  <h1>Tienda FitnessDPR</h1>
+  <p>Pósters de mapas, bufandas, tazas y más, con el espíritu de la colección. Te llega a casa en pocos días.</p>
+ </section>
+
+ <div class="chips" role="group" aria-label="Filtrar">
+  <button class="chip" aria-pressed="true" data-f="all">Todo</button>
+  <button class="chip" aria-pressed="false" data-f="poster">Pósters</button>
+  <button class="chip" aria-pressed="false" data-f="acc">Bufandas y accesorios</button>
+  <button class="chip" aria-pressed="false" data-f="casa">Tazas</button>
+  <button class="chip" aria-pressed="false" data-f="ropa">Ropa</button>
+ </div>
+
+ <div class="prods">
+  <article class="prod" data-c="poster">
+   <div class="ph poster"><span class="tag new">Nuevo</span>
+    <img src="img/poster-estadios.svg" alt="Póster "Estadios de España"" loading="lazy"></div>
+   <div class="meta"><h2>Póster "Estadios de España"</h2><p>Mapa en negro con un punto por cada campo de la colección. A3 o 50×70.</p>
+    <div class="row"><span class="price">desde 19,90 €</span><button class="btn primary" disabled>Próximamente</button></div></div>
+  </article>
+  <article class="prod" data-c="poster">
+   <div class="ph poster">
+    <img src="img/poster-equipos.svg" alt="Póster "Equipos de España"" loading="lazy"></div>
+   <div class="meta"><h2>Póster "Equipos de España"</h2><p>Las provincias se pintan de verde según los equipos que tienes. A3 o 50×70.</p>
+    <div class="row"><span class="price">desde 19,90 €</span><button class="btn primary" disabled>Próximamente</button></div></div>
+  </article>
+  <article class="prod" data-c="poster">
+   <div class="ph poster">
+    <img src="img/poster-europa.svg" alt="Póster "Equipos de Europa"" loading="lazy"></div>
+   <div class="meta"><h2>Póster "Equipos de Europa"</h2><p>El mapa de Europa con los países del fútbol que sigues. A3 o 50×70.</p>
+    <div class="row"><span class="price">desde 19,90 €</span><button class="btn primary" disabled>Próximamente</button></div></div>
+  </article>
+  <article class="prod" data-c="casa">
+   <div class="ph">
+    <svg viewBox="0 0 200 200"><path d="M150 76 h12 a22 24 0 0 1 0 48 h-12" fill="none" stroke="#c9ccc6" stroke-width="14"/><path d="M150 76 h12 a22 24 0 0 1 0 48 h-12" fill="none" stroke="#f4f5f3" stroke-width="10"/><rect x="36" y="50" width="116" height="120" rx="10" fill="#f4f5f3" stroke="#c9ccc6" stroke-width="2"/><rect x="37" y="51" width="114" height="10" rx="4" fill="#76c11a"/><text x="94" y="100" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="17" fill="#15181b">UNA CAMISETA</text><text x="94" y="122" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="17" fill="#3f7d00">MÁS Y LO DEJO</text><text x="94" y="146" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="8" fill="#5b636a">FITNESSDPR</text></svg></div>
+   <div class="meta"><h2>Taza "Una más y lo dejo"</h2><p>Con frase de coleccionista. 330 ml. Hay más frases en la lista.</p>
+    <div class="row"><span class="price">14,90 €</span><button class="btn primary" disabled>Próximamente</button></div></div>
+  </article>
+  <article class="prod" data-c="acc">
+   <div class="ph"><span class="tag">Edición limitada</span>
+    <svg viewBox="0 0 200 200"><g transform="rotate(-18 100 100)"><rect x="14" y="78" width="172" height="44" fill="#121518"/><rect x="14" y="78" width="172" height="6" fill="#9be02a"/><rect x="14" y="116" width="172" height="6" fill="#9be02a"/><rect x="14" y="84" width="30" height="32" fill="#9be02a"/><rect x="156" y="84" width="30" height="32" fill="#9be02a"/><text x="100" y="108" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="22" fill="#f4f5f3" letter-spacing="1">FITNESSDPR</text><g stroke="#9be02a" stroke-width="2.5"><path d="M18 122v14M26 122v14M34 122v14M42 122v14M158 122v14M166 122v14M174 122v14M182 122v14"/><path d="M18 78v-14M26 78v-14M34 78v-14M42 78v-14M158 78v-14M166 78v-14M174 78v-14M182 78v-14"/></g></g></svg></div>
+   <div class="meta"><h2>Bufanda FitnessDPR</h2><p>De telar, negra y lima, con flecos. Edición limitada por lotes.</p>
+    <div class="row"><span class="price">24,90 €</span><button class="btn primary" disabled>Próximamente</button></div></div>
+  </article>
+  <article class="prod" data-c="acc">
+   <div class="ph">
+    <svg viewBox="0 0 200 200"><circle cx="100" cy="36" r="16" fill="none" stroke="#a6adb3" stroke-width="5"/><rect x="96" y="50" width="8" height="18" rx="3" fill="#a6adb3"/><g transform="translate(40 62) scale(.6)"><use href="#tee" fill="#121518"/></g><text x="100" y="150" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="52" fill="#9be02a">98</text><text x="100" y="100" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="11" fill="#f4f5f3" letter-spacing="1">FITNESSDPR</text></svg></div>
+   <div class="meta"><h2>Llavero dorsal 98</h2><p>Camiseta en miniatura con el 98 del reto. Metal y esmalte.</p>
+    <div class="row"><span class="price">7,90 €</span><button class="btn primary" disabled>Próximamente</button></div></div>
+  </article>
+  <article class="prod" data-c="acc">
+   <div class="ph">
+    <svg viewBox="0 0 200 200"><g transform="translate(22 28) scale(.36)"><use href="#tee" fill="#c8312b" stroke="#121518" stroke-width="5"/><rect x="92" y="40" width="16" height="146" fill="#f4f5f3"/></g><g transform="translate(104 28) scale(.36)"><use href="#tee" fill="#1f4fa0" stroke="#121518" stroke-width="5"/><rect x="92" y="40" width="16" height="146" fill="#f4f5f3"/></g><g transform="translate(22 108) scale(.36)"><use href="#tee" fill="#f4f5f3" stroke="#121518" stroke-width="5"/><rect x="92" y="40" width="16" height="146" fill="#9be02a"/></g><g transform="translate(104 108) scale(.36)"><use href="#tee" fill="#121518" stroke="#121518" stroke-width="5"/><rect x="92" y="40" width="16" height="146" fill="#9be02a"/></g></svg></div>
+   <div class="meta"><h2>Imanes "Mini camisetas"</h2><p>Pack de 4 camisetas en miniatura con colores de juego, sin escudos.</p>
+    <div class="row"><span class="price">9,90 €</span><button class="btn primary" disabled>Próximamente</button></div></div>
+  </article>
+  <article class="prod" data-c="acc">
+   <div class="ph">
+    <svg viewBox="0 0 200 200"><rect x="84" y="14" width="32" height="18" rx="4" fill="#121518"/><rect x="88" y="30" width="24" height="12" fill="#2b3136"/><path d="M76 52 q0-10 12-10 h24 q12 0 12 10 v128 q0 8-8 8 h-32 q-8 0-8-8z" fill="#121518"/><rect x="76" y="70" width="48" height="4" fill="#9be02a"/><g transform="rotate(-90 100 120)"><image href="/assets/wordmark.webp" x="58" y="111" width="84" height="18"/></g></svg></div>
+   <div class="meta"><h2>Botella FitnessDPR</h2><p>Botella de acero de 750 ml con tu logo. Para el gimnasio y el campo.</p>
+    <div class="row"><span class="price">19,90 €</span><button class="btn primary" disabled>Próximamente</button></div></div>
+  </article>
+  <article class="prod" data-c="ropa">
+   <div class="ph">
+    <svg viewBox="0 0 200 200"><use href="#tee" fill="#15181b"/><image href="/assets/wordmark.webp" x="58" y="64" width="84" height="18"/></svg></div>
+   <div class="meta"><h2>Camiseta FitnessDPR</h2><p>Negra con el logo en el pecho. Algodón, corte unisex.</p><div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span><span>XXL</span></div>
+    <div class="row"><span class="price">24,90 €</span><button class="btn primary" disabled>Próximamente</button></div></div>
+  </article>
+ </div>
+
+ <div class="how">
+  <div><b>Se hace para ti</b><span>Casi todo se imprime cuando haces el pedido, sin stock.</span></div>
+  <div><b>Envío a toda España</b><span>Llega en pocos días laborables desde un taller en Europa.</span></div>
+  <div><b>Pago seguro</b><span>Con tarjeta o PayPal en la página de pago de la tienda.</span></div>
+ </div>
+</main>
+
+<footer><div class="wrap"><a href="/">fitnessdpr.com</a><span class="soc"><a href="https://www.instagram.com/fitnessdpr/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@fitnessdpr" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@fitnessdpr" target="_blank" rel="noopener">YouTube</a></span></div></footer>
+<script>
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const f=b.dataset.f;document.querySelectorAll('.prod').forEach(p=>p.hidden=f!=='all'&&p.dataset.c!==f);
+});
+</script>
+</body></html>
