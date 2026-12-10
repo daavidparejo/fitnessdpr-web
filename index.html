@@ -293,9 +293,8 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);fo
 .aclear{font:600 13px var(--body);background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:5px 12px;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-.dha{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.dha .btn{padding:7px 12px}
-@media (max-width:560px){.dh{flex-wrap:wrap}.dh h2{flex-basis:100%;font-size:24px}.dha{width:100%;justify-content:stretch}.dha .btn{flex:1}}
+.dact{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 16px}
+.dact .btn{padding:12px 14px;font-size:16px}
 .colab{margin:34px 0 0;padding:0}
 .colab-in{background:radial-gradient(120% 120% at 100% 0%,#1d2a0c 0%,var(--ink) 65%);color:var(--ink-fg);border-radius:16px;padding:26px 24px;display:grid;gap:18px;grid-template-columns:1.6fr 1fr;align-items:center}
 .colab h2{font:800 34px/1 var(--display);margin:0 0 6px;text-transform:uppercase;letter-spacing:.01em}
@@ -311,9 +310,41 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);fo
 button.social{cursor:pointer}
 #fdpr-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#121518;color:#f4f5f3;padding:10px 16px;border-radius:10px;font:500 14px Inter,system-ui,sans-serif;opacity:0;pointer-events:none;transition:.2s;z-index:1000;box-shadow:0 8px 30px rgba(0,0,0,.3)}
 #fdpr-toast.show{opacity:1;transform:translate(-50%,0)}
-#fdpr-lang{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:calc(14px + env(safe-area-inset-right,0px));box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:50;font:700 12px Inter,system-ui,sans-serif;letter-spacing:.06em;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(18,21,24,.75);color:#f4f5f3;cursor:pointer;backdrop-filter:blur(6px)}
+#fdpr-lang{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:50;font:700 12px Inter,system-ui,sans-serif;letter-spacing:.06em;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(18,21,24,.75);color:#f4f5f3;cursor:pointer;backdrop-filter:blur(6px)}
 #fdpr-lang:hover{border-color:#9be02a}
 .noscript-list{padding:20px}
+/* lectura fácil: letra y botones más grandes, todo a la vista */
+body{font-size:16px}
+.btn{font-size:15px;padding:10px 16px}
+dl.facts dt{font-size:13px}
+dl.facts dd{font-size:16px}
+.galnav{font-size:14px}
+.sports{flex-wrap:wrap}
+@media (max-width:600px){
+  body{font-size:16px}
+  .sheets{flex-wrap:wrap;overflow:visible;margin:0 0 12px;padding:0;gap:8px}
+  .sheet{padding:9px 14px}
+  .sheet .y{font-size:17px}
+  .sheet .c{font-size:13px}
+  .sports{flex-wrap:wrap;overflow:visible;margin:0 0 12px;padding:0}
+  .sport{font-size:15px;padding:8px 14px}
+  .links .row{flex-wrap:wrap;overflow:visible;gap:8px}
+  .links h4{width:100%;font-size:12px}
+  .links .social{font-size:15px;padding:8px 13px}
+  nav.tabs .wrap{flex-wrap:wrap;justify-content:center;gap:4px}
+  nav.tabs button{font-size:16px;padding:8px 7px}
+  .summary .lead{font-size:17px}
+  .tile b{font-size:22px}
+  .tile span{font-size:14px}
+  .filters input,.filters select{font-size:16px;padding:11px 10px}
+  .filters select{flex:1 1 100%;width:100%}
+  .count{font-size:14px}
+  .meta .who{font-size:18px}
+  .meta .team{font-size:14px}
+  .meta .sub{font-size:13px}
+  .achip,.aclear{font-size:15px;padding:8px 13px}
+  .social{font-size:15px}
+}
 </style>
 </head><body>
 <div id="app"></div>
@@ -772,16 +803,17 @@ function openView(p){
   const f = p.fotos || [];
   const facts = [['Jugador',p.jugador],['Equipo',p.equipo],['Tipo',tipoLbl(p.tipo)],['Temporada',p.temporada && shortT(p.temporada)],['Competición',p.competicion||p.seccion],
     ['Partido',p.partido],['Fecha',fmtDate(p.fecha)],['Resultado',p.resultado],['Detalles',p.info]].filter(x => x[1]);
-  $('#dlgc').innerHTML = `<div class="dh"><h2>${esc(p.jugador || p.equipo)}</h2><div class="dha">${SLUGS[p.id] ? '<button class="btn" id="d-share">Compartir</button>' : ''}${f.length ? '<button class="btn primary" id="d-story">Subir a story</button>' : ''}<button class="btn" data-close>Cerrar</button></div></div><div class="db">
+  $('#dlgc').innerHTML = `<div class="dh"><h2>${esc(p.jugador || p.equipo)}</h2><button class="btn" data-close>Cerrar</button></div><div class="db">
     ${f.length ? `<div class="gal" id="gal">${f.map((id,i) => `<div class="gi"><img alt="Foto ${i+1}" src="${blob(id)}" draggable="false">${wm()}</div>`).join('')}</div>
       ${f.length > 1 ? `<div class="galnav"><button class="btn" id="gprev">Anterior</button><span>${f.length} fotos · desliza</span><button class="btn" id="gnext">Siguiente</button></div>` : '<div style="height:14px"></div>'}` : ''}
-    <dl class="facts">${facts.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`;
+    <div class="dact">${SLUGS[p.id] ? '<button class="btn" id="d-share">Compartir enlace</button>' : ''}${f.length ? '<button class="btn primary" id="d-story">Subir a story</button><button class="btn primary" id="d-post">Subir a post</button>' : ''}</div><dl class="facts">${facts.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`;
   $('#dlgc').querySelectorAll('[data-close]').forEach(b => b.onclick = () => dlg.close());
   const g = $('#gal'), step = d => g.scrollBy({left: d * g.clientWidth, behavior:'smooth'});
   if ($('#gprev')) { $('#gprev').onclick = () => step(-1); $('#gnext').onclick = () => step(1); }
   dlg.onkeydown = e => { if (g && e.key==='ArrowRight') step(1); if (g && e.key==='ArrowLeft') step(-1); };
   if ($('#d-share')) $('#d-share').onclick = () => window.FDPR && FDPR.share({...p, tipo: tipoLbl(p.tipo)}, SITE + '/camiseta/' + SLUGS[p.id] + '/');
   if ($('#d-story')) $('#d-story').onclick = () => window.FDPR && FDPR.story({...p, tipo: tipoLbl(p.tipo)});
+  if ($('#d-post')) $('#d-post').onclick = () => window.FDPR && FDPR.post({...p, tipo: tipoLbl(p.tipo)});
   dlg.showModal();
   fichaPush(p);
 }

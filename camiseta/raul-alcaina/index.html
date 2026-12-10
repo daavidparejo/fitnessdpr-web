@@ -27,7 +27,7 @@
 <script src="/assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#coleccion">Colección</a><span>›</span><b>Raúl Alcaina</b></nav>
 <article class="ficha">
@@ -38,7 +38,7 @@
     <p class="team">Real Murcia · 24/25</p>
     <p class="desc" data-en="Match shirt of Raúl Alcaina (Real Murcia), 2024/2025 season, 1ª RFEF. Match: Yeclano Deportivo vs Real Murcia (25 ene 2025), 0-1. Part of the FitnessDPR collection.">Camiseta de partido de Raúl Alcaina (Real Murcia), temporada 2024/2025, 1ª RFEF. Partido: Yeclano Deportivo vs Real Murcia (25 ene 2025), 0-1. Pieza de la colección de FitnessDPR.</p>
     <dl class="facts"><dt>Jugador</dt><dd>Raúl Alcaina</dd><dt>Equipo</dt><dd>Real Murcia</dd><dt>Tipo</dt><dd>Camiseta de partido</dd><dt>Temporada</dt><dd>24/25</dd><dt>Competición</dt><dd>1ª RFEF</dd><dt>Partido</dt><dd>Yeclano Deportivo vs Real Murcia</dd><dt>Fecha</dt><dd>25 ene 2025</dd><dt>Resultado</dt><dd>0-1</dd><dt>Detalles</dt><dd>Camiseta especial del centenario del filial, con el escudo del Imperial (1924-2024). Ganó el Murcia.</dd></dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button><button class="btn" id="story" type="button">Subir a story</button></div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button><button class="btn primary" id="story" type="button">Subir a story</button><button class="btn primary" id="post" type="button">Subir a post</button></div>
   </div>
 </article>
 <section class="rel"><h2>Más del mismo equipo</h2><div class="grid"><a class="card" href="/camiseta/david-vicente-real-murcia/"><div class="ph"><img src="/thumbs/dfed9198b75fcccce90edbf0a4e01826.jpg" alt="David Vicente" loading="lazy" decoding="async"></div><div class="meta"><b>David Vicente</b><span>Real Murcia · Botas · 25/26</span></div></a><a class="card" href="/camiseta/david-vicente/"><div class="ph"><span class="mono">DV</span></div><div class="meta"><b>David Vicente</b><span>Real Murcia · Camiseta de partido · 25/26</span></div></a></div></section>
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": "Raúl Alcaina", "equipo": "Real Murcia", "partido": "Yeclano Deportivo vs Real Murcia", "competicion": "1ª RFEF", "seccion": "1ª RFEF", "fecha": "2025-01-25", "temporada": "2024/2025", "fotos": ["c8608efb29eee843d8d577de1cb38233", "9fd9efa4b54947f3937c1f45c5e00446"], "tipo": "Camiseta de partido"}, URL_ = "https://fitnessdpr.com/camiseta/raul-alcaina/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); })();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
 </script>
 </body></html>

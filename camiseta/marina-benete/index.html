@@ -27,7 +27,7 @@
 <script src="/assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#coleccion">Colección</a><span>›</span><b>Marina Benete</b></nav>
 <article class="ficha">
@@ -38,7 +38,7 @@
     <p class="team">CD Móstoles · 25/26</p>
     <p class="desc" data-en="Match shirt of Marina Benete (CD Móstoles), 2025/2026 season, 1ª division futsal. Match: Mostoles vs Burela (22 feb 2026). Part of the FitnessDPR collection.">Camiseta de partido de Marina Benete (CD Móstoles), temporada 2025/2026, 1ª division futsal. Partido: Mostoles vs Burela (22 feb 2026). Pieza de la colección de FitnessDPR.</p>
     <dl class="facts"><dt>Jugador</dt><dd>Marina Benete</dd><dt>Equipo</dt><dd>CD Móstoles</dd><dt>Tipo</dt><dd>Camiseta de partido</dd><dt>Temporada</dt><dd>25/26</dd><dt>Competición</dt><dd>1ª division futsal</dd><dt>Partido</dt><dd>Mostoles vs Burela</dd><dt>Fecha</dt><dd>22 feb 2026</dd></dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button><button class="btn" id="story" type="button">Subir a story</button></div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button><button class="btn primary" id="story" type="button">Subir a story</button><button class="btn primary" id="post" type="button">Subir a post</button></div>
   </div>
 </article>
 <section class="rel"><h2>Más de la colección</h2><div class="grid"><a class="card" href="/camiseta/lucia-lopez/"><div class="ph"><img src="/thumbs/7a2635ce2f69f23e9f170d13696f757d.jpg" alt="Lucia Lopez" loading="lazy" decoding="async"></div><div class="meta"><b>Lucia Lopez</b><span>Espanyol · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/agama-zipporah/"><div class="ph"><img src="/thumbs/d9d88527424ac81ca78f670949d23f82.jpg" alt="Agama Zipporah" loading="lazy" decoding="async"></div><div class="meta"><b>Agama Zipporah</b><span>Levante · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/camiseta-de-partido-lourdes-2025-2026/"><div class="ph"><img src="/thumbs/14b9da9f916e374f1bf170d520d1394f.jpg" alt="Lourdes" loading="lazy" decoding="async"></div><div class="meta"><b>Lourdes</b><span>Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/andrea-luna/"><div class="ph"><img src="/thumbs/9c5b41e99159a7615a7175db7bfdc30c.jpg" alt="Andrea Luna" loading="lazy" decoding="async"></div><div class="meta"><b>Andrea Luna</b><span>El Barrio · Camiseta de entreno · 25/26</span></div></a><a class="card" href="/camiseta/saioa-martinez/"><div class="ph"><img src="/thumbs/ba58cceb2b73de98f132db22d3d587e9.jpg" alt="Saioa Martinez" loading="lazy" decoding="async"></div><div class="meta"><b>Saioa Martinez</b><span>Sport Extremadura · Camiseta de entreno · 25/26</span></div></a><a class="card" href="/camiseta/gisela-laynez/"><div class="ph"><img src="/thumbs/fb11f7b94cf2c11cf19ab12b17192b95.jpg" alt="Gisela Laynez" loading="lazy" decoding="async"></div><div class="meta"><b>Gisela Laynez</b><span>Burgos CF · Camiseta de partido · 24/25</span></div></a><a class="card" href="/camiseta/alicia-benete/"><div class="ph"><img src="/thumbs/6f351687bbf4e7abfafbdadd25ed078a.jpg" alt="Alicia Benete" loading="lazy" decoding="async"></div><div class="meta"><b>Alicia Benete</b><span>CD Móstoles · Camiseta de partido · 23/24</span></div></a><a class="card" href="/camiseta/jesus-verdejo-arbitro/"><div class="ph"><img src="/thumbs/38590cb231fad0c4c06e624803bca326.jpg" alt="Jesus Verdejo" loading="lazy" decoding="async"></div><div class="meta"><b>Jesus Verdejo</b><span>Arbitro · Tarjeta · 2022</span></div></a></div></section>
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": "Marina Benete", "equipo": "CD Móstoles", "partido": "Mostoles vs Burela", "competicion": "1ª division futsal", "seccion": "Femenino", "fecha": "2026-02-22", "temporada": "2025/2026", "fotos": ["56602c1683e37d609acf7ae51810d61c", "5622c427988d6bd7329c65bfe08b7e6e"], "tipo": "Camiseta de partido"}, URL_ = "https://fitnessdpr.com/camiseta/marina-benete/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); })();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
 </script>
 </body></html>

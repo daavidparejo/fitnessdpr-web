@@ -27,7 +27,7 @@
 <script src="/assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#coleccion">Colección</a><span>›</span><b>Matheus Teixeira</b></nav>
 <article class="ficha">
@@ -38,7 +38,7 @@
     <p class="team">Manresa · 25/26</p>
     <p class="desc" data-en="Match shirt of Matheus Teixeira (Manresa), 2025/2026 season, 3ª RFEF. Part of the FitnessDPR collection.">Camiseta de partido de Matheus Teixeira (Manresa), temporada 2025/2026, 3ª RFEF. Pieza de la colección de FitnessDPR.</p>
     <dl class="facts"><dt>Jugador</dt><dd>Matheus Teixeira</dd><dt>Equipo</dt><dd>Manresa</dd><dt>Tipo</dt><dd>Camiseta de partido</dd><dt>Temporada</dt><dd>25/26</dd><dt>Competición</dt><dd>3ª RFEF</dd><dt>Detalles</dt><dd>Ascenso 2ª RFEF</dd></dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button><button class="btn" id="story" type="button">Subir a story</button></div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button><button class="btn primary" id="story" type="button">Subir a story</button><button class="btn primary" id="post" type="button">Subir a post</button></div>
   </div>
 </article>
 <section class="rel"><h2>Más del mismo equipo</h2><div class="grid"><a class="card" href="/camiseta/bilal-achhiba/"><div class="ph"><img src="/thumbs/a2f73da45c129d1ce6579fac92237c6e.jpg" alt="Bilal Achhiba" loading="lazy" decoding="async"></div><div class="meta"><b>Bilal Achhiba</b><span>Manresa · Camiseta de partido · 26/27</span></div></a><a class="card" href="/camiseta/daouda-kone-manresa/"><div class="ph"><img src="/thumbs/153d39d4de9acf9a9582ef1f57febe7d.jpg" alt="Daouda Koné" loading="lazy" decoding="async"></div><div class="meta"><b>Daouda Koné</b><span>Manresa · Camiseta de partido · 26/27</span></div></a></div></section>
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": "Matheus Teixeira", "equipo": "Manresa", "partido": null, "competicion": "3ª RFEF", "seccion": "3ª RFEF", "fecha": null, "temporada": "2025/2026", "fotos": ["90d42a08b2f4e3b8010c6827e8981dd8", "9cb11dbd91a6648776109b438f0583e1"], "tipo": "Camiseta de partido"}, URL_ = "https://fitnessdpr.com/camiseta/matheus-teixeira/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); })();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
 </script>
 </body></html>

@@ -42,60 +42,65 @@ function division(p) {
   return sec + ' · ' + comp;
 }
 
-async function story(p) {
+async function story(p, fmt) {
+  const post = fmt === 'post';
   const btn = document.activeElement; if (btn && btn.tagName === 'BUTTON') btn.disabled = true;
   try {
     const D = '"Barlow Condensed","Arial Narrow",sans-serif', B = 'Inter,system-ui,sans-serif';
     try { await Promise.all(['800 100px "Barlow Condensed"', '600 50px "Barlow Condensed"', '600 40px Inter'].map(f => document.fonts.load(f))); } catch (e) {}
-    const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
+    // story 9:16 (1080x1920) o post 4:5 (1080x1350)
+    const W = 1080, H = post ? 1350 : 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const L = post
+      ? {logoY: 36, logoH: 60, top: 120, ph: 720, nameGap: 92, name: 92, l1: 52, l2: 44, l3: 38, gap: 16, pillH: 84, pillY: H - 124, url: false}
+      : {logoY: 70, logoH: 78, top: 200, ph: 900, nameGap: 130, name: 112, l1: 60, l2: 50, l3: 44, gap: 26, pillH: 104, pillY: H - 230, url: true};
     const ctx = c.getContext('2d');
     const g = ctx.createRadialGradient(W * .85, 0, 50, W * .85, 0, H * .9);
     g.addColorStop(0, '#1d2a0c'); g.addColorStop(.6, '#121518'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     // logo
-    try { const lg = await load('/assets/wordmark.webp'); const lh = 78, lw = lg.width * lh / lg.height; ctx.drawImage(lg, (W - lw) / 2, 70, lw, lh); } catch (e) {}
+    try { const lg = await load('/assets/wordmark.webp'); const lw = lg.width * L.logoH / lg.height; ctx.drawImage(lg, (W - lw) / 2, L.logoY, lw, L.logoH); } catch (e) {}
     // fotos
     const ids = (p.fotos || []).slice(0, 2), imgs = [];
     for (const id of ids) { try { imgs.push(await load('/fotos/' + encodeURIComponent(id) + '.jpg')); } catch (e) {} }
-    const top = 200, ph = 900;
-    const boxes = imgs.length >= 2 ? [[40, top, 490, ph], [550, top, 490, ph]] : imgs.length ? [[150, top, 780, ph]] : [];
+    const top = L.top, ph = L.ph, one = post ? 580 : 780;
+    const boxes = imgs.length >= 2 ? [[40, top, 490, ph], [550, top, 490, ph]] : imgs.length ? [[(W - one) / 2, top, one, ph]] : [];
     boxes.forEach(([x, y, w, h], i) => {
       ctx.save(); rr(ctx, x, y, w, h, 28); ctx.clip(); cover(ctx, imgs[i], x, y, w, h);
       ctx.translate(x + w / 2, y + h / 2); ctx.rotate(-24 * Math.PI / 180);
       ctx.font = `800 ${Math.round(w * .13)}px ${D}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillText('@fitnessdpr', 0, 0); ctx.restore();
     });
-    if (!boxes.length) { ctx.fillStyle = '#23272b'; rr(ctx, 150, top, 780, ph, 28); ctx.fill(); }
+    if (!boxes.length) { ctx.fillStyle = '#23272b'; rr(ctx, (W - one) / 2, top, one, ph, 28); ctx.fill(); }
     // textos
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    let y = top + ph + 130;
+    let y = top + ph + L.nameGap;
     const who = (p.jugador || p.equipo || '').toUpperCase();
-    ctx.fillStyle = '#f4f5f3'; ctx.font = fit(ctx, who, 980, 112, 800, D); ctx.fillText(who, W / 2, y);
+    ctx.fillStyle = '#f4f5f3'; ctx.font = fit(ctx, who, 980, L.name, 800, D); ctx.fillText(who, W / 2, y);
     const lines = [
-      [p.partido || (p.jugador ? p.equipo : ''), 60, 600, D, '#f4f5f3'],
-      [division(p), 50, 600, D, '#9be02a'],
-      [fecha(p), 44, 500, B, '#a6adb3'],
+      [p.partido || (p.jugador ? p.equipo : ''), L.l1, 600, D, '#f4f5f3'],
+      [division(p), L.l2, 600, D, '#9be02a'],
+      [fecha(p), L.l3, 500, B, '#a6adb3'],
     ].filter(l => l[0]);
-    y += 30;
-    for (const [t, s, w, f, col] of lines) { y += s + 26; ctx.fillStyle = col; ctx.font = fit(ctx, t, 980, s, w, f); ctx.fillText(t, W / 2, y); }
+    y += post ? 6 : 30;
+    for (const [t, s, w, f, col] of lines) { y += s + L.gap; ctx.fillStyle = col; ctx.font = fit(ctx, t, 980, s, w, f); ctx.fillText(t, W / 2, y); }
     // @fitnessdpr
-    ctx.font = `800 64px ${D}`; const tag = '@fitnessdpr', tw = ctx.measureText(tag).width + 90;
-    ctx.fillStyle = '#9be02a'; rr(ctx, (W - tw) / 2, H - 230, tw, 104, 52); ctx.fill();
-    ctx.fillStyle = '#0c0f08'; ctx.fillText(tag, W / 2, H - 156);
-    ctx.fillStyle = '#a6adb3'; ctx.font = `500 34px ${B}`; ctx.fillText('fitnessdpr.com', W / 2, H - 70);
+    ctx.font = `800 ${Math.round(L.pillH * .62)}px ${D}`; const tag = '@fitnessdpr', tw = ctx.measureText(tag).width + 90;
+    ctx.fillStyle = '#9be02a'; rr(ctx, (W - tw) / 2, L.pillY, tw, L.pillH, L.pillH / 2); ctx.fill();
+    ctx.fillStyle = '#0c0f08'; ctx.textBaseline = 'middle'; ctx.fillText(tag, W / 2, L.pillY + L.pillH / 2 + 3); ctx.textBaseline = 'alphabetic';
+    if (L.url) { ctx.fillStyle = '#a6adb3'; ctx.font = `500 34px ${B}`; ctx.fillText('fitnessdpr.com', W / 2, H - 70); }
 
     const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .9));
-    const name = 'fitnessdpr-' + (norm(p.jugador || p.equipo || 'story').replace(/[^a-z0-9]+/g, '-') || 'story') + '.jpg';
+    const name = 'fitnessdpr-' + (post ? 'post-' : '') + (norm(p.jugador || p.equipo || 'story').replace(/[^a-z0-9]+/g, '-') || 'story') + '.jpg';
     const file = new File([blob], name, {type: 'image/jpeg'});
     if (navigator.canShare && navigator.canShare({files: [file]})) {
       try { await navigator.share({files: [file]}); } catch (e) {}
     } else {
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
       document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-      toast(en() ? 'Image downloaded: upload it to your story' : 'Imagen descargada: súbela a tu story');
+      toast(en() ? 'Image downloaded: upload it to Instagram' : 'Imagen descargada: súbela a Instagram');
     }
   } catch (e) { toast(en() ? 'Could not create the image' : 'No se ha podido crear la imagen'); }
   finally { if (btn && btn.tagName === 'BUTTON') btn.disabled = false; }
 }
 
-window.FDPR = {SITE, share, story, toast, _division: division, _fecha: fecha};
+window.FDPR = {SITE, share, story, post: p => story(p, 'post'), toast, _division: division, _fecha: fecha};
 })();

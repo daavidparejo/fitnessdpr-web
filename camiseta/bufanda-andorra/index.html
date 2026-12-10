@@ -27,7 +27,7 @@
 <script src="/assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#bufandas">Bufandas</a><span>›</span><b>Andorra</b></nav>
 <article class="ficha">
@@ -38,7 +38,7 @@
     
     <p class="desc" data-en="Scarf of Andorra. Part of the FitnessDPR collection.">Bufanda de Andorra. Pieza de la colección de FitnessDPR.</p>
     <dl class="facts"><dt>Equipo</dt><dd>Andorra</dd><dt>Tipo</dt><dd>Bufanda</dd><dt>Competición</dt><dd>Bufandas</dd></dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button></div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button></div>
   </div>
 </article>
 <section class="rel"><h2>Más de la colección</h2><div class="grid"><a class="card" href="/camiseta/bufanda-sabadell/"><div class="ph"><img src="/thumbs/55360d50ded986824c6fd9d2a595d5ca.jpg" alt="Sabadell" loading="lazy" decoding="async"></div><div class="meta"><b>Sabadell</b><span>Bufanda</span></div></a><a class="card" href="/camiseta/bufanda-milan/"><div class="ph"><span class="mono">M</span></div><div class="meta"><b>Milan</b><span>Bufanda · 2024</span></div></a><a class="card" href="/camiseta/bufanda-bilbao/"><div class="ph"><span class="mono">B</span></div><div class="meta"><b>Bilbao</b><span>Bufanda · 2023</span></div></a><a class="card" href="/camiseta/bufanda-deportivo-de-la-coruna/"><div class="ph"><span class="mono">DD</span></div><div class="meta"><b>Deportivo de la Coruña</b><span>Bufanda · 2022</span></div></a><a class="card" href="/camiseta/bufanda-barca-vs-valencia/"><div class="ph"><span class="mono">BV</span></div><div class="meta"><b>Barça vs Valencia</b><span>Bufanda</span></div></a><a class="card" href="/camiseta/bufanda-river-vs-boca/"><div class="ph"><span class="mono">RV</span></div><div class="meta"><b>River vs Boca</b><span>Bufanda</span></div></a><a class="card" href="/camiseta/bufanda-lleida/"><div class="ph"><span class="mono">L</span></div><div class="meta"><b>Lleida</b><span>Bufanda · 13/14</span></div></a><a class="card" href="/camiseta/bufanda-barca-vs-leverkusen/"><div class="ph"><span class="mono">BV</span></div><div class="meta"><b>Barça vs Leverkusen</b><span>Bufanda · 11/12</span></div></a></div></section>
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": null, "equipo": "Andorra", "partido": null, "competicion": null, "seccion": "Bufandas", "fecha": null, "temporada": null, "fotos": [], "tipo": "Bufanda"}, URL_ = "https://fitnessdpr.com/camiseta/bufanda-andorra/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); })();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
 </script>
 </body></html>

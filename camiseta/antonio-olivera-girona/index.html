@@ -27,7 +27,7 @@
 <script src="/assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#coleccion">Colección</a><span>›</span><b>Antonio Olivera</b></nav>
 <article class="ficha">
@@ -38,7 +38,7 @@
     <p class="team">Girona · 24/25</p>
     <p class="desc" data-en="Training shirt of Antonio Olivera (Girona), 2024/2025 season, Divison Honor Juvenil. Part of the FitnessDPR collection.">Camiseta de entreno de Antonio Olivera (Girona), temporada 2024/2025, Divison Honor Juvenil. Pieza de la colección de FitnessDPR.</p>
     <dl class="facts"><dt>Jugador</dt><dd>Antonio Olivera</dd><dt>Equipo</dt><dd>Girona</dd><dt>Tipo</dt><dd>Camiseta de entreno</dd><dt>Temporada</dt><dd>24/25</dd><dt>Competición</dt><dd>Divison Honor Juvenil</dd><dt>Detalles</dt><dd>Debutando con primer equipo</dd></dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button><button class="btn" id="story" type="button">Subir a story</button></div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button><button class="btn primary" id="story" type="button">Subir a story</button><button class="btn primary" id="post" type="button">Subir a post</button></div>
   </div>
 </article>
 <section class="rel"><h2>Más de la colección</h2><div class="grid"><a class="card" href="/camiseta/jonathan/"><div class="ph"><img src="/thumbs/6bba2eba6d5e5242711bf74f57502480.jpg" alt="Jonathan" loading="lazy" decoding="async"></div><div class="meta"><b>Jonathan</b><span>Villareal Leyendas · Botas · 26/27</span></div></a><a class="card" href="/camiseta/roger-carbo/"><div class="ph"><img src="/thumbs/62c180eab2ad64c227d7299529fd8bc9.jpg" alt="Roger Carbo" loading="lazy" decoding="async"></div><div class="meta"><b>Roger Carbo</b><span>Ronin · Camiseta de entreno · 25/26</span></div></a><a class="card" href="/camiseta/aitor-vives/"><div class="ph"><img src="/thumbs/1f8b3a1b7ede2d9098f36a9b738937a9.jpg" alt="Aitor Vives" loading="lazy" decoding="async"></div><div class="meta"><b>Aitor Vives</b><span>Ronin · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/camiseta-de-partido-igualada/"><div class="ph"><img src="/thumbs/a1dbed87b4a03494f02c22aa7ee402ae.jpg" alt="Igualada" loading="lazy" decoding="async"></div><div class="meta"><b>Igualada</b><span>Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/camiseta-de-partido-vilanova-de-cami/"><div class="ph"><img src="/thumbs/7be1caf9f5d435c5895835cf7ac4aff2.jpg" alt="Vilanova de Cami" loading="lazy" decoding="async"></div><div class="meta"><b>Vilanova de Cami</b><span>Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/siylfarney-nascimiento/"><div class="ph"><img src="/thumbs/9a24447db909a88aa25edcc5e018793f.jpg" alt="Siylfarney Nascimiento" loading="lazy" decoding="async"></div><div class="meta"><b>Siylfarney Nascimiento</b><span>Ousadia · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/fabinho-favares/"><div class="ph"><img src="/thumbs/614d564d629c29d2452f505c6eb46c1e.jpg" alt="Fabinho Favares" loading="lazy" decoding="async"></div><div class="meta"><b>Fabinho Favares</b><span>Liverpool · Camiseta de partido · 24/25</span></div></a><a class="card" href="/camiseta/antonio-olivera-damm/"><div class="ph"><img src="/thumbs/3b8b9aff29c48882179154396d8c6ff6.jpg" alt="Antonio Olivera" loading="lazy" decoding="async"></div><div class="meta"><b>Antonio Olivera</b><span>Damm · Camiseta de entreno · 23/24</span></div></a></div></section>
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": "Antonio Olivera", "equipo": "Girona", "partido": null, "competicion": "Divison Honor Juvenil", "seccion": "Otros (fútbol base y regional)", "fecha": null, "temporada": "2024/2025", "fotos": ["f807e428af64f3b55c46bd80da51b7f4", "5a4facc0f77834db9a32b8770f6efe19"], "tipo": "Camiseta de entreno"}, URL_ = "https://fitnessdpr.com/camiseta/antonio-olivera-girona/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); })();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
 </script>
 </body></html>

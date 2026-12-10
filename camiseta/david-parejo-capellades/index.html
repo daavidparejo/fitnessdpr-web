@@ -27,7 +27,7 @@
 <script src="/assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#coleccion">Colección</a><span>›</span><b>David Parejo</b></nav>
 <article class="ficha">
@@ -38,7 +38,7 @@
     <p class="team">Capellades · 15/16</p>
     <p class="desc" data-en="Match shirt of David Parejo (Capellades), 2015/2016 season. Part of the FitnessDPR collection.">Camiseta de partido de David Parejo (Capellades), temporada 2015/2016. Pieza de la colección de FitnessDPR.</p>
     <dl class="facts"><dt>Jugador</dt><dd>David Parejo</dd><dt>Equipo</dt><dd>Capellades</dd><dt>Tipo</dt><dd>Camiseta de partido</dd><dt>Temporada</dt><dd>15/16</dd><dt>Competición</dt><dd>Fútbol base y regional</dd></dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button></div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button></div>
   </div>
 </article>
 <section class="rel"><h2>Más del mismo equipo</h2><div class="grid"><a class="card" href="/camiseta/judith-parejo/"><div class="ph"><img src="/thumbs/e676d9605c3157821da29919720cbd20.jpg" alt="Judith Parejo" loading="lazy" decoding="async"></div><div class="meta"><b>Judith Parejo</b><span>Capellades · Camiseta de partido · 17/18</span></div></a><a class="card" href="/camiseta/oriol-canadas/"><div class="ph"><img src="/thumbs/7b4cb70ed079340d86a542bbc2b54c6f.jpg" alt="Oriol Cañadas" loading="lazy" decoding="async"></div><div class="meta"><b>Oriol Cañadas</b><span>Capellades · Camiseta de partido · 16/17</span></div></a><a class="card" href="/camiseta/oscar-moya/"><div class="ph"><img src="/thumbs/d6dcedbcf70e50c304a26df52845b675.jpg" alt="Oscar Moya" loading="lazy" decoding="async"></div><div class="meta"><b>Oscar Moya</b><span>Capellades · Camiseta de partido · 16/17</span></div></a><a class="card" href="/camiseta/david-parejo/"><div class="ph"><img src="/thumbs/21e5b3c0f76563ef482c771f8c056808.jpg" alt="David Parejo" loading="lazy" decoding="async"></div><div class="meta"><b>David Parejo</b><span>Capellades · Camiseta de partido · 14/15</span></div></a></div></section>
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": "David Parejo", "equipo": "Capellades", "partido": null, "competicion": null, "seccion": "Otros (fútbol base y regional)", "fecha": null, "temporada": "2015/2016", "fotos": [], "tipo": "Camiseta de partido"}, URL_ = "https://fitnessdpr.com/camiseta/david-parejo-capellades/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); })();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
 </script>
 </body></html>

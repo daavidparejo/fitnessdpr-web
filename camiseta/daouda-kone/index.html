@@ -27,7 +27,7 @@
 <script src="/assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#coleccion">Colección</a><span>›</span><b>Daouda Koné</b></nav>
 <article class="ficha">
@@ -38,7 +38,7 @@
     <p class="team">Atlètic Lleida · 25/26</p>
     <p class="desc" data-en="Match shirt of Daouda Koné (Atlètic Lleida), 2025/2026 season, 2ª RFEF. Match: Terrasa FC vs Atlètic Lleida (15 feb 2026), 0-0. Part of the FitnessDPR collection.">Camiseta de partido de Daouda Koné (Atlètic Lleida), temporada 2025/2026, 2ª RFEF. Partido: Terrasa FC vs Atlètic Lleida (15 feb 2026), 0-0. Pieza de la colección de FitnessDPR.</p>
     <dl class="facts"><dt>Jugador</dt><dd>Daouda Koné</dd><dt>Equipo</dt><dd>Atlètic Lleida</dd><dt>Tipo</dt><dd>Camiseta de partido</dd><dt>Temporada</dt><dd>25/26</dd><dt>Competición</dt><dd>2ª RFEF</dd><dt>Partido</dt><dd>Terrasa FC vs Atlètic Lleida</dd><dt>Fecha</dt><dd>15 feb 2026</dd><dt>Resultado</dt><dd>0-0</dd><dt>Detalles</dt><dd>No jugo</dd></dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button><button class="btn" id="story" type="button">Subir a story</button></div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button><button class="btn primary" id="story" type="button">Subir a story</button><button class="btn primary" id="post" type="button">Subir a post</button></div>
   </div>
 </article>
 <section class="rel"><h2>Más de la colección</h2><div class="grid"><a class="card" href="/camiseta/bilal-achhiba/"><div class="ph"><img src="/thumbs/a2f73da45c129d1ce6579fac92237c6e.jpg" alt="Bilal Achhiba" loading="lazy" decoding="async"></div><div class="meta"><b>Bilal Achhiba</b><span>Manresa · Camiseta de partido · 26/27</span></div></a><a class="card" href="/camiseta/daouda-kone-manresa/"><div class="ph"><img src="/thumbs/153d39d4de9acf9a9582ef1f57febe7d.jpg" alt="Daouda Koné" loading="lazy" decoding="async"></div><div class="meta"><b>Daouda Koné</b><span>Manresa · Camiseta de partido · 26/27</span></div></a><a class="card" href="/camiseta/adrian-beamonte/"><div class="ph"><img src="/thumbs/9d37e4eaf6251ba273ac940348396ffc.jpg" alt="Adrian Beamonte" loading="lazy" decoding="async"></div><div class="meta"><b>Adrian Beamonte</b><span>Terrasa · Botas · 25/26</span></div></a><a class="card" href="/camiseta/derik-osede/"><div class="ph"><img src="/thumbs/51f16ee1b4511361628f6056894ec1d1.jpg" alt="Derik Osede" loading="lazy" decoding="async"></div><div class="meta"><b>Derik Osede</b><span>Barbastro · Camiseta de entreno · 25/26</span></div></a><a class="card" href="/camiseta/ibra/"><div class="ph"><img src="/thumbs/67576ca21f726b65137850cbfa46c7d7.jpg" alt="Ibra" loading="lazy" decoding="async"></div><div class="meta"><b>Ibra</b><span>Barbastro · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/alberto-benito/"><div class="ph"><img src="/thumbs/5b44a00cf382a7b18d128ffd00ac3e6b.jpg" alt="Alberto Benito" loading="lazy" decoding="async"></div><div class="meta"><b>Alberto Benito</b><span>Reus Reddis · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/quique-teijo/"><div class="ph"><img src="/thumbs/ca54fc757fbb641f2cd14effab789324.jpg" alt="Quique Teijo" loading="lazy" decoding="async"></div><div class="meta"><b>Quique Teijo</b><span>Deportivo Fabril · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/bruno-moncayo/"><div class="ph"><img src="/thumbs/9e263a44a429f532e080cfe578722ebb.jpg" alt="Bruno Moncayo" loading="lazy" decoding="async"></div><div class="meta"><b>Bruno Moncayo</b><span>Real Unión · Camiseta de partido · 12/13</span></div></a></div></section>
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": "Daouda Koné", "equipo": "Atlètic Lleida", "partido": "Terrasa FC vs Atlètic Lleida", "competicion": "2ª RFEF", "seccion": "2ª RFEF", "fecha": "2026-02-15", "temporada": "2025/2026", "fotos": ["ede2737d2fa20984ecbb8ca93174857e", "9283399db9c58e9b5ec0805e58850d24"], "tipo": "Camiseta de partido"}, URL_ = "https://fitnessdpr.com/camiseta/daouda-kone/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); })();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
 </script>
 </body></html>

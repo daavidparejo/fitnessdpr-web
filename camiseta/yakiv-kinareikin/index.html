@@ -27,7 +27,7 @@
 <script src="/assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#coleccion">Colección</a><span>›</span><b>Yakiv Kinareikin</b></nav>
 <article class="ficha">
@@ -38,7 +38,7 @@
     <p class="team">Villareal B · 25/26</p>
     <p class="desc" data-en="Gloves of Yakiv Kinareikin (Villareal B), 2025/2026 season, 1ª RFEF. Match: Europa vs Villareal B (11 may 2026), 3-3. Part of the FitnessDPR collection.">Guantes de Yakiv Kinareikin (Villareal B), temporada 2025/2026, 1ª RFEF. Partido: Europa vs Villareal B (11 may 2026), 3-3. Pieza de la colección de FitnessDPR.</p>
     <dl class="facts"><dt>Jugador</dt><dd>Yakiv Kinareikin</dd><dt>Equipo</dt><dd>Villareal B</dd><dt>Tipo</dt><dd>Guantes</dd><dt>Temporada</dt><dd>25/26</dd><dt>Competición</dt><dd>1ª RFEF</dd><dt>Partido</dt><dd>Europa vs Villareal B</dd><dt>Fecha</dt><dd>11 may 2026</dd><dt>Resultado</dt><dd>3-3</dd></dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button><button class="btn" id="story" type="button">Subir a story</button></div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button><button class="btn primary" id="story" type="button">Subir a story</button><button class="btn primary" id="post" type="button">Subir a post</button></div>
   </div>
 </article>
 <section class="rel"><h2>Más del mismo equipo</h2><div class="grid"><a class="card" href="/camiseta/manfa-keita/"><div class="ph"><img src="/thumbs/f4a1ebd708399d0682a3830039fd04fd.jpg" alt="Manfa Keita" loading="lazy" decoding="async"></div><div class="meta"><b>Manfa Keita</b><span>Villareal B · Camiseta de partido · 26/27</span></div></a><a class="card" href="/camiseta/douga-fofana/"><div class="ph"><img src="/thumbs/433897b505b8e6290bfbc38f93269b06.jpg" alt="Douga Fofana" loading="lazy" decoding="async"></div><div class="meta"><b>Douga Fofana</b><span>Villareal B · Camiseta de partido · 26/27</span></div></a></div></section>
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": "Yakiv Kinareikin", "equipo": "Villareal B", "partido": "Europa vs Villareal B", "competicion": "1ª RFEF", "seccion": "1ª RFEF", "fecha": "2026-05-11", "temporada": "2025/2026", "fotos": ["4eea337ed5c0eb39159ef9257a2fb35e", "542ac7ba524cc66065111bcbd5dc422e"], "tipo": "Guantes"}, URL_ = "https://fitnessdpr.com/camiseta/yakiv-kinareikin/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); })();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
 </script>
 </body></html>

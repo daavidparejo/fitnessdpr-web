@@ -27,7 +27,7 @@
 <script src="/assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#coleccion">Colección</a><span>›</span><b>Bilal Achhiba</b></nav>
 <article class="ficha">
@@ -38,7 +38,7 @@
     <p class="team">Manresa · 26/27</p>
     <p class="desc" data-en="Match shirt of Bilal Achhiba (Manresa), 2026/2027 season, Copa Del Rey. Match: Manresa vs Sant Andreu (27 oct 2026), 2-2. Part of the FitnessDPR collection.">Camiseta de partido de Bilal Achhiba (Manresa), temporada 2026/2027, Copa Del Rey. Partido: Manresa vs Sant Andreu (27 oct 2026), 2-2. Pieza de la colección de FitnessDPR.</p>
     <dl class="facts"><dt>Jugador</dt><dd>Bilal Achhiba</dd><dt>Equipo</dt><dd>Manresa</dd><dt>Tipo</dt><dd>Camiseta de partido</dd><dt>Temporada</dt><dd>26/27</dd><dt>Competición</dt><dd>Copa Del Rey</dd><dt>Partido</dt><dd>Manresa vs Sant Andreu</dd><dt>Fecha</dt><dd>27 oct 2026</dd><dt>Resultado</dt><dd>2-2</dd></dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button><button class="btn" id="story" type="button">Subir a story</button></div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button><button class="btn primary" id="story" type="button">Subir a story</button><button class="btn primary" id="post" type="button">Subir a post</button></div>
   </div>
 </article>
 <section class="rel"><h2>Más del mismo equipo</h2><div class="grid"><a class="card" href="/camiseta/daouda-kone-manresa/"><div class="ph"><img src="/thumbs/153d39d4de9acf9a9582ef1f57febe7d.jpg" alt="Daouda Koné" loading="lazy" decoding="async"></div><div class="meta"><b>Daouda Koné</b><span>Manresa · Camiseta de partido · 26/27</span></div></a><a class="card" href="/camiseta/matheus-teixeira/"><div class="ph"><img src="/thumbs/90d42a08b2f4e3b8010c6827e8981dd8.jpg" alt="Matheus Teixeira" loading="lazy" decoding="async"></div><div class="meta"><b>Matheus Teixeira</b><span>Manresa · Camiseta de partido · 25/26</span></div></a></div></section>
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": "Bilal Achhiba", "equipo": "Manresa", "partido": "Manresa vs Sant Andreu", "competicion": "Copa Del Rey", "seccion": "2ª RFEF", "fecha": "2026-10-27", "temporada": "2026/2027", "fotos": ["a2f73da45c129d1ce6579fac92237c6e", "d5da0ccb7b132231ddc931747a76d6aa"], "tipo": "Camiseta de partido"}, URL_ = "https://fitnessdpr.com/camiseta/bilal-achhiba/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); })();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
 </script>
 </body></html>

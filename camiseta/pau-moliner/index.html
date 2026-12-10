@@ -27,7 +27,7 @@
 <script src="/assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#coleccion">Colección</a><span>›</span><b>Pau Moliner</b></nav>
 <article class="ficha">
@@ -38,7 +38,7 @@
     <p class="team">Vilassar de Mar · 25/26</p>
     <p class="desc" data-en="Match shirt of Pau Moliner (Vilassar de Mar), 2025/2026 season, 3ª RFEF. Match: Vilassar de Mar vs Tona (3 may 2026). Part of the FitnessDPR collection.">Camiseta de partido de Pau Moliner (Vilassar de Mar), temporada 2025/2026, 3ª RFEF. Partido: Vilassar de Mar vs Tona (3 may 2026). Pieza de la colección de FitnessDPR.</p>
     <dl class="facts"><dt>Jugador</dt><dd>Pau Moliner</dd><dt>Equipo</dt><dd>Vilassar de Mar</dd><dt>Tipo</dt><dd>Camiseta de partido</dd><dt>Temporada</dt><dd>25/26</dd><dt>Competición</dt><dd>3ª RFEF</dd><dt>Partido</dt><dd>Vilassar de Mar vs Tona</dd><dt>Fecha</dt><dd>3 may 2026</dd><dt>Detalles</dt><dd>Entreno Espanyol</dd></dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button><button class="btn" id="story" type="button">Subir a story</button></div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button><button class="btn primary" id="story" type="button">Subir a story</button><button class="btn primary" id="post" type="button">Subir a post</button></div>
   </div>
 </article>
 <section class="rel"><h2>Más de la colección</h2><div class="grid"><a class="card" href="/camiseta/llorenc-busquets/"><div class="ph"><img src="/thumbs/77b28acb210008140a430e9d526290b8.jpg" alt="Llorenç Busquets" loading="lazy" decoding="async"></div><div class="meta"><b>Llorenç Busquets</b><span>Peralada · Camiseta de partido · 26/27</span></div></a><a class="card" href="/camiseta/toni-peris/"><div class="ph"><img src="/thumbs/459ad434a194bb0de93e5690bbf6cce0.jpg" alt="Toni Peris" loading="lazy" decoding="async"></div><div class="meta"><b>Toni Peris</b><span>Badalona · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/ruben-cruz/"><div class="ph"><img src="/thumbs/fe7e47ab5b8be4bbf0255f066d7ca7d9.jpg" alt="Rubén Cruz" loading="lazy" decoding="async"></div><div class="meta"><b>Rubén Cruz</b><span>Hospitalet · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/javi-lopez/"><div class="ph"><img src="/thumbs/19c15a9bbe30b89e098611acde0c93db.jpg" alt="Javi López" loading="lazy" decoding="async"></div><div class="meta"><b>Javi López</b><span>Cerdanyola · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/antonio-olivera-lleida-esportiu/"><div class="ph"><img src="/thumbs/9a895bb985fb82d8cf894aa0158dfb4c.jpg" alt="Antonio Olivera" loading="lazy" decoding="async"></div><div class="meta"><b>Antonio Olivera</b><span>Lleida Esportiu · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/ingoma-mwanza/"><div class="ph"><img src="/thumbs/cf910a2b7c824f4162922514fd7d1340.jpg" alt="Ingoma Mwanza" loading="lazy" decoding="async"></div><div class="meta"><b>Ingoma Mwanza</b><span>Melilla · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/antonio-olivera/"><div class="ph"><img src="/thumbs/8958ed283b21efd8fb9b11b6abb261b1.jpg" alt="Antonio Olivera" loading="lazy" decoding="async"></div><div class="meta"><b>Antonio Olivera</b><span>Lleida Esportiu · Guantes · 25/26</span></div></a><a class="card" href="/camiseta/matheus-teixeira/"><div class="ph"><img src="/thumbs/90d42a08b2f4e3b8010c6827e8981dd8.jpg" alt="Matheus Teixeira" loading="lazy" decoding="async"></div><div class="meta"><b>Matheus Teixeira</b><span>Manresa · Camiseta de partido · 25/26</span></div></a></div></section>
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": "Pau Moliner", "equipo": "Vilassar de Mar", "partido": "Vilassar de Mar vs Tona", "competicion": "3ª RFEF", "seccion": "3ª RFEF", "fecha": "2026-05-03", "temporada": "2025/2026", "fotos": ["e2bb245599e694735bdf9bd4b587d3d0", "fe84cef667f2fa774f032af8115cbfcc"], "tipo": "Camiseta de partido"}, URL_ = "https://fitnessdpr.com/camiseta/pau-moliner/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); })();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
 </script>
 </body></html>

@@ -27,7 +27,7 @@
 <script src="/assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#coleccion">Colección</a><span>›</span><b>Adrian Walter</b></nav>
 <article class="ficha">
@@ -38,7 +38,7 @@
     <p class="team">Selección Perú · 24/25</p>
     <p class="desc" data-en="Match shirt of Adrian Walter (Selección Perú), 2024/2025 season, Conmebol. Part of the FitnessDPR collection.">Camiseta de partido de Adrian Walter (Selección Perú), temporada 2024/2025, Conmebol. Pieza de la colección de FitnessDPR.</p>
     <dl class="facts"><dt>Jugador</dt><dd>Adrian Walter</dd><dt>Equipo</dt><dd>Selección Perú</dd><dt>Tipo</dt><dd>Camiseta de partido</dd><dt>Temporada</dt><dd>24/25</dd><dt>Competición</dt><dd>Conmebol</dd><dt>Detalles</dt><dd>Jugando la conmebol sub-20</dd></dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button><button class="btn" id="story" type="button">Subir a story</button></div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button><button class="btn primary" id="story" type="button">Subir a story</button><button class="btn primary" id="post" type="button">Subir a post</button></div>
   </div>
 </article>
 <section class="rel"><h2>Más de la colección</h2><div class="grid"><a class="card" href="/camiseta/antonio-perez-barca/"><div class="ph"><img src="/thumbs/23ab9ef67baef7696b08b7ea7b1af53a.jpg" alt="Antonio Perez" loading="lazy" decoding="async"></div><div class="meta"><b>Antonio Perez</b><span>Barça · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/nil-roca/"><div class="ph"><span class="mono">NR</span></div><div class="meta"><b>Nil Roca</b><span>Benfica · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/raul-campos/"><div class="ph"><img src="/thumbs/590e3e084f9b246eb1f06786e3cdd10b.jpg" alt="Raul Campos" loading="lazy" decoding="async"></div><div class="meta"><b>Raul Campos</b><span>Manzanares · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/alex-joseph/"><div class="ph"><img src="/thumbs/633602c7138536fb66c7c28e18aa5838.jpg" alt="Alex Joseph" loading="lazy" decoding="async"></div><div class="meta"><b>Alex Joseph</b><span>Espanyol · Camiseta de entreno · 25/26</span></div></a><a class="card" href="/camiseta/gabriel-ligeiro/"><div class="ph"><span class="mono">GL</span></div><div class="meta"><b>Gabriel Ligeiro</b><span>Pozo Murcia · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/elpozo/"><div class="ph"><img src="/thumbs/c07b2809b472eef20c835f49e8f95108.jpg" alt="Elpozo" loading="lazy" decoding="async"></div><div class="meta"><b>Elpozo</b><span>Pozo Murcia · Camiseta de entreno · 25/26</span></div></a><a class="card" href="/camiseta/fits/"><div class="ph"><img src="/thumbs/9542a91a7c2739831aea255565cb78b8.jpg" alt="Fits" loading="lazy" decoding="async"></div><div class="meta"><b>Fits</b><span>Barça · Zapatillas · 25/26</span></div></a><a class="card" href="/camiseta/antonio-perez/"><div class="ph"><img src="/thumbs/216fbd8d79b9fca23eef3a0b5248f34e.jpg" alt="Antonio Perez" loading="lazy" decoding="async"></div><div class="meta"><b>Antonio Perez</b><span>Barça · Zapatillas · 25/26</span></div></a></div></section>
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": "Adrian Walter", "equipo": "Selección Perú", "partido": null, "competicion": "Conmebol", "seccion": "Otros deportes", "fecha": null, "temporada": "2024/2025", "fotos": ["a72b45478e7fc314be8a74b791c61418", "34d1a5c873c2809b6eec1d29c28a02a7"], "tipo": "Camiseta de partido"}, URL_ = "https://fitnessdpr.com/camiseta/adrian-walter/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); })();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
 </script>
 </body></html>

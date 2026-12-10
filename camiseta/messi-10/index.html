@@ -27,7 +27,7 @@
 <script src="/assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#compradas">De tienda</a><span>›</span><b>Messi 10</b></nav>
 <article class="ficha">
@@ -38,7 +38,7 @@
     <p class="team">Barça · 11/12</p>
     <p class="desc" data-en="Retail shirt of Messi 10 (Barça), 2011/2012 season. Part of the FitnessDPR collection.">Camiseta de tienda de Messi 10 (Barça), temporada 2011/2012. Pieza de la colección de FitnessDPR.</p>
     <dl class="facts"><dt>Jugador</dt><dd>Messi 10</dd><dt>Equipo</dt><dd>Barça</dd><dt>Tipo</dt><dd>Camiseta de tienda</dd><dt>Temporada</dt><dd>11/12</dd><dt>Competición</dt><dd>De tienda</dd><dt>Detalles</dt><dd>Partido - 1º Equipación</dd></dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button></div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button></div>
   </div>
 </article>
 <section class="rel"><h2>Más del mismo equipo</h2><div class="grid"><a class="card" href="/camiseta/antonio-perez-barca/"><div class="ph"><img src="/thumbs/23ab9ef67baef7696b08b7ea7b1af53a.jpg" alt="Antonio Perez" loading="lazy" decoding="async"></div><div class="meta"><b>Antonio Perez</b><span>Barça · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/fits/"><div class="ph"><img src="/thumbs/9542a91a7c2739831aea255565cb78b8.jpg" alt="Fits" loading="lazy" decoding="async"></div><div class="meta"><b>Fits</b><span>Barça · Zapatillas · 25/26</span></div></a><a class="card" href="/camiseta/antonio-perez/"><div class="ph"><img src="/thumbs/216fbd8d79b9fca23eef3a0b5248f34e.jpg" alt="Antonio Perez" loading="lazy" decoding="async"></div><div class="meta"><b>Antonio Perez</b><span>Barça · Zapatillas · 25/26</span></div></a><a class="card" href="/camiseta/eloi-cervera/"><div class="ph"><span class="mono">EC</span></div><div class="meta"><b>Eloi Cervera</b><span>Barça · Camiseta de partido · 24/25</span></div></a><a class="card" href="/camiseta/camiseta-de-tienda-barca-2023-2024/"><div class="ph"><span class="mono">B</span></div><div class="meta"><b>Barça</b><span>Camiseta de tienda · 23/24</span></div></a><a class="card" href="/camiseta/camiseta-de-tienda-barca-2017-2018/"><div class="ph"><span class="mono">B</span></div><div class="meta"><b>Barça</b><span>Camiseta de tienda · 17/18</span></div></a><a class="card" href="/camiseta/camiseta-de-tienda-barca-2014-2015/"><div class="ph"><span class="mono">B</span></div><div class="meta"><b>Barça</b><span>Camiseta de tienda · 14/15</span></div></a><a class="card" href="/camiseta/camiseta-de-tienda-barca-2013-2014/"><div class="ph"><span class="mono">B</span></div><div class="meta"><b>Barça</b><span>Camiseta de tienda · 13/14</span></div></a></div></section>
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": "Messi 10", "equipo": "Barça", "partido": null, "competicion": null, "seccion": "Compradas", "fecha": null, "temporada": "2011/2012", "fotos": [], "tipo": "Camiseta de tienda"}, URL_ = "https://fitnessdpr.com/camiseta/messi-10/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); })();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
 </script>
 </body></html>

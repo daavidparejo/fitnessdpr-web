@@ -27,7 +27,7 @@
 <script src="/assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#coleccion">Colección</a><span>›</span><b>Gabriel Ligeiro</b></nav>
 <article class="ficha">
@@ -38,7 +38,7 @@
     <p class="team">Pozo Murcia · 25/26</p>
     <p class="desc" data-en="Match shirt of Gabriel Ligeiro (Pozo Murcia), 2025/2026 season, 1ª division futsal. Match: Barça vs Pozo Murcia (8 may 2026), 4-3. Part of the FitnessDPR collection.">Camiseta de partido de Gabriel Ligeiro (Pozo Murcia), temporada 2025/2026, 1ª division futsal. Partido: Barça vs Pozo Murcia (8 may 2026), 4-3. Pieza de la colección de FitnessDPR.</p>
     <dl class="facts"><dt>Jugador</dt><dd>Gabriel Ligeiro</dd><dt>Equipo</dt><dd>Pozo Murcia</dd><dt>Tipo</dt><dd>Camiseta de partido</dd><dt>Temporada</dt><dd>25/26</dd><dt>Competición</dt><dd>1ª division futsal</dd><dt>Partido</dt><dd>Barça vs Pozo Murcia</dd><dt>Fecha</dt><dd>8 may 2026</dd><dt>Resultado</dt><dd>4-3</dd></dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button></div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button></div>
   </div>
 </article>
 <section class="rel"><h2>Más de la colección</h2><div class="grid"><a class="card" href="/camiseta/antonio-perez-barca/"><div class="ph"><img src="/thumbs/23ab9ef67baef7696b08b7ea7b1af53a.jpg" alt="Antonio Perez" loading="lazy" decoding="async"></div><div class="meta"><b>Antonio Perez</b><span>Barça · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/nil-roca/"><div class="ph"><span class="mono">NR</span></div><div class="meta"><b>Nil Roca</b><span>Benfica · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/raul-campos/"><div class="ph"><img src="/thumbs/590e3e084f9b246eb1f06786e3cdd10b.jpg" alt="Raul Campos" loading="lazy" decoding="async"></div><div class="meta"><b>Raul Campos</b><span>Manzanares · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/alex-joseph/"><div class="ph"><img src="/thumbs/633602c7138536fb66c7c28e18aa5838.jpg" alt="Alex Joseph" loading="lazy" decoding="async"></div><div class="meta"><b>Alex Joseph</b><span>Espanyol · Camiseta de entreno · 25/26</span></div></a><a class="card" href="/camiseta/elpozo/"><div class="ph"><img src="/thumbs/c07b2809b472eef20c835f49e8f95108.jpg" alt="Elpozo" loading="lazy" decoding="async"></div><div class="meta"><b>Elpozo</b><span>Pozo Murcia · Camiseta de entreno · 25/26</span></div></a><a class="card" href="/camiseta/fits/"><div class="ph"><img src="/thumbs/9542a91a7c2739831aea255565cb78b8.jpg" alt="Fits" loading="lazy" decoding="async"></div><div class="meta"><b>Fits</b><span>Barça · Zapatillas · 25/26</span></div></a><a class="card" href="/camiseta/antonio-perez/"><div class="ph"><img src="/thumbs/216fbd8d79b9fca23eef3a0b5248f34e.jpg" alt="Antonio Perez" loading="lazy" decoding="async"></div><div class="meta"><b>Antonio Perez</b><span>Barça · Zapatillas · 25/26</span></div></a><a class="card" href="/camiseta/joaquin-gutierrez/"><div class="ph"><img src="/thumbs/b748a35506069c872aee933edd77c3ad.jpg" alt="Joaquín Gutiérrez" loading="lazy" decoding="async"></div><div class="meta"><b>Joaquín Gutiérrez</b><span>Melistar FS · Camiseta de partido · 25/26</span></div></a></div></section>
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": "Gabriel Ligeiro", "equipo": "Pozo Murcia", "partido": "Barça vs Pozo Murcia", "competicion": "1ª division futsal", "seccion": "Otros deportes", "fecha": "2026-05-08", "temporada": "2025/2026", "fotos": [], "tipo": "Camiseta de partido"}, URL_ = "https://fitnessdpr.com/camiseta/gabriel-ligeiro/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); })();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
 </script>
 </body></html>

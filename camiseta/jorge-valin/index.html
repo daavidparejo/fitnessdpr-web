@@ -27,7 +27,7 @@
 <script src="/assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#coleccion">Colección</a><span>›</span><b>Jorge Valín</b></nav>
 <article class="ficha">
@@ -38,7 +38,7 @@
     <p class="team">UE Santa Coloma · 24/25</p>
     <p class="desc" data-en="Match shirt of Jorge Valín (UE Santa Coloma), 2024/2025 season, 1ª Divisió d’Andorra. Part of the FitnessDPR collection.">Camiseta de partido de Jorge Valín (UE Santa Coloma), temporada 2024/2025, 1ª Divisió d’Andorra. Pieza de la colección de FitnessDPR.</p>
     <dl class="facts"><dt>Jugador</dt><dd>Jorge Valín</dd><dt>Equipo</dt><dd>UE Santa Coloma</dd><dt>Tipo</dt><dd>Camiseta de partido</dd><dt>Temporada</dt><dd>24/25</dd><dt>Competición</dt><dd>1ª Divisió d’Andorra</dd><dt>Detalles</dt><dd>Quedando 3º en la clasificación</dd></dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button><button class="btn" id="story" type="button">Subir a story</button></div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button><button class="btn primary" id="story" type="button">Subir a story</button><button class="btn primary" id="post" type="button">Subir a post</button></div>
   </div>
 </article>
 <section class="rel"><h2>Más de la colección</h2><div class="grid"><a class="card" href="/camiseta/karim-el-debes/"><div class="ph"><img src="/thumbs/118d37fb888abed6b85bde791ed3c624.jpg" alt="Karim el Debes" loading="lazy" decoding="async"></div><div class="meta"><b>Karim el Debes</b><span>Al Ahly · Camiseta de partido · 26/27</span></div></a><a class="card" href="/camiseta/ahmed-eid/"><div class="ph"><img src="/thumbs/000ccfebceda1a2a8e81f96bb3a6c014.jpg" alt="Ahmed Eid" loading="lazy" decoding="async"></div><div class="meta"><b>Ahmed Eid</b><span>Al Ahly · Camiseta de partido · 26/27</span></div></a><a class="card" href="/camiseta/guillaume-lopez-seleccion-andorra/"><div class="ph"><img src="/thumbs/410b807705b761baa694a0899382cdaf.jpg" alt="Guillaume Lopez" loading="lazy" decoding="async"></div><div class="meta"><b>Guillaume Lopez</b><span>Selección Andorra · Pantalón · 25/26</span></div></a><a class="card" href="/camiseta/michael-grimm/"><div class="ph"><img src="/thumbs/4796249c0b376c6b7f444b8a89934186.jpg" alt="Michael Grimm" loading="lazy" decoding="async"></div><div class="meta"><b>Michael Grimm</b><span>Carroi · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/gustaf-lagerbielke/"><div class="ph"><img src="/thumbs/b4fc55aa56814bdedac030756c490fdf.jpg" alt="Gustaf Lagerbielke" loading="lazy" decoding="async"></div><div class="meta"><b>Gustaf Lagerbielke</b><span>SC Braga · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/lucas-schoofs/"><div class="ph"><span class="mono">LS</span></div><div class="meta"><b>Lucas Schoofs</b><span>Lommel SK · Camiseta de entreno · 25/26</span></div></a><a class="card" href="/camiseta/gerard-sola/"><div class="ph"><img src="/thumbs/23b79d74c054b30d7d8a9ba8f413ac1b.jpg" alt="Gerard Solá" loading="lazy" decoding="async"></div><div class="meta"><b>Gerard Solá</b><span>Selección Andorra · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/jose-bejarano/"><div class="ph"><img src="/thumbs/53df681ee7ec4c6009e849e1452f1aaf.jpg" alt="Jose Bejarano" loading="lazy" decoding="async"></div><div class="meta"><b>Jose Bejarano</b><span>Santa Coloma · Camiseta de partido · 24/25</span></div></a></div></section>
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": "Jorge Valín", "equipo": "UE Santa Coloma", "partido": null, "competicion": "1ª Divisió d’Andorra", "seccion": "Selecciones y otros países", "fecha": null, "temporada": "2024/2025", "fotos": ["34e35e16e744aeef712b21bb1a070d45", "8c457bf3da06c32544f59ef513cf3093"], "tipo": "Camiseta de partido"}, URL_ = "https://fitnessdpr.com/camiseta/jorge-valin/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); })();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
 </script>
 </body></html>

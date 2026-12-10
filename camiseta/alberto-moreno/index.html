@@ -27,7 +27,7 @@
 <script src="/assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#coleccion">Colección</a><span>›</span><b>Alberto Moreno</b></nav>
 <article class="ficha">
@@ -38,7 +38,7 @@
     <p class="team">Villareal CF · 23/24</p>
     <p class="desc" data-en="Match shirt of Alberto Moreno (Villareal CF), 2023/2024 season, Europa League. Match: Olympique Marseille vs Villareal CF (7 mar 2024), 4-0. Part of the FitnessDPR collection.">Camiseta de partido de Alberto Moreno (Villareal CF), temporada 2023/2024, Europa League. Partido: Olympique Marseille vs Villareal CF (7 mar 2024), 4-0. Pieza de la colección de FitnessDPR.</p>
     <dl class="facts"><dt>Jugador</dt><dd>Alberto Moreno</dd><dt>Equipo</dt><dd>Villareal CF</dd><dt>Tipo</dt><dd>Camiseta de partido</dd><dt>Temporada</dt><dd>23/24</dd><dt>Competición</dt><dd>Europa League</dd><dt>Partido</dt><dd>Olympique Marseille vs Villareal CF</dd><dt>Fecha</dt><dd>7 mar 2024</dd><dt>Resultado</dt><dd>4-0</dd><dt>Detalles</dt><dd>Octavos de final la ida y expulsion de Alberto en el partido</dd></dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button></div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button></div>
   </div>
 </article>
 <section class="rel"><h2>Más de la colección</h2><div class="grid"><a class="card" href="/camiseta/jorge-castillo/"><div class="ph"><img src="/thumbs/bed107e1e5cd8fc1d9359ad494509d59.jpg" alt="Jorge Castillo" loading="lazy" decoding="async"></div><div class="meta"><b>Jorge Castillo</b><span>Atlético de Madrid · Camiseta de partido · 26/27</span></div></a><a class="card" href="/camiseta/matia-barzic/"><div class="ph"><img src="/thumbs/3363f2f1462cb07f85e55179140199d7.jpg" alt="Matia Barzic" loading="lazy" decoding="async"></div><div class="meta"><b>Matia Barzic</b><span>Elche · Camiseta de partido · 26/27</span></div></a><a class="card" href="/camiseta/luis-mario-milla-arbitro-var/"><div class="ph"><img src="/thumbs/20e24779489208d9e5012a22ddef5381.jpg" alt="Luis Mario Milla" loading="lazy" decoding="async"></div><div class="meta"><b>Luis Mario Milla</b><span>Arbitro VAR · Tarjeta · 25/26</span></div></a><a class="card" href="/camiseta/mikel-aranburu/"><div class="ph"><img src="/thumbs/26208f1715841ee7247c9f29126f418b.jpg" alt="Mikel Aranburu" loading="lazy" decoding="async"></div><div class="meta"><b>Mikel Aranburu</b><span>Real Sociedad · Camiseta de entreno · 25/26</span></div></a><a class="card" href="/camiseta/luis-mario-milla/"><div class="ph"><img src="/thumbs/491dd1b7b51a6ea2dc2c801d4e17b8e5.jpg" alt="Luis Mario Milla" loading="lazy" decoding="async"></div><div class="meta"><b>Luis Mario Milla</b><span>Arbitro VAR · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/marcos-llorente/"><div class="ph"><span class="mono">ML</span></div><div class="meta"><b>Marcos Llorente</b><span>Atlético de Madrid · Camiseta de partido · 24/25</span></div></a><a class="card" href="/camiseta/alexander-sorloth/"><div class="ph"><span class="mono">AS</span></div><div class="meta"><b>Alexander Sörloth</b><span>Villareal CF · Camiseta de partido · 23/24</span></div></a><a class="card" href="/camiseta/angel-troncho/"><div class="ph"><img src="/thumbs/acb5a5042cdf19f275c01471cba8691b.jpg" alt="Ángel Troncho" loading="lazy" decoding="async"></div><div class="meta"><b>Ángel Troncho</b><span>SD Eibar · Camiseta de partido · 23/24</span></div></a></div></section>
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": "Alberto Moreno", "equipo": "Villareal CF", "partido": "Olympique Marseille vs Villareal CF", "competicion": "Europa League", "seccion": "LaLiga", "fecha": "2024-03-07", "temporada": "2023/2024", "fotos": [], "tipo": "Camiseta de partido"}, URL_ = "https://fitnessdpr.com/camiseta/alberto-moreno/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); })();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
 </script>
 </body></html>

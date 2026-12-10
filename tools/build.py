@@ -124,9 +124,8 @@ def patch(code, old, new, what, regex=False):
 
 
 EXTRA_CSS = r'''
-.dha{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.dha .btn{padding:7px 12px}
-@media (max-width:560px){.dh{flex-wrap:wrap}.dh h2{flex-basis:100%;font-size:24px}.dha{width:100%;justify-content:stretch}.dha .btn{flex:1}}
+.dact{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 16px}
+.dact .btn{padding:12px 14px;font-size:16px}
 .colab{margin:34px 0 0;padding:0}
 .colab-in{background:radial-gradient(120% 120% at 100% 0%,#1d2a0c 0%,var(--ink) 65%);color:var(--ink-fg);border-radius:16px;padding:26px 24px;display:grid;gap:18px;grid-template-columns:1.6fr 1fr;align-items:center}
 .colab h2{font:800 34px/1 var(--display);margin:0 0 6px;text-transform:uppercase;letter-spacing:.01em}
@@ -142,9 +141,41 @@ EXTRA_CSS = r'''
 button.social{cursor:pointer}
 #fdpr-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#121518;color:#f4f5f3;padding:10px 16px;border-radius:10px;font:500 14px Inter,system-ui,sans-serif;opacity:0;pointer-events:none;transition:.2s;z-index:1000;box-shadow:0 8px 30px rgba(0,0,0,.3)}
 #fdpr-toast.show{opacity:1;transform:translate(-50%,0)}
-#fdpr-lang{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:calc(14px + env(safe-area-inset-right,0px));box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:50;font:700 12px Inter,system-ui,sans-serif;letter-spacing:.06em;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(18,21,24,.75);color:#f4f5f3;cursor:pointer;backdrop-filter:blur(6px)}
+#fdpr-lang{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:50;font:700 12px Inter,system-ui,sans-serif;letter-spacing:.06em;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(18,21,24,.75);color:#f4f5f3;cursor:pointer;backdrop-filter:blur(6px)}
 #fdpr-lang:hover{border-color:#9be02a}
 .noscript-list{padding:20px}
+/* lectura fácil: letra y botones más grandes, todo a la vista */
+body{font-size:16px}
+.btn{font-size:15px;padding:10px 16px}
+dl.facts dt{font-size:13px}
+dl.facts dd{font-size:16px}
+.galnav{font-size:14px}
+.sports{flex-wrap:wrap}
+@media (max-width:600px){
+  body{font-size:16px}
+  .sheets{flex-wrap:wrap;overflow:visible;margin:0 0 12px;padding:0;gap:8px}
+  .sheet{padding:9px 14px}
+  .sheet .y{font-size:17px}
+  .sheet .c{font-size:13px}
+  .sports{flex-wrap:wrap;overflow:visible;margin:0 0 12px;padding:0}
+  .sport{font-size:15px;padding:8px 14px}
+  .links .row{flex-wrap:wrap;overflow:visible;gap:8px}
+  .links h4{width:100%;font-size:12px}
+  .links .social{font-size:15px;padding:8px 13px}
+  nav.tabs .wrap{flex-wrap:wrap;justify-content:center;gap:4px}
+  nav.tabs button{font-size:16px;padding:8px 7px}
+  .summary .lead{font-size:17px}
+  .tile b{font-size:22px}
+  .tile span{font-size:14px}
+  .filters input,.filters select{font-size:16px;padding:11px 10px}
+  .filters select{flex:1 1 100%;width:100%}
+  .count{font-size:14px}
+  .meta .who{font-size:18px}
+  .meta .team{font-size:14px}
+  .meta .sub{font-size:13px}
+  .achip,.aclear{font-size:15px;padding:8px 13px}
+  .social{font-size:15px}
+}
 '''
 
 COLAB_HTML = '''<section class="colab" id="colab"><div class="wrap"><div class="colab-in">
@@ -243,15 +274,15 @@ def main():
     code = patch(code, "const img = v => /^data:image\\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v||'') ? v : '';",
                  "const img = v => /^data:image\\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v||'') || /^\\/assets\\/[\\w.-]+$/.test(v||'') ? v : '';",
                  'logo como fichero')
-    code = patch(code, '<div class="dh"><h2>${esc(p.jugador || p.equipo)}</h2><button class="btn" data-close>Cerrar</button></div><div class="db">',
-                 '<div class="dh"><h2>${esc(p.jugador || p.equipo)}</h2><div class="dha">'
-                 '${SLUGS[p.id] ? \'<button class="btn" id="d-share">Compartir</button>\' : \'\'}'
-                 '${f.length ? \'<button class="btn primary" id="d-story">Subir a story</button>\' : \'\'}'
-                 '<button class="btn" data-close>Cerrar</button></div></div><div class="db">',
+    code = patch(code, '<dl class="facts">${facts.map',
+                 '<div class="dact">${SLUGS[p.id] ? \'<button class="btn" id="d-share">Compartir enlace</button>\' : \'\'}'
+                 '${f.length ? \'<button class="btn primary" id="d-story">Subir a story</button><button class="btn primary" id="d-post">Subir a post</button>\' : \'\'}</div>'
+                 '<dl class="facts">${facts.map',
                  'botones de la ficha')
     code = patch(code, "  dlg.showModal();\n}\n\n/* ---------- edición",
                  """  if ($('#d-share')) $('#d-share').onclick = () => window.FDPR && FDPR.share({...p, tipo: tipoLbl(p.tipo)}, SITE + '/camiseta/' + SLUGS[p.id] + '/');
   if ($('#d-story')) $('#d-story').onclick = () => window.FDPR && FDPR.story({...p, tipo: tipoLbl(p.tipo)});
+  if ($('#d-post')) $('#d-post').onclick = () => window.FDPR && FDPR.post({...p, tipo: tipoLbl(p.tipo)});
   dlg.showModal();
   fichaPush(p);
 }
@@ -393,7 +424,7 @@ def write_ficha(p, pub, slugs, cdir, wordmark, socials, dm, email, has_thumb):
 {head_common(title, title_en, meta_desc, url, img, f'{who} · {tipo}', ld)}
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/">{logo}</a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/">{logo}</a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#{tab}">{E(tab_lbl)}</a><span>›</span><b>{E(who)}</b></nav>
 <article class="ficha">
@@ -404,7 +435,7 @@ def write_ficha(p, pub, slugs, cdir, wordmark, socials, dm, email, has_thumb):
     {f'<p class="team">{E(team)}{" · " + E(short_t(temp)) if temp else ""}</p>' if team or temp else ''}
     <p class="desc" data-en="{E(desc_en)}">{E(desc_es)}</p>
     <dl class="facts">{facts_html}</dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button>{'<button class="btn" id="story" type="button">Subir a story</button>' if fotos else ''}</div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button>{'<button class="btn primary" id="story" type="button">Subir a story</button><button class="btn primary" id="post" type="button">Subir a post</button>' if fotos else ''}</div>
   </div>
 </article>
 {rel_html}
@@ -414,7 +445,7 @@ def write_ficha(p, pub, slugs, cdir, wordmark, socials, dm, email, has_thumb):
 <script>
 (() => {{ const P = {piece_js}, URL_ = {json.dumps(url)};
   const go = (id, f) => {{ const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); }};
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); }})();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); }})();
 </script>
 </body></html>
 '''

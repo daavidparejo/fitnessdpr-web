@@ -27,7 +27,7 @@
 <script src="/assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#coleccion">Colección</a><span>›</span><b>Lourdes</b></nav>
 <article class="ficha">
@@ -38,7 +38,7 @@
     <p class="team"> · 20/21</p>
     <p class="desc" data-en="Match shirt of Lourdes, 2020/2021 season, 3ª RFEF. Part of the FitnessDPR collection.">Camiseta de partido de Lourdes, temporada 2020/2021, 3ª RFEF. Pieza de la colección de FitnessDPR.</p>
     <dl class="facts"><dt>Equipo</dt><dd>Lourdes</dd><dt>Tipo</dt><dd>Camiseta de partido</dd><dt>Temporada</dt><dd>20/21</dd><dt>Competición</dt><dd>3ª RFEF</dd></dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button><button class="btn" id="story" type="button">Subir a story</button></div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button><button class="btn primary" id="story" type="button">Subir a story</button><button class="btn primary" id="post" type="button">Subir a post</button></div>
   </div>
 </article>
 <section class="rel"><h2>Más de la colección</h2><div class="grid"><a class="card" href="/camiseta/lucia-lopez/"><div class="ph"><img src="/thumbs/7a2635ce2f69f23e9f170d13696f757d.jpg" alt="Lucia Lopez" loading="lazy" decoding="async"></div><div class="meta"><b>Lucia Lopez</b><span>Espanyol · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/marina-benete/"><div class="ph"><img src="/thumbs/56602c1683e37d609acf7ae51810d61c.jpg" alt="Marina Benete" loading="lazy" decoding="async"></div><div class="meta"><b>Marina Benete</b><span>CD Móstoles · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/agama-zipporah/"><div class="ph"><img src="/thumbs/d9d88527424ac81ca78f670949d23f82.jpg" alt="Agama Zipporah" loading="lazy" decoding="async"></div><div class="meta"><b>Agama Zipporah</b><span>Levante · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/camiseta-de-partido-lourdes-2025-2026/"><div class="ph"><img src="/thumbs/14b9da9f916e374f1bf170d520d1394f.jpg" alt="Lourdes" loading="lazy" decoding="async"></div><div class="meta"><b>Lourdes</b><span>Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/andrea-luna/"><div class="ph"><img src="/thumbs/9c5b41e99159a7615a7175db7bfdc30c.jpg" alt="Andrea Luna" loading="lazy" decoding="async"></div><div class="meta"><b>Andrea Luna</b><span>El Barrio · Camiseta de entreno · 25/26</span></div></a><a class="card" href="/camiseta/saioa-martinez/"><div class="ph"><img src="/thumbs/ba58cceb2b73de98f132db22d3d587e9.jpg" alt="Saioa Martinez" loading="lazy" decoding="async"></div><div class="meta"><b>Saioa Martinez</b><span>Sport Extremadura · Camiseta de entreno · 25/26</span></div></a><a class="card" href="/camiseta/gisela-laynez/"><div class="ph"><img src="/thumbs/fb11f7b94cf2c11cf19ab12b17192b95.jpg" alt="Gisela Laynez" loading="lazy" decoding="async"></div><div class="meta"><b>Gisela Laynez</b><span>Burgos CF · Camiseta de partido · 24/25</span></div></a><a class="card" href="/camiseta/alicia-benete/"><div class="ph"><img src="/thumbs/6f351687bbf4e7abfafbdadd25ed078a.jpg" alt="Alicia Benete" loading="lazy" decoding="async"></div><div class="meta"><b>Alicia Benete</b><span>CD Móstoles · Camiseta de partido · 23/24</span></div></a></div></section>
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": null, "equipo": "Lourdes", "partido": null, "competicion": "3ª RFEF", "seccion": "Femenino", "fecha": null, "temporada": "2020/2021", "fotos": ["1580ab9b59d0e2e48560ce5723462532", "d7402c7cf27015c879bfbee8647905f4"], "tipo": "Camiseta de partido"}, URL_ = "https://fitnessdpr.com/camiseta/camiseta-de-partido-lourdes/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); })();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
 </script>
 </body></html>

@@ -27,7 +27,7 @@
 <script src="/assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#coleccion">Colección</a><span>›</span><b>David Vicente</b></nav>
 <article class="ficha">
@@ -38,7 +38,7 @@
     <p class="team">Real Murcia · 25/26</p>
     <p class="desc" data-en="Boots of David Vicente (Real Murcia), 2025/2026 season, 1ª RFEF. Match: Sabadell vs Real Murcia (3 may 2026), 2-2. Part of the FitnessDPR collection.">Botas de David Vicente (Real Murcia), temporada 2025/2026, 1ª RFEF. Partido: Sabadell vs Real Murcia (3 may 2026), 2-2. Pieza de la colección de FitnessDPR.</p>
     <dl class="facts"><dt>Jugador</dt><dd>David Vicente</dd><dt>Equipo</dt><dd>Real Murcia</dd><dt>Tipo</dt><dd>Botas</dd><dt>Temporada</dt><dd>25/26</dd><dt>Competición</dt><dd>1ª RFEF</dd><dt>Partido</dt><dd>Sabadell vs Real Murcia</dd><dt>Fecha</dt><dd>3 may 2026</dd><dt>Resultado</dt><dd>2-2</dd></dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button><button class="btn" id="story" type="button">Subir a story</button></div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button><button class="btn primary" id="story" type="button">Subir a story</button><button class="btn primary" id="post" type="button">Subir a post</button></div>
   </div>
 </article>
 <section class="rel"><h2>Más del mismo equipo</h2><div class="grid"><a class="card" href="/camiseta/david-vicente/"><div class="ph"><span class="mono">DV</span></div><div class="meta"><b>David Vicente</b><span>Real Murcia · Camiseta de partido · 25/26</span></div></a><a class="card" href="/camiseta/raul-alcaina/"><div class="ph"><img src="/thumbs/c8608efb29eee843d8d577de1cb38233.jpg" alt="Raúl Alcaina" loading="lazy" decoding="async"></div><div class="meta"><b>Raúl Alcaina</b><span>Real Murcia · Camiseta de partido · 24/25</span></div></a></div></section>
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": "David Vicente", "equipo": "Real Murcia", "partido": "Sabadell vs Real Murcia", "competicion": "1ª RFEF", "seccion": "1ª RFEF", "fecha": "2026-05-03", "temporada": "2025/2026", "fotos": ["dfed9198b75fcccce90edbf0a4e01826", "e8ac3f0130f9eae65e32dade2cec73ec"], "tipo": "Botas"}, URL_ = "https://fitnessdpr.com/camiseta/david-vicente-real-murcia/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); })();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
 </script>
 </body></html>

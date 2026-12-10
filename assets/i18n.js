@@ -6,7 +6,7 @@ const q = new URLSearchParams(location.search).get('lang');
 if (q === 'en' || q === 'es') try { localStorage.setItem(KEY, q); } catch (e) {}
 let lang = 'es';
 try { lang = localStorage.getItem(KEY) || ''; } catch (e) {}
-if (!lang) lang = /^(es|ca|gl|eu)\b/i.test(navigator.language || 'es') ? 'es' : 'en';
+if (lang !== 'en') lang = 'es'; // siempre en español salvo que se elija inglés
 
 const D = {
   // pestañas y cabecera
@@ -42,7 +42,7 @@ const D = {
   // ficha
   'Cerrar': 'Close', 'Anterior': 'Previous', 'Siguiente': 'Next', 'desliza': 'swipe', 'Jugador': 'Player', 'Tipo': 'Type',
   'Partido': 'Match', 'Fecha': 'Date', 'Resultado': 'Result', 'Detalles': 'Details', 'Compartir': 'Share',
-  'Subir a story': 'Share to story', 'Ver toda la colección': 'See the whole collection', 'Más del mismo equipo': 'More from this team',
+  'Subir a story': 'Share to story', 'Subir a post': 'Share as post', 'Compartir enlace': 'Share link', 'Ver toda la colección': 'See the whole collection', 'Más del mismo equipo': 'More from this team',
   'Más de la colección': 'More from the collection', 'Inicio': 'Home', 'Copiar enlace': 'Copy link',
   // mapa y reto
   'Mapa de la colección': 'Collection map', 'Toca un país o una provincia para ver sus piezas': 'Tap a country or province to see its pieces',
@@ -113,7 +113,9 @@ function toggle() {
   b.textContent = lang === 'en' ? 'ES' : 'EN';
   b.setAttribute('aria-label', lang === 'en' ? 'Ver en español' : 'View in English');
   b.onclick = () => { try { localStorage.setItem(KEY, lang === 'en' ? 'es' : 'en'); } catch (e) {} const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.href); };
-  document.body.appendChild(b);
+  const slot = document.getElementById('lang-slot');
+  (slot || document.body).appendChild(b);
+  if (slot) b.className = 'in-slot';
 }
 
 function start() {

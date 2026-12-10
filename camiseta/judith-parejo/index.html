@@ -27,7 +27,7 @@
 <script src="/assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#coleccion">Colección</a><span>›</span><b>Judith Parejo</b></nav>
 <article class="ficha">
@@ -38,7 +38,7 @@
     <p class="team">Capellades · 17/18</p>
     <p class="desc" data-en="Match shirt of Judith Parejo (Capellades), 2017/2018 season. Part of the FitnessDPR collection.">Camiseta de partido de Judith Parejo (Capellades), temporada 2017/2018. Pieza de la colección de FitnessDPR.</p>
     <dl class="facts"><dt>Jugador</dt><dd>Judith Parejo</dd><dt>Equipo</dt><dd>Capellades</dd><dt>Tipo</dt><dd>Camiseta de partido</dd><dt>Temporada</dt><dd>17/18</dd><dt>Competición</dt><dd>Femenino</dd></dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button><button class="btn" id="story" type="button">Subir a story</button></div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button><button class="btn primary" id="story" type="button">Subir a story</button><button class="btn primary" id="post" type="button">Subir a post</button></div>
   </div>
 </article>
 <section class="rel"><h2>Más del mismo equipo</h2><div class="grid"><a class="card" href="/camiseta/oriol-canadas/"><div class="ph"><img src="/thumbs/7b4cb70ed079340d86a542bbc2b54c6f.jpg" alt="Oriol Cañadas" loading="lazy" decoding="async"></div><div class="meta"><b>Oriol Cañadas</b><span>Capellades · Camiseta de partido · 16/17</span></div></a><a class="card" href="/camiseta/oscar-moya/"><div class="ph"><img src="/thumbs/d6dcedbcf70e50c304a26df52845b675.jpg" alt="Oscar Moya" loading="lazy" decoding="async"></div><div class="meta"><b>Oscar Moya</b><span>Capellades · Camiseta de partido · 16/17</span></div></a><a class="card" href="/camiseta/david-parejo-capellades/"><div class="ph"><span class="mono">DP</span></div><div class="meta"><b>David Parejo</b><span>Capellades · Camiseta de partido · 15/16</span></div></a><a class="card" href="/camiseta/david-parejo/"><div class="ph"><img src="/thumbs/21e5b3c0f76563ef482c771f8c056808.jpg" alt="David Parejo" loading="lazy" decoding="async"></div><div class="meta"><b>David Parejo</b><span>Capellades · Camiseta de partido · 14/15</span></div></a></div></section>
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": "Judith Parejo", "equipo": "Capellades", "partido": null, "competicion": null, "seccion": "Femenino", "fecha": null, "temporada": "2017/2018", "fotos": ["e676d9605c3157821da29919720cbd20", "7dced95b1f4907dd11a9f33b53460b4f"], "tipo": "Camiseta de partido"}, URL_ = "https://fitnessdpr.com/camiseta/judith-parejo/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); })();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
 </script>
 </body></html>

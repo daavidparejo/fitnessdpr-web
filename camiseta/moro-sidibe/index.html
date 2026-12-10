@@ -27,7 +27,7 @@
 <script src="/assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#coleccion">Colección</a><span>›</span><b>Moró Sidibe</b></nav>
 <article class="ficha">
@@ -38,7 +38,7 @@
     <p class="team">Andorra · 26/27</p>
     <p class="desc" data-en="Match shirt of Moró Sidibe (Andorra), 2026/2027 season, LA LIGA 2. Match: Andorra vs Castellon (11 oct 2026), 1-2. Part of the FitnessDPR collection.">Camiseta de partido de Moró Sidibe (Andorra), temporada 2026/2027, LA LIGA 2. Partido: Andorra vs Castellon (11 oct 2026), 1-2. Pieza de la colección de FitnessDPR.</p>
     <dl class="facts"><dt>Jugador</dt><dd>Moró Sidibe</dd><dt>Equipo</dt><dd>Andorra</dd><dt>Tipo</dt><dd>Camiseta de partido</dd><dt>Temporada</dt><dd>26/27</dd><dt>Competición</dt><dd>LA LIGA 2</dd><dt>Partido</dt><dd>Andorra vs Castellon</dd><dt>Fecha</dt><dd>11 oct 2026</dd><dt>Resultado</dt><dd>1-2</dd><dt>Detalles</dt><dd>1er gol de profesional y camiseta del 84º aniversario</dd></dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button><button class="btn" id="story" type="button">Subir a story</button></div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button><button class="btn primary" id="story" type="button">Subir a story</button><button class="btn primary" id="post" type="button">Subir a post</button></div>
   </div>
 </article>
 <section class="rel"><h2>Más de la colección</h2><div class="grid"><a class="card" href="/camiseta/dylan-rodriguez/"><div class="ph"><img src="/thumbs/2a863710cebbbdd07ccacd1cd363598f.jpg" alt="Dylan Rodriguez" loading="lazy" decoding="async"></div><div class="meta"><b>Dylan Rodriguez</b><span>Granada · Camiseta de partido · 26/27</span></div></a><a class="card" href="/camiseta/bourama-dembele/"><div class="ph"><img src="/thumbs/e21d4d820d81419df80867c3f44e179a.jpg" alt="Bourama Dembele" loading="lazy" decoding="async"></div><div class="meta"><b>Bourama Dembele</b><span>Granada · Camiseta de partido · 26/27</span></div></a><a class="card" href="/camiseta/mario-cantero/"><div class="ph"><img src="/thumbs/acf56ba992a28a7d27422e63a4ae70af.jpg" alt="Mario Cantero" loading="lazy" decoding="async"></div><div class="meta"><b>Mario Cantero</b><span>Burgos · Camiseta de partido · 26/27</span></div></a><a class="card" href="/camiseta/cesar-gelabert/"><div class="ph"><img src="/thumbs/a628916fb18aaf60d9882b796b94529d.jpg" alt="Cesar Gelabert" loading="lazy" decoding="async"></div><div class="meta"><b>Cesar Gelabert</b><span>Sporting Gijon · Camiseta de partido · 26/27</span></div></a><a class="card" href="/camiseta/efe/"><div class="ph"><img src="/thumbs/87bd8ff302ff9caff173f86ffd12b684.jpg" alt="Efe" loading="lazy" decoding="async"></div><div class="meta"><b>Efe</b><span>Huesca · Pantalón · 25/26</span></div></a><a class="card" href="/camiseta/fabrizio-brignani/"><div class="ph"><span class="mono">FB</span></div><div class="meta"><b>Fabrizio Brignani</b><span>CD Castellón · Camiseta de partido · 25/26</span></div></a></div></section>
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": "Moró Sidibe", "equipo": "Andorra", "partido": "Andorra vs Castellon", "competicion": "LA LIGA 2", "seccion": "LaLiga 2", "fecha": "2026-10-11", "temporada": "2026/2027", "fotos": ["2ba5743f3fa99299f3c9d4b59643c7dc", "34510e8d868cc19e9f3a54c85e6bb91b"], "tipo": "Camiseta de partido"}, URL_ = "https://fitnessdpr.com/camiseta/moro-sidibe/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); })();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
 </script>
 </body></html>

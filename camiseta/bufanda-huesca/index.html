@@ -27,7 +27,7 @@
 <script src="/assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/ficha.css">
 </head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/wordmark.webp" alt="FitnessDPR"></a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#bufandas">Bufandas</a><span>›</span><b>Huesca</b></nav>
 <article class="ficha">
@@ -38,7 +38,7 @@
     
     <p class="desc" data-en="Scarf of Huesca. Part of the FitnessDPR collection.">Bufanda de Huesca. Pieza de la colección de FitnessDPR.</p>
     <dl class="facts"><dt>Equipo</dt><dd>Huesca</dd><dt>Tipo</dt><dd>Bufanda</dd><dt>Competición</dt><dd>Bufandas</dd></dl>
-    <div class="actions"><button class="btn primary" id="share" type="button">Compartir</button></div>
+    <div class="actions"><button class="btn" id="share" type="button">Compartir enlace</button></div>
   </div>
 </article>
 <section class="rel"><h2>Más del mismo equipo</h2><div class="grid"><a class="card" href="/camiseta/efe/"><div class="ph"><img src="/thumbs/87bd8ff302ff9caff173f86ffd12b684.jpg" alt="Efe" loading="lazy" decoding="async"></div><div class="meta"><b>Efe</b><span>Huesca · Pantalón · 25/26</span></div></a><a class="card" href="/camiseta/andres-fernandez-huesca/"><div class="ph"><span class="mono">AF</span></div><div class="meta"><b>Andrés Fernández</b><span>Huesca · Espinilleras · 21/22</span></div></a><a class="card" href="/camiseta/andres-fernandez/"><div class="ph"><img src="/thumbs/cf90439669616dc002add0f413b77f48.jpg" alt="Andrés Fernández" loading="lazy" decoding="async"></div><div class="meta"><b>Andrés Fernández</b><span>Huesca · Camiseta de partido · 21/22</span></div></a></div></section>
@@ -53,6 +53,6 @@
 <script>
 (() => { const P = {"jugador": null, "equipo": "Huesca", "partido": null, "competicion": null, "seccion": "Bufandas", "fecha": null, "temporada": null, "fotos": [], "tipo": "Bufanda"}, URL_ = "https://fitnessdpr.com/camiseta/bufanda-huesca/";
   const go = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); };
-  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); })();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); go('post', () => FDPR.post(P)); })();
 </script>
 </body></html>
