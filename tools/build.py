@@ -129,6 +129,7 @@ EXTRA_CSS = r'''
 #fdpr-menu button:hover,#fdpr-menu button:focus-visible{background:#2a3036}
 #fdpr-menu b{font-size:16px;font-weight:700}
 #fdpr-menu span{font-size:13px;color:#a6adb3}
+.ftoggle{display:none}
 .dha{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .dha .btn{padding:8px 12px}
 @media (max-width:600px){.dh{flex-wrap:wrap}.dh h2{flex-basis:100%;font-size:24px}.dha{width:100%}.dha .btn{flex:1 1 auto}}
@@ -173,6 +174,12 @@ dl.facts dd{font-size:16px}
   .board div{padding:6px 8px 7px}
   .board b{font-size:22px}
   .summary .lead{display:none}
+  .ftoggle{display:block;width:100%;margin:0 0 10px;font:600 15px var(--body);padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;text-align:left}
+  .ftoggle::after{content:"▾";float:right}
+  #v-list.showf .ftoggle::after{content:"▴"}
+  #v-list:not(.showf) .summary,#v-list:not(.showf) .filters{display:none}
+  .sheet{padding:6px 11px}
+  .sheet .y{font-size:14px}
   .filters input,.filters select{font-size:15px}
   .hero .brandrow{padding-right:38px}
   #fdpr-lang{top:calc(8px + env(safe-area-inset-top,0px));right:8px;padding:5px 8px;font-size:11px}
@@ -283,12 +290,12 @@ def main():
     code = patch(code, '<div class="dh"><h2>${esc(p.jugador || p.equipo)}</h2><button class="btn" data-close>Cerrar</button></div><div class="db">',
                  '<div class="dh"><h2>${esc(p.jugador || p.equipo)}</h2><div class="dha">'
                  '${SLUGS[p.id] ? \'<button class="btn" id="d-share">Compartir</button>\' : \'\'}'
-                 '${f.length ? \'<button class="btn primary" id="d-story" aria-haspopup="menu">Subir a Instagram ▾</button>\' : \'\'}'
+                 '${f.length ? \'<button class="btn primary" id="d-story">Compartir en Instagram</button>\' : \'\'}'
                  '<button class="btn" data-close>Cerrar</button></div></div><div class="db">',
                  'botones de la ficha')
     code = patch(code, "  dlg.showModal();\n}\n\n/* ---------- edición",
                  """  if ($('#d-share')) $('#d-share').onclick = () => window.FDPR && FDPR.share({...p, tipo: tipoLbl(p.tipo)}, SITE + '/camiseta/' + SLUGS[p.id] + '/');
-  if ($('#d-story')) $('#d-story').onclick = e => window.FDPR && FDPR.igMenu(e.currentTarget, {...p, tipo: tipoLbl(p.tipo)});
+  if ($('#d-story')) $('#d-story').onclick = () => window.FDPR && FDPR.story({...p, tipo: tipoLbl(p.tipo)});
   dlg.showModal();
   fichaPush(p);
 }
@@ -302,6 +309,10 @@ dlg.addEventListener('close', () => { if (pageTitle()) document.title = pageTitl
 addEventListener('popstate', () => { if (dlg.open && !location.pathname.startsWith('/camiseta/')) dlg.close(); });
 
 /* ---------- edición""", 'enlace por camiseta')
+    code = patch(code, '<div class="active" id="active" hidden></div>',
+                 '<button type="button" class="ftoggle" id="ftoggle" onclick="this.parentElement.classList.toggle(\'showf\');this.setAttribute(\'aria-expanded\',this.parentElement.classList.contains(\'showf\'))" aria-expanded="false">🔍 Buscar y filtrar</button>'
+                 '<div class="active" id="active" hidden></div>',
+                 'filtros plegables')
     code = patch(code, '<div class="row"><h4>Contacto</h4>',
                  '<div class="row"><h4>Contacto</h4><button type="button" class="social hl" onclick="document.getElementById(\'colab\').scrollIntoView({behavior:\'smooth\'})">🤝 Colabora</button>',
                  'botón Colabora')
@@ -433,7 +444,7 @@ def write_ficha(p, pub, slugs, cdir, wordmark, socials, dm, email, has_thumb):
 <header class="top"><div class="wrap"><a class="logo" href="/">{logo}</a><a class="back" href="/#coleccion">Ver toda la colección</a><span id="lang-slot"></span></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>›</span><a href="/#{tab}">{E(tab_lbl)}</a><span>›</span><b>{E(who)}</b></nav>
-<div class="actions top-actions"><button class="btn" id="share" type="button">Compartir</button>{'<button class="btn primary" id="story" type="button" aria-haspopup="menu">Subir a Instagram ▾</button>' if fotos else ''}</div>
+<div class="actions top-actions"><button class="btn" id="share" type="button">Compartir</button>{'<button class="btn primary" id="story" type="button">Compartir en Instagram</button>' if fotos else ''}</div>
 <article class="ficha">
   <div class="media">{gal}</div>
   <div class="info">
@@ -451,7 +462,7 @@ def write_ficha(p, pub, slugs, cdir, wordmark, socials, dm, email, has_thumb):
 <script>
 (() => {{ const P = {piece_js}, URL_ = {json.dumps(url)};
   const go = (id, f) => {{ const b = document.getElementById(id); if (b) b.onclick = () => window.FDPR && f(); }};
-  go('share', () => FDPR.share(P, URL_)); const ig = document.getElementById('story'); if (ig) ig.onclick = () => window.FDPR && FDPR.igMenu(ig, P); }})();
+  go('share', () => FDPR.share(P, URL_)); go('story', () => FDPR.story(P)); }})();
 </script>
 </body></html>
 '''

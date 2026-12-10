@@ -28,6 +28,11 @@ function cover(ctx, img, x, y, w, h) {
   const k = Math.max(w / img.width, h / img.height), sw = w / k, sh = h / k;
   ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, x, y, w, h);
 }
+function contain(ctx, img, x, y, w, h) {
+  // foto entera, sin recortar (mangas incluidas)
+  const k = Math.min(w / img.width, h / img.height), dw = img.width * k, dh = img.height * k;
+  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+}
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
 function fit(ctx, text, max, size, weight, family) {
   let s = size; do { ctx.font = `${weight} ${s}px ${family}`; s -= 4; } while (ctx.measureText(text).width > max && s > 28);
@@ -63,8 +68,11 @@ async function story(p, fmt) {
     for (const id of ids) { try { imgs.push(await load('/fotos/' + encodeURIComponent(id) + '.jpg')); } catch (e) {} }
     const top = L.top, ph = L.ph, one = post ? 580 : 780;
     const boxes = imgs.length >= 2 ? [[40, top, 490, ph], [550, top, 490, ph]] : imgs.length ? [[(W - one) / 2, top, one, ph]] : [];
+    let bottom = boxes.length ? 0 : L.top + L.ph;
     boxes.forEach(([x, y, w, h], i) => {
-      ctx.save(); rr(ctx, x, y, w, h, 28); ctx.clip(); cover(ctx, imgs[i], x, y, w, h);
+      const im = imgs[i], k = Math.min(w / im.width, h / im.height), dw = im.width * k, dh = im.height * k;
+      x += (w - dw) / 2; y += (h - dh) / 2; w = dw; h = dh; bottom = Math.max(bottom, y + h);
+      ctx.save(); rr(ctx, x, y, w, h, 24); ctx.clip(); ctx.drawImage(im, x, y, w, h);
       ctx.translate(x + w / 2, y + h / 2); ctx.rotate(-24 * Math.PI / 180);
       ctx.font = `800 ${Math.round(w * .13)}px ${D}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillText('@fitnessdpr', 0, 0); ctx.restore();
@@ -72,7 +80,7 @@ async function story(p, fmt) {
     if (!boxes.length) { ctx.fillStyle = '#23272b'; rr(ctx, (W - one) / 2, top, one, ph, 28); ctx.fill(); }
     // textos
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    let y = top + ph + L.nameGap;
+    let y = (bottom || top + ph) + L.nameGap;
     const who = (p.jugador || p.equipo || '').toUpperCase();
     ctx.fillStyle = '#f4f5f3'; ctx.font = fit(ctx, who, 980, L.name, 800, D); ctx.fillText(who, W / 2, y);
     const lines = [
