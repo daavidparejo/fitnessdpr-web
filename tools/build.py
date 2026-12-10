@@ -130,6 +130,7 @@ EXTRA_CSS = r'''
 #fdpr-menu b{font-size:16px;font-weight:700}
 #fdpr-menu span{font-size:13px;color:#a6adb3}
 .ftoggle{display:none}
+.geo-also{display:block;width:100%;margin:0 0 12px;font:600 15px var(--body);padding:11px 14px;border-radius:10px;border:1px solid var(--accent);background:transparent;color:var(--fg);cursor:pointer;text-align:left}
 footer{text-align:center}
 footer .socials{justify-content:center}
 @media (max-width:600px){footer .socials{display:grid;grid-template-columns:1fr 1fr;gap:8px}footer .socials .social{justify-content:center}footer .socials .social:first-child{grid-column:1/-1;justify-self:center}}
@@ -209,9 +210,23 @@ EXTRA_TEAM_GEO = {
     "river vs boca": "C032", "colombia": "C170",
 }
 
+GEO_ALSO_JS = r"""function geoAlso(){
+  const a = document.getElementById('active'); if (!a) return;
+  let el = document.getElementById('geo-also');
+  if (!el) { el = document.createElement('div'); el.id = 'geo-also'; a.parentNode.insertBefore(el, a.nextSibling); }
+  const other = S.tab === 'coleccion' ? 'bufandas' : S.tab === 'bufandas' ? 'coleccion' : '';
+  const n = other && S.geoF ? visible().filter(p => inTab(p, other) && geoMatch(p, S.geoF)).length : 0;
+  el.hidden = !n; el.innerHTML = '';
+  if (!n) return;
+  const what = other === 'bufandas' ? (n === 1 ? 'bufanda' : 'bufandas') : (n === 1 ? 'pieza' : 'piezas');
+  el.innerHTML = `<button type="button" class="geo-also"><span aria-hidden="true">${other === 'bufandas' ? '🧣' : '👕'}</span> <span>Ver también ${n} ${what} de ${esc(geoName(S.geoF))}</span></button>`;
+  el.firstChild.onclick = () => { const g = S.geoF; setTab(other); S.sheet = 'Todas'; S.dep = ''; S.geoF = g; S.limit = 60; render(); scrollTo({top: $('#v-list').offsetTop - 60, behavior: 'smooth'}); };
+}
+{ const _render0 = render; render = function(){ _render0(); geoAlso(); }; }"""
+
 COLAB_HTML = '''<section class="colab" id="colab"><div class="wrap"><div class="colab-in">
   <div><h2>Colabora <span>conmigo</span></h2><p class="q">¿Tienes una idea? Escríbeme y la hacemos juntos.</p>
-  <ul><li>Camisetas y cuadros</li><li>Contenido para redes</li><li>Marcas y clubes</li><li>Entrevistas e intercambios</li></ul></div>
+  <ul><li>Camisetas y cuadros</li><li>Contenido para redes</li><li>Marcas y clubes</li><li>Entrevistas</li></ul></div>
   <div class="colab-btns"><a class="btn primary" href="__DM__" target="_blank" rel="noopener">💬 Escríbeme por Instagram</a><a class="btn" href="mailto:__EMAIL__?subject=Colaboraci%C3%B3n%20con%20FitnessDPR" target="_blank" rel="noopener">✉ Enviar un email</a></div>
 </div></div></section>'''
 # en la ficha "Colabora conmigo" es una sola palabra traducible
@@ -298,6 +313,16 @@ def main():
     has_thumb = lambda fid: (tdir / f'{fid}.jpg').exists()
 
     # ---- cambios en el código de la vitrina ----
+    # mapa: cuenta también las bufandas y enlaza camisetas <-> bufandas del mismo sitio
+    code = patch(code, "function renderMapa(V){\n  const C = V.filter(p => inTab(p,'coleccion'));",
+                 "function renderMapa(V){\n  const C = V.filter(p => inTab(p,'coleccion') || inTab(p,'bufandas'));", 'mapa con bufandas')
+    code = patch(code, "Toca un país o una provincia para ver sus piezas</span>",
+                 "Camisetas y bufandas. Toca un país o una provincia para verlas</span>", 'texto del mapa')
+    code = patch(code, "const g = el.dataset.g; S.sheet = 'Todas'; S.dep = ''; setTab('coleccion');",
+                 "const g = el.dataset.g; S.sheet = 'Todas'; S.dep = ''; setTab(visible().some(p => inTab(p,'coleccion') && geoMatch(p,g)) ? 'coleccion' : 'bufandas');",
+                 'clic en el mapa')
+    code = patch(code, "addEventListener('hashchange', () => setTab(location.hash.slice(1)));",
+                 "addEventListener('hashchange', () => setTab(location.hash.slice(1)));\n" + GEO_ALSO_JS, 'ver también bufandas')
     # países de equipos que la vitrina no conoce (tienda y bufandas), por nombre de equipo
     code = patch(code, "const PROV = Object.fromEntries(",
                  "Object.assign(COUNTRY, " + json.dumps(EXTRA_COUNTRY, ensure_ascii=False) + ");\n"

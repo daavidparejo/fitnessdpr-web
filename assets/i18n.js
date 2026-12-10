@@ -57,7 +57,8 @@ const D = {
   'Camisetas y cuadros': 'Shirts and frames', 'Contenido para redes': 'Social media content', 'Marcas y clubes': 'Brands and clubs',
   '💬 Escríbeme por Instagram': '💬 Message me on Instagram', '✉ Enviar un email': '✉ Send an email',
   'Contenido sobre tu club': 'Content about your club', 'Camisetas para el reto': 'Shirts for the challenge',
-  'Entrevistas e intercambios': 'Interviews and swaps',
+  'Entrevistas': 'Interviews',
+  'Camisetas y bufandas. Toca un país o una provincia para verlas': 'Shirts and scarves. Tap a country or province to see them',
 };
 const COUNTRY = {'España':'Spain','Bélgica':'Belgium','Egipto':'Egypt','Perú':'Peru','Estados Unidos':'United States','Reino Unido':'United Kingdom',
   'Francia':'France','Italia':'Italy','Alemania':'Germany','Países Bajos':'Netherlands','Brasil':'Brazil','México':'Mexico','Marruecos':'Morocco',
@@ -69,6 +70,7 @@ Object.assign(D, COUNTRY);
 const MES = {ene:'Jan',feb:'Feb',mar:'Mar',abr:'Apr',may:'May',jun:'Jun',jul:'Jul',ago:'Aug',sep:'Sep',oct:'Oct',nov:'Nov',dic:'Dec'};
 const pl = (n, s, p) => n + ' ' + (+n === 1 ? s : p);
 const RULES = [
+  [/^Ver también (\d+) (bufandas?|piezas?) de (.+)$/, (m, n, w, g) => 'See ' + (w[0] === 'b' ? pl(n, 'scarf', 'scarves') : pl(n, 'piece', 'pieces')) + ' from ' + (COUNTRY[g] || g)],
   [/^(\d+) piezas?$/, (m, n) => pl(n, 'piece', 'pieces')],
   [/^(\d+) bufandas?$/, (m, n) => pl(n, 'scarf', 'scarves')],
   [/^(\d+) fotos?$/, (m, n) => pl(n, 'photo', 'photos')],

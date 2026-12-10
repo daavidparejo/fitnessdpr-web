@@ -23,7 +23,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "FitnessDPR", "url": "https://fitnessdpr.com/", "inLanguage": "es"}, {"@type": "Person", "name": "FitnessDPR", "alternateName": "@fitnessdpr", "url": "https://fitnessdpr.com/", "sameAs": ["https://www.instagram.com/fitnessdpr/", "https://www.tiktok.com/@fitnessdpr", "https://www.youtube.com/@fitnessdpr"]}]}</script>
 <script data-goatcounter="https://fitnessdpr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="/assets/i18n.js?v=d9cacc9b" defer></script>
+<script src="/assets/i18n.js?v=3bfaac09" defer></script>
 <script src="/assets/site.js?v=8e9ca623" defer></script>
 <script>window.claude={use:async()=>null};</script>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
@@ -299,6 +299,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);fo
 #fdpr-menu b{font-size:16px;font-weight:700}
 #fdpr-menu span{font-size:13px;color:#a6adb3}
 .ftoggle{display:none}
+.geo-also{display:block;width:100%;margin:0 0 12px;font:600 15px var(--body);padding:11px 14px;border-radius:10px;border:1px solid var(--accent);background:transparent;color:var(--fg);cursor:pointer;text-align:left}
 footer{text-align:center}
 footer .socials{justify-content:center}
 @media (max-width:600px){footer .socials{display:grid;grid-template-columns:1fr 1fr;gap:8px}footer .socials .social{justify-content:center}footer .socials .social:first-child{grid-column:1/-1;justify-self:center}}
@@ -603,7 +604,7 @@ $('#app').innerHTML = `
 </main>
 <section class="colab" id="colab"><div class="wrap"><div class="colab-in">
   <div><h2>Colabora <span>conmigo</span></h2><p class="q">¿Tienes una idea? Escríbeme y la hacemos juntos.</p>
-  <ul><li>Camisetas y cuadros</li><li>Contenido para redes</li><li>Marcas y clubes</li><li>Entrevistas e intercambios</li></ul></div>
+  <ul><li>Camisetas y cuadros</li><li>Contenido para redes</li><li>Marcas y clubes</li><li>Entrevistas</li></ul></div>
   <div class="colab-btns"><a class="btn primary" href="${LINKS.dm}" target="_blank" rel="noopener">💬 Escríbeme por Instagram</a><a class="btn" href="mailto:${LINKS.email}?subject=Colaboraci%C3%B3n%20con%20FitnessDPR" target="_blank" rel="noopener">✉ Enviar un email</a></div>
 </div></div></section>
 <footer><div class="wrap" id="foot"></div></footer>
@@ -635,7 +636,7 @@ function geoOf(p){
 const geoName = k => k.startsWith('p:') ? PROV[k.slice(2)] || k : COUNTRY[k.slice(2)] || k;
 const geoMatch = (p, k) => { const g = geoOf(p); if (!g) return false; return k.startsWith('p:') ? g.p === k.slice(2) : g.c === k.slice(2); };
 function renderMapa(V){
-  const C = V.filter(p => inTab(p,'coleccion'));
+  const C = V.filter(p => inTab(p,'coleccion') || inTab(p,'bufandas'));
   const byC = {}, byP = {};
   C.forEach(p => { const g = geoOf(p); if (!g) return; byC[g.c] = (byC[g.c]||0)+1; if (g.p) byP[g.p] = (byP[g.p]||0)+1; });
   const maxP = Math.max(1, ...Object.values(byP));
@@ -645,14 +646,14 @@ function renderMapa(V){
   const cList = Object.entries(byC).sort((a,b) => b[1]-a[1]).map(([c,n]) => chip('c:'+c, COUNTRY[c]||c, n)).join('');
   const pList = Object.entries(byP).sort((a,b) => b[1]-a[1] || (PROV[a[0]]||'').localeCompare(PROV[b[0]]||'','es')).map(([id,n]) => chip('p:'+id, PROV[id]||id, n)).join('');
   const dot = (xy, k, n, label) => n ? `<circle class="mk" cx="${xy[0]}" cy="${xy[1]}" r="6" data-g="${k}"><title>${esc(label)}: ${n}</title></circle>` : '';
-  $('#mapa').innerHTML = `<div class="sec-h"><h2>Mapa de la colección</h2><span class="muted">Toca un país o una provincia para ver sus piezas</span></div>
+  $('#mapa').innerHTML = `<div class="sec-h"><h2>Mapa de la colección</h2><span class="muted">Camisetas y bufandas. Toca un país o una provincia para verlas</span></div>
     <div class="mapcard"><h3>El mundo <span>${nC} ${nC===1?'país':'países'}</span></h3>
       <svg class="map world" viewBox="0 25 960 420" role="img" aria-label="Mapa del mundo con los países de la colección">${GEO.world.map(([id,d]) => `<path d="${d}" ${byC[id] ? `class="on" data-g="c:${id}" style="${shade(byC[id])}"` : ''}>${byC[id] ? `<title>${esc(COUNTRY[id]||id)}: ${byC[id]}</title>` : ''}</path>`).join('')}${dot(GEO.and,'c:020',byC['020'],'Andorra')}</svg>
       <div class="glist">${cList}</div></div>
     <div class="mapcard"><h3>España <span>${nP} ${nP===1?'provincia':'provincias'}</span></h3>
       <svg class="map spain" viewBox="${GEO.svb}" role="img" aria-label="Mapa de España por provincias">${GEO.spain.map(([id,n,d]) => `<path d="${d}" ${byP[id] ? `class="on" data-g="p:${id}" style="${shade(byP[id])}"` : ''}><title>${esc(PROV[id]||n)}${byP[id] ? ': '+byP[id] : ''}</title></path>`).join('')}<path class="inset" d="${GEO.can}"/>${dot(GEO.mel,'p:52',byP['52'],'Melilla')}${dot(GEO.ceu,'p:51',byP['51'],'Ceuta')}</svg>
       <div class="glist">${pList}</div></div>`;
-  $('#mapa').querySelectorAll('[data-g]').forEach(el => el.addEventListener('click', () => { const g = el.dataset.g; S.sheet = 'Todas'; S.dep = ''; setTab('coleccion'); S.geoF = g; S.limit = 60; render(); scrollTo({top: $('#v-list').offsetTop - 60, behavior: 'smooth'}); }));
+  $('#mapa').querySelectorAll('[data-g]').forEach(el => el.addEventListener('click', () => { const g = el.dataset.g; S.sheet = 'Todas'; S.dep = ''; setTab(visible().some(p => inTab(p,'coleccion') && geoMatch(p,g)) ? 'coleccion' : 'bufandas'); S.geoF = g; S.limit = 60; render(); scrollTo({top: $('#v-list').offsetTop - 60, behavior: 'smooth'}); }));
 }
 
 /* ---------- render ---------- */
@@ -664,6 +665,19 @@ const sheetLbl = s => (SHEETS.find(x => x[0]===s) || [s,s])[1];
 const inTab = (p, tab) => tab==='bufandas' ? p.seccion==='Bufandas' : tab==='compradas' ? p.seccion==='Compradas' : (p.seccion!=='Bufandas' && p.seccion!=='Compradas');
 function setTab(t){ if (!TABS.some(x => x[0]===t)) t = 'coleccion'; if (S.tab !== t) { S.tab = t; S.temp = ''; S.cat = ''; S.eq = ''; S.geoF = ''; S.comp = ''; S.limit = 60; } if (location.hash.slice(1) !== t) history.replaceState(null,'','#'+t); render(); }
 addEventListener('hashchange', () => setTab(location.hash.slice(1)));
+function geoAlso(){
+  const a = document.getElementById('active'); if (!a) return;
+  let el = document.getElementById('geo-also');
+  if (!el) { el = document.createElement('div'); el.id = 'geo-also'; a.parentNode.insertBefore(el, a.nextSibling); }
+  const other = S.tab === 'coleccion' ? 'bufandas' : S.tab === 'bufandas' ? 'coleccion' : '';
+  const n = other && S.geoF ? visible().filter(p => inTab(p, other) && geoMatch(p, S.geoF)).length : 0;
+  el.hidden = !n; el.innerHTML = '';
+  if (!n) return;
+  const what = other === 'bufandas' ? (n === 1 ? 'bufanda' : 'bufandas') : (n === 1 ? 'pieza' : 'piezas');
+  el.innerHTML = `<button type="button" class="geo-also"><span aria-hidden="true">${other === 'bufandas' ? '🧣' : '👕'}</span> <span>Ver también ${n} ${what} de ${esc(geoName(S.geoF))}</span></button>`;
+  el.firstChild.onclick = () => { const g = S.geoF; setTab(other); S.sheet = 'Todas'; S.dep = ''; S.geoF = g; S.limit = 60; render(); scrollTo({top: $('#v-list').offsetTop - 60, behavior: 'smooth'}); };
+}
+{ const _render0 = render; render = function(){ _render0(); geoAlso(); }; }
 function render(){
   const V = visible();
   const img = v => /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v||'') || /^\/assets\/[\w.-]+$/.test(v||'') ? v : '';
