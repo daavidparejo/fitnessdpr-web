@@ -171,15 +171,21 @@ dl.facts dd{font-size:16px}
   .links h4{display:none}
   .links .social{font-size:13px;padding:6px 11px}
   .board{margin-top:10px}
-  .board div{padding:6px 8px 7px}
-  .board b{font-size:22px}
+  .board div{padding:6px 7px;display:flex;align-items:center;gap:5px}
+  .board b{font-size:18px;flex:none}
+  .board b small{font-size:10px!important}
+  .board span{font-size:8.5px;margin-top:0;line-height:1.15}
+  #v-list .sec-h{display:none}
+  main.wrap{padding-top:10px}
   .summary .lead{display:none}
   .ftoggle{display:block;width:100%;margin:0 0 10px;font:600 15px var(--body);padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;text-align:left}
   .ftoggle::after{content:"▾";float:right}
   #v-list.showf .ftoggle::after{content:"▴"}
   #v-list:not(.showf) .summary,#v-list:not(.showf) .filters{display:none}
-  .sheet{padding:6px 11px}
-  .sheet .y{font-size:14px}
+  .sheets{gap:5px}
+  .sheet{padding:4px 9px;gap:4px}
+  .sheet .y{font-size:12.5px}
+  .sheet .c{font-size:11px}
   .filters input,.filters select{font-size:15px}
   .hero .brandrow{padding-right:38px}
   #fdpr-lang{top:calc(8px + env(safe-area-inset-top,0px));right:8px;padding:5px 8px;font-size:11px}
