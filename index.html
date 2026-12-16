@@ -23,7 +23,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "FitnessDPR", "url": "https://fitnessdpr.com/", "inLanguage": "es"}, {"@type": "Person", "name": "FitnessDPR", "alternateName": "@fitnessdpr", "url": "https://fitnessdpr.com/", "sameAs": ["https://www.instagram.com/fitnessdpr/", "https://www.tiktok.com/@fitnessdpr", "https://www.youtube.com/@fitnessdpr"]}]}</script>
 <script data-goatcounter="https://fitnessdpr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="/assets/i18n.js?v=3bfaac09" defer></script>
+<script src="/assets/i18n.js?v=4677b6c9" defer></script>
 <script src="/assets/site.js?v=e6fb73ce" defer></script>
 <script>window.claude={use:async()=>null};</script>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
@@ -328,6 +328,17 @@ button.social{cursor:pointer}
 dl.facts dt{font-size:13px}
 dl.facts dd{font-size:16px}
 .sports{flex-wrap:wrap}
+/* pestaña Mi equipo */
+.equipo{padding-bottom:10px}
+.eq-h{display:flex!important}
+.eq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.eq-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;gap:14px;align-items:flex-start}
+.eq-ico{flex:none;width:56px;height:56px;border-radius:14px;background:var(--ink);display:grid;place-items:center;font-size:30px;box-shadow:inset 0 0 0 1px var(--ink-line)}
+.eq-tipo{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-text);font-weight:600}
+.eq-card h3{font:800 22px/1.05 var(--display);text-transform:uppercase;margin:2px 0 4px}
+.eq-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.4}
+.eq-link{display:inline-block;margin-top:10px;text-decoration:none}
+@media (max-width:600px){.eq-grid{grid-template-columns:1fr;gap:8px}.eq-card{padding:12px}.eq-ico{width:48px;height:48px;font-size:26px}.eq-card h3{font-size:19px}}
 /* ordenador: la misma cabecera compacta que en el móvil */
 @media (min-width:601px){
   .hero{padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:16px}
@@ -625,6 +636,7 @@ $('#app').innerHTML = `
   </section>
   <section class="reto" id="reto" hidden></section>
   <section class="mapa" id="mapa" hidden></section>
+  <section class="equipo" id="equipo" hidden></section>
 </main>
 <section class="colab" id="colab"><div class="wrap"><div class="colab-in">
   <div><h2>Colabora <span>conmigo</span></h2><p class="q">¿Tienes una idea? Escríbeme y la hacemos juntos.</p>
@@ -683,12 +695,17 @@ function renderMapa(V){
 /* ---------- render ---------- */
 const SHEETS = [['LaLiga','LaLiga'],['LaLiga 2','LaLiga 2'],['1ª RFEF','1ª RFEF'],['2ª RFEF','2ª RFEF'],['3ª RFEF','3ª RFEF'],['Femenino','Femenino'],
   ['Selecciones y otros países','Selecciones y otros países'],['Otros (fútbol base y regional)','Otros'],['Otros deportes','Otros deportes']];
-const TABS = [['coleccion','Colección'],['bufandas','Bufandas'],['compradas','De tienda'],['mapa','Mapa'],['reto','Reto 26/27']];
+const TABS = [['coleccion','Colección'],['bufandas','Bufandas'],['compradas','De tienda'],['mapa','Mapa'],['reto','Reto 26/27'],['equipo','Mi equipo']];
 const tipoLbl = t => String(t||'').replace(/comprada/i, 'de tienda');
 const sheetLbl = s => (SHEETS.find(x => x[0]===s) || [s,s])[1];
 const inTab = (p, tab) => tab==='bufandas' ? p.seccion==='Bufandas' : tab==='compradas' ? p.seccion==='Compradas' : (p.seccion!=='Bufandas' && p.seccion!=='Compradas');
 function setTab(t){ if (!TABS.some(x => x[0]===t)) t = 'coleccion'; if (S.tab !== t) { S.tab = t; S.temp = ''; S.cat = ''; S.eq = ''; S.geoF = ''; S.comp = ''; S.limit = 60; } if (location.hash.slice(1) !== t) history.replaceState(null,'','#'+t); render(); }
 addEventListener('hashchange', () => setTab(location.hash.slice(1)));
+const EQUIPO = [{"icono": "📱", "nombre": "iPhone 17 Pro Max", "tipo": "Móvil", "uso": "Con él grabo todos los vídeos"}, {"icono": "💻", "nombre": "MacBook Air 15\"", "tipo": "Portátil", "uso": "Donde edito los vídeos"}, {"icono": "🎥", "nombre": "Hohem iSteady X3 SE+", "tipo": "Estabilizador", "uso": "Para que las tomas salgan estables"}, {"icono": "🎙️", "nombre": "Hollyland Lark M2", "tipo": "Micrófono inalámbrico", "uso": "Para que se me oiga bien"}];
+function renderEquipo(){
+  $('#equipo').innerHTML = `<div class="sec-h eq-h"><h2>Mi equipo</h2><span class="hint">Lo que uso para grabar y editar los vídeos</span></div>
+  <div class="eq-grid">${EQUIPO.map(e => `<div class="eq-card"><div class="eq-ico" aria-hidden="true">${esc(e.icono||'')}</div><div class="eq-txt"><div class="eq-tipo">${esc(e.tipo||'')}</div><h3>${esc(e.nombre)}</h3>${e.uso ? `<p>${esc(e.uso)}</p>` : ''}${/^https:\/\//.test(e.link||'') ? `<a class="btn eq-link" href="${esc(e.link)}" target="_blank" rel="noopener sponsored">Ver en tienda</a>` : ''}</div></div>`).join('')}</div>`;
+}
 function geoAlso(){
   const a = document.getElementById('active'); if (!a) return;
   let el = document.getElementById('geo-also');
@@ -715,10 +732,12 @@ function render(){
   const nCam = C.filter(p => ['Partido','Entreno'].includes(cat(p))).length, nOtras = C.length - nCam;
   const reto = new Set(V.filter(p => p.reto).map(p => p.reto));
   $('#board').innerHTML = `<div><b>${nCam}</b><span>Camisetas usadas</span></div><div><b>${nOtras}</b><span>Botas y accesorios</span></div><div><b>${V.filter(p => inTab(p,'bufandas')).length}</b><span>Bufandas</span></div><div><b>${reto.size}<small style="font-size:22px;color:var(--ink-muted)">/98</small></b><span>Reto 26/27</span></div>`;
-  $('#tabs').innerHTML = TABS.map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k===S.tab}">${l}${k!=='reto' && k!=='mapa' ? `<span class="n">${V.filter(p => inTab(p,k)).length}</span>` : ''}</button>`).join('');
+  $('#tabs').innerHTML = TABS.map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k===S.tab}">${l}${k!=='reto' && k!=='mapa' && k!=='equipo' ? `<span class="n">${V.filter(p => inTab(p,k)).length}</span>` : ''}</button>`).join('');
   $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));
   const isReto = S.tab === 'reto', isMapa = S.tab === 'mapa';
-  $('#v-list').hidden = isReto || isMapa; $('#reto').hidden = !isReto; $('#mapa').hidden = !isMapa;
+  const isEquipo = S.tab === 'equipo';
+  $('#v-list').hidden = isReto || isMapa || isEquipo; $('#reto').hidden = !isReto; $('#mapa').hidden = !isMapa; $('#equipo').hidden = !isEquipo;
+  if (isEquipo) { renderEditBar(); renderEquipo(); return; }
   if (isMapa) { renderEditBar(); renderMapa(V); return; }
   renderReto(V);
   $('#foot').innerHTML = `${esc(S.cfg.titulo || 'Mi colección')} · ${C.length} piezas · ${V.filter(p => inTab(p,'bufandas')).length} bufandas<div class="socials">${socials()}</div>`;

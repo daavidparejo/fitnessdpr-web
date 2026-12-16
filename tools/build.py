@@ -161,6 +161,17 @@ button.social{cursor:pointer}
 dl.facts dt{font-size:13px}
 dl.facts dd{font-size:16px}
 .sports{flex-wrap:wrap}
+/* pestaña Mi equipo */
+.equipo{padding-bottom:10px}
+.eq-h{display:flex!important}
+.eq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.eq-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;gap:14px;align-items:flex-start}
+.eq-ico{flex:none;width:56px;height:56px;border-radius:14px;background:var(--ink);display:grid;place-items:center;font-size:30px;box-shadow:inset 0 0 0 1px var(--ink-line)}
+.eq-tipo{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-text);font-weight:600}
+.eq-card h3{font:800 22px/1.05 var(--display);text-transform:uppercase;margin:2px 0 4px}
+.eq-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.4}
+.eq-link{display:inline-block;margin-top:10px;text-decoration:none}
+@media (max-width:600px){.eq-grid{grid-template-columns:1fr;gap:8px}.eq-card{padding:12px}.eq-ico{width:48px;height:48px;font-size:26px}.eq-card h3{font-size:19px}}
 /* ordenador: la misma cabecera compacta que en el móvil */
 @media (min-width:601px){
   .hero{padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:16px}
@@ -236,6 +247,20 @@ EXTRA_TEAM_GEO = {
     "river vs boca": "C032", "colombia": "C170",
 }
 
+# pestaña "Mi equipo": lo que David usa para grabar. Para añadir algo, una línea más aquí.
+EQUIPO = [
+    {"icono": "📱", "nombre": "iPhone 17 Pro Max", "tipo": "Móvil", "uso": "Con él grabo todos los vídeos"},
+    {"icono": "💻", "nombre": "MacBook Air 15\"", "tipo": "Portátil", "uso": "Donde edito los vídeos"},
+    {"icono": "🎥", "nombre": "Hohem iSteady X3 SE+", "tipo": "Estabilizador", "uso": "Para que las tomas salgan estables"},
+    {"icono": "🎙️", "nombre": "Hollyland Lark M2", "tipo": "Micrófono inalámbrico", "uso": "Para que se me oiga bien"},
+]
+
+EQUIPO_JS = """const EQUIPO = __EQUIPO__;
+function renderEquipo(){
+  $('#equipo').innerHTML = `<div class="sec-h eq-h"><h2>Mi equipo</h2><span class="hint">Lo que uso para grabar y editar los vídeos</span></div>
+  <div class="eq-grid">${EQUIPO.map(e => `<div class="eq-card"><div class="eq-ico" aria-hidden="true">${esc(e.icono||'')}</div><div class="eq-txt"><div class="eq-tipo">${esc(e.tipo||'')}</div><h3>${esc(e.nombre)}</h3>${e.uso ? `<p>${esc(e.uso)}</p>` : ''}${/^https:\\/\\//.test(e.link||'') ? `<a class="btn eq-link" href="${esc(e.link)}" target="_blank" rel="noopener sponsored">Ver en tienda</a>` : ''}</div></div>`).join('')}</div>`;
+}"""
+
 GEO_ALSO_JS = r"""function geoAlso(){
   const a = document.getElementById('active'); if (!a) return;
   let el = document.getElementById('geo-also');
@@ -303,6 +328,17 @@ def portable_patches(code):
     code = patch(code, '<footer><div class="wrap" id="foot"></div></footer>',
                  COLAB_HTML.replace('__DM__', '${LINKS.dm}').replace('__EMAIL__', '${LINKS.email}') + '\n<footer><div class="wrap" id="foot"></div></footer>',
                  'bloque Colabora')
+    # pestaña "Mi equipo"
+    code = patch(code, "['mapa','Mapa'],['reto','Reto 26/27']];", "['mapa','Mapa'],['reto','Reto 26/27'],['equipo','Mi equipo']];", 'pestaña Mi equipo')
+    code = patch(code, "${k!=='reto' && k!=='mapa' ? `", "${k!=='reto' && k!=='mapa' && k!=='equipo' ? `", 'sin contador en Mi equipo')
+    code = patch(code, "  $('#v-list').hidden = isReto || isMapa; $('#reto').hidden = !isReto; $('#mapa').hidden = !isMapa;\n",
+                 "  const isEquipo = S.tab === 'equipo';\n"
+                 "  $('#v-list').hidden = isReto || isMapa || isEquipo; $('#reto').hidden = !isReto; $('#mapa').hidden = !isMapa; $('#equipo').hidden = !isEquipo;\n"
+                 "  if (isEquipo) { renderEditBar(); renderEquipo(); return; }\n", 'mostrar Mi equipo')
+    code = patch(code, "addEventListener('hashchange', () => setTab(location.hash.slice(1)));",
+                 "addEventListener('hashchange', () => setTab(location.hash.slice(1)));\n" + EQUIPO_JS.replace('__EQUIPO__', json.dumps(EQUIPO, ensure_ascii=False)), 'datos Mi equipo')
+    code = patch(code, '<section class="mapa" id="mapa" hidden></section>',
+                 '<section class="mapa" id="mapa" hidden></section>\n  <section class="equipo" id="equipo" hidden></section>', 'sección Mi equipo')
     return code
 
 

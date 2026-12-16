@@ -10,7 +10,10 @@ if (lang !== 'en') lang = 'es'; // siempre en español salvo que se elija inglé
 
 const D = {
   // pestañas y cabecera
-  'Colección': 'Collection', 'Bufandas': 'Scarves', 'De tienda': 'Retail', 'Mapa': 'Map', 'Reto 26/27': 'Challenge 26/27',
+  'Colección': 'Collection', 'Bufandas': 'Scarves', 'De tienda': 'Retail', 'Mapa': 'Map', 'Reto 26/27': 'Challenge 26/27', 'Mi equipo': 'My gear', 'Lo que uso para grabar y editar los vídeos': 'What I use to film and edit my videos',
+  'Móvil': 'Phone', 'Portátil': 'Laptop', 'Estabilizador': 'Gimbal', 'Micrófono inalámbrico': 'Wireless mic',
+  'Con él grabo todos los vídeos': 'I film all my videos with it', 'Donde edito los vídeos': 'Where I edit my videos',
+  'Para que las tomas salgan estables': 'Keeps every shot steady', 'Para que se me oiga bien': 'So you can hear me clearly', 'Ver en tienda': 'See in store',
   'Camisetas usadas': 'Worn shirts', 'Botas y accesorios': 'Boots & accessories',
   '▶ De qué va el reto': '▶ What the challenge is about', 'Entrevistas': 'Interviews', 'Contacto': 'Contact',
   'Escríbeme': 'Message me', 'por Instagram': 'on Instagram', 'Email': 'Email', '🤝 Colabora': '🤝 Work with me',
