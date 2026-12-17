@@ -336,6 +336,13 @@ dl.facts dd{font-size:16px}
 .kinds .kind[aria-pressed="true"] span{color:var(--accent);opacity:1}
 @media (max-width:600px){.kinds{gap:5px;margin:10px 0 4px}.kinds .kind{font-size:12px;padding:7px 3px;border-radius:8px;flex-direction:column;align-items:center;gap:1px}.kinds .kind span{font-size:10px}
   nav.tabs .wrap{justify-content:space-around}}
+/* subcategorías de Matchworn en una sola fila */
+#sheets.sheets{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;gap:5px!important}
+#sheets.sheets::-webkit-scrollbar{display:none}
+#sheets .sheet{flex:none!important;padding:5px 10px!important;border-radius:999px!important;display:flex!important;align-items:baseline;gap:5px!important}
+#sheets .sheet .y{font-size:15px!important;white-space:nowrap}
+#sheets .sheet .c{font-size:11.5px!important}
+@media (max-width:600px){#sheets.sheets{margin:0 -16px 10px!important;padding:0 16px 2px!important}#sheets .sheet{padding:4px 9px!important}#sheets .sheet .y{font-size:13px!important}#sheets .sheet .c{font-size:10.5px!important}}
 /* pestaña Mi equipo */
 .equipo{padding-bottom:10px}
 .eq-h{display:flex!important}
