@@ -190,6 +190,7 @@ body:has(#marcas:not([hidden])) #colab{display:none}
 .mk-sv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .mk-sv > div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
 .mk-sv .i{font-size:26px}.mk-sv h4{font:800 19px/1.1 var(--display);text-transform:uppercase;margin:8px 0 4px}.mk-sv p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.4}
+.mk-eq{margin-top:26px}.mk-eq .sec-h h2{font-size:24px}
 .mk-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.mk-cta .btn{text-decoration:none;padding:12px 18px;font-size:15px}
 @media (max-width:760px){.mk-stats,.mk-sv{grid-template-columns:1fr 1fr}.mk-hero{padding:20px 18px}.mk-hero h2{font-size:34px}.mk-stats b{font-size:28px}.mk-cta .btn{flex:1 1 100%;text-align:center}}
 /* pestaña Mi equipo */
@@ -288,18 +289,20 @@ EQUIPO = [
 
 EQUIPO_JS = """const EQUIPO = __EQUIPO__;
 function renderEquipo(){
-  $('#equipo').innerHTML = `<div class="sec-h eq-h"><h2>Mi equipo</h2><span class="hint">Lo que uso para grabar y editar los vídeos</span></div>
+  (arguments[0] || $('#equipo')).innerHTML = `<div class="sec-h eq-h"><h2>Mi equipo</h2><span class="hint">Lo que uso para grabar y editar los vídeos</span></div>
   <div class="eq-grid">${EQUIPO.map(e => `<div class="eq-card"><div class="eq-ico" aria-hidden="true">${esc(e.icono||'')}</div><div class="eq-txt"><div class="eq-tipo">${esc(e.tipo||'')}</div><h3>${esc(e.nombre)}</h3>${e.uso ? `<p>${esc(e.uso)}</p>` : ''}${/^https:\\/\\//.test(e.link||'') ? `<a class="btn eq-link" href="${esc(e.link)}" target="_blank" rel="noopener sponsored">Ver en tienda</a>` : ''}</div></div>`).join('')}</div>`;
 }"""
 
 KINDS_JS = """  const KINDS = [['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['mapa','Mapa']];
   const inCol = KINDS.some(x => x[0]===S.tab);
-  $('#tabs').innerHTML = [['coleccion','Colección'],['reto','Reto 26/27'],['equipo','Mi equipo'],['marcas','Marcas']].map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k==='coleccion' ? inCol : k===S.tab}">${l}</button>`).join('');
+  $('#tabs').innerHTML = [['coleccion','Colección'],['reto','Reto 26/27'],['marcas','__COLAB_TAB__']].map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k==='coleccion' ? inCol : k===S.tab}">${l}</button>`).join('');
   $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));
   $('#kinds').hidden = !inCol;
   $('#kinds').innerHTML = KINDS.map(([k,l]) => `<button class="kind" data-t="${k}" aria-pressed="${k===S.tab}">${l}${k!=='mapa' ? `<span>${V.filter(p => inTab(p,k)).length}</span>` : ''}</button>`).join('');
   $('#kinds').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));
 """
+
+COLAB_TAB = 'Colabora'  # nombre de la pestaña para marcas
 
 MARCAS_JS = """function renderMarcas(){
   const st = [['198K','visualizaciones en un solo reel'],['151K','cuentas alcanzadas con ese reel'],['1.392','seguidores en Instagram'],['+160','piezas en la colección']];
@@ -308,7 +311,9 @@ MARCAS_JS = """function renderMarcas(){
   <div class="mk-stats">${st.map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
   <h3 class="mk-t">Qué puedo hacer</h3>
   <div class="mk-sv">${sv.map(([i,t,d]) => `<div><div class="i" aria-hidden="true">${i}</div><h4>${t}</h4><p>${d}</p></div>`).join('')}</div>
+  <div class="mk-eq" id="mk-eq"></div>
   <div class="mk-cta"><a class="btn primary" href="${LINKS.dm}" target="_blank" rel="noopener">💬 Escríbeme por Instagram</a><a class="btn" href="mailto:${LINKS.email}?subject=Colaboraci%C3%B3n%20con%20FitnessDPR">✉ Enviar un email</a></div>`;
+  renderEquipo($('#mk-eq'));
 }"""
 
 GEO_ALSO_JS = r"""function geoAlso(){
@@ -336,6 +341,15 @@ COLAB_HTML_FICHA = COLAB_HTML.replace('Colabora <span>conmigo</span>', 'Colabora
 
 VIT_RE = re.compile(r'/\*<fdpr-vitrina>\*/[\s\S]*?/\*</fdpr-vitrina>\*/\n?')
 CSS_RE = re.compile(r'/\*<fdpr>\*/[\s\S]*?/\*</fdpr>\*/')
+
+
+def put_block(code, start, block, anchor_old, what):
+    """Pone `block` (que empieza por `start` y acaba en una línea "}"); si ya hay una versión anterior, la sustituye."""
+    i = code.find(start)
+    if i >= 0:
+        j = code.index('\n}', i) + 2
+        return code[:i] + block + code[j:]
+    return patch(code, anchor_old, anchor_old + '\n' + block, what)
 
 
 def portable_patches(code):
@@ -386,22 +400,21 @@ def portable_patches(code):
                  "  const isEquipo = S.tab === 'equipo';\n"
                  "  $('#v-list').hidden = isReto || isMapa || isEquipo; $('#reto').hidden = !isReto; $('#mapa').hidden = !isMapa; $('#equipo').hidden = !isEquipo;\n"
                  "  if (isEquipo) { renderEditBar(); renderEquipo(); return; }\n", 'mostrar Mi equipo')
-    if 'const EQUIPO = ' not in code:
-      code = patch(code, "addEventListener('hashchange', () => setTab(location.hash.slice(1)));",
-                 "addEventListener('hashchange', () => setTab(location.hash.slice(1)));\n" + EQUIPO_JS.replace('__EQUIPO__', json.dumps(EQUIPO, ensure_ascii=False)), 'datos Mi equipo')
+    code = put_block(code, 'const EQUIPO = ', EQUIPO_JS.replace('__EQUIPO__', json.dumps(EQUIPO, ensure_ascii=False)),
+                     "addEventListener('hashchange', () => setTab(location.hash.slice(1)));", 'datos Mi equipo')
     code = patch(code, '<section class="mapa" id="mapa" hidden></section>',
                  '<section class="mapa" id="mapa" hidden></section>\n  <section class="equipo" id="equipo" hidden></section>', 'sección Mi equipo')
     # Colección agrupa Matchworn / Bufandas / De tienda / Mapa; arriba solo Colección, Reto y Mi equipo
     code = patch(code, '<main class="wrap">\n  <section id="v-list">',
                  '<main class="wrap">\n  <div class="kinds" id="kinds" hidden></div>\n  <section id="v-list">', 'fila de tipos')
-    if KINDS_JS not in code:  # quitar una versión anterior de las pestañas agrupadas
+    if KINDS_JS.replace('__COLAB_TAB__', COLAB_TAB) not in code:  # quitar una versión anterior de las pestañas agrupadas
         code = re.sub(r"  const KINDS = .*?\$\('#kinds'\)\.querySelectorAll\('button'\)\.forEach\(b => b\.onclick = \(\) => setTab\(b\.dataset\.t\)\);\n",
                       lambda m: "  $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));\n", code, flags=re.S)
     code = patch(code, "  $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));\n",
-                 KINDS_JS, 'pestañas agrupadas')
-    code = code.replace("setTab(['reto','equipo'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'coleccion');", "setTab(location.hash.slice(1) || 'coleccion');")
+                 KINDS_JS.replace('__COLAB_TAB__', COLAB_TAB), 'pestañas agrupadas')
+    code = re.sub(r"\nsetTab\(\[?'reto'.*?\n", "\nsetTab(location.hash.slice(1) || 'coleccion');\n", code)
     code = patch(code, "\nsetTab(location.hash.slice(1) || 'coleccion');",
-                 "\nsetTab(['reto','equipo','marcas'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'coleccion');", 'abrir siempre en Matchworn')
+                 "\nsetTab(location.hash.slice(1) === 'reto' ? 'reto' : ['marcas','equipo'].includes(location.hash.slice(1)) ? 'marcas' : 'coleccion');", 'abrir siempre en Matchworn')
     # "Otros" pasa a llamarse "Amateur" y va justo después de 3ª RFEF
     code = patch(code, "['3ª RFEF','3ª RFEF'],['Femenino','Femenino'],\n  ['Selecciones y otros países','Selecciones y otros países'],['Otros (fútbol base y regional)','Otros'],",
                  "['3ª RFEF','3ª RFEF'],['Otros (fútbol base y regional)','Amateur'],['Femenino','Femenino'],\n  ['Selecciones y otros países','Selecciones y otros países'],", 'Amateur')
@@ -411,9 +424,8 @@ def portable_patches(code):
                  "  const isMarcas = S.tab === 'marcas'; $('#marcas').hidden = !isMarcas;\n"
                  "  if (isMarcas) { $('#v-list').hidden = true; $('#reto').hidden = true; $('#mapa').hidden = true; $('#equipo').hidden = true; renderEditBar(); renderMarcas(); return; }\n"
                  "  const isEquipo = S.tab === 'equipo';\n", 'mostrar Marcas')
-    if 'function renderMarcas' not in code:
-      code = patch(code, "addEventListener('hashchange', () => setTab(location.hash.slice(1)));",
-                 "addEventListener('hashchange', () => setTab(location.hash.slice(1)));\n" + MARCAS_JS, 'código Marcas')
+    code = put_block(code, 'function renderMarcas(){', MARCAS_JS,
+                     "addEventListener('hashchange', () => setTab(location.hash.slice(1)));", 'código Marcas')
     code = patch(code, '<section class="equipo" id="equipo" hidden></section>',
                  '<section class="equipo" id="equipo" hidden></section>\n  <section class="marcas" id="marcas" hidden></section>', 'sección Marcas')
     return code

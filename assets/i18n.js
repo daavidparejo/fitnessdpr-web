@@ -10,7 +10,7 @@ if (lang !== 'en') lang = 'es'; // siempre en español salvo que se elija inglé
 
 const D = {
   // pestañas y cabecera
-  'Colección': 'Collection', 'Bufandas': 'Scarves', 'De tienda': 'Retail', 'Mapa': 'Map', 'Reto 26/27': 'Challenge 26/27', 'Mi equipo': 'My gear', 'Marcas': 'Brands', 'Para marcas y clubes': 'For brands and clubs', 'Trabajemos': "Let's work", 'juntos': 'together',
+  'Colección': 'Collection', 'Bufandas': 'Scarves', 'De tienda': 'Retail', 'Mapa': 'Map', 'Reto 26/27': 'Challenge 26/27', 'Mi equipo': 'My gear', 'Marcas': 'Brands', 'Colabora': 'Work with me', 'Para marcas y clubes': 'For brands and clubs', 'Trabajemos': "Let's work", 'juntos': 'together',
   'Creo contenido sobre fútbol, camisetas matchworn y la vida de coleccionista. Si tu marca encaja, hagamos algo juntos.': 'I create content about football, match-worn shirts and collector life. If your brand fits, let’s make something together.',
   'visualizaciones en un solo reel': 'views on a single reel', 'cuentas alcanzadas con ese reel': 'accounts reached with that reel', 'seguidores en Instagram': 'Instagram followers', 'piezas en la colección': 'pieces in the collection',
   'Qué puedo hacer': 'What I can do', 'Reels patrocinados': 'Sponsored reels', 'Tu marca integrada en mis vídeos de fútbol y camisetas.': 'Your brand built into my football and shirt videos.',
