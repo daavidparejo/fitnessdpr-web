@@ -215,6 +215,10 @@ body.mk-page .mk-form{margin-top:16px;max-width:760px;padding:26px}
 body.mk-page .mk-form h4{font-size:34px}
 .tn-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .tn-gal figure{margin:0;border-radius:var(--r);overflow:hidden;background:var(--surface);border:1px solid var(--line)}.tn-gal img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.tn-gal figcaption{padding:10px 12px;font-weight:600;font-size:14px}
+.tn-subs{margin:6px 0 4px;grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:560px}.tn-sub-txt{margin:6px 0 12px;color:var(--muted)}
+.tn-gal{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.tn-gal figure{cursor:zoom-in}.tn-gal img{aspect-ratio:3/4}
+.tn-lb{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);display:grid;place-items:center;align-content:center;gap:10px;padding:20px;cursor:zoom-out}.tn-lb img{max-width:100%;max-height:82vh;border-radius:10px}.tn-lb p{margin:0;color:#fff;font-weight:700}
+@media (max-width:600px){.tn-gal{grid-template-columns:1fr 1fr;gap:8px}.tn-gal figcaption{font-size:12.5px;padding:7px 9px}}
 .tn-soon{padding:28px 18px;border-radius:var(--r);border:1px dashed var(--line);text-align:center;color:var(--muted);font-weight:600}
 .mk-ok{display:grid;gap:10px;justify-items:start}.mk-ok b{font:800 28px var(--display);text-transform:uppercase;color:var(--accent-text)}.mk-ok p{margin:0}
 body:has(#tienda:not([hidden])) #colab{display:none}
@@ -413,14 +417,47 @@ SEND_JS = """function sendForm(fm, name, v, subject, lines){
 const FORM_DIRECT = () => true;
 const FORM_NOTE = () => FORM_DIRECT() ? 'Me llega directamente. Te contesto lo antes posible.' : 'Se abrirá tu app de correo con el mensaje listo para enviar.';"""
 
-CUADROS = []  # fotos de cuadros: {"foto": "assets/cuadros/x.jpg", "titulo": "..."}
+# fotos de la Tienda (assets/cuadros/): tipo "cuadro" = solo el cuadro, "jugador" = entrega al jugador, "valoracion" = captura de chat
+CUADROS = [
+    {"tipo": "cuadro", "foto": "assets/cuadros/antonio.jpg", "titulo": "Antonio"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/jonathan.jpg", "titulo": "Jonathan"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/bourama.jpg", "titulo": "Bourama"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/dylan.jpg", "titulo": "Dylan"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/mario-de-luis.jpg", "titulo": "Mario de Luis"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/cesar-gelabert.jpg", "titulo": "César Gelabert"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/sidibe.jpg", "titulo": "Sidibé"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/maty.jpg", "titulo": "Maty"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/nzanza.jpg", "titulo": "Nzanza"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/jorge-castillo.jpg", "titulo": "Jorge Castillo"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/llorenc-busquets.jpg", "titulo": "Llorenç Busquets"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/saidu.jpg", "titulo": "Saidu"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/diego-fuoli.jpg", "titulo": "Diego Fuoli"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/yasmine-zouhir.jpg", "titulo": "Yasmine Zouhir"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/anthony-rodriguez.jpg", "titulo": "Anthony Rodríguez"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/bruno.jpg", "titulo": "Bruno"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/cantero.jpg", "titulo": "Cantero"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/bilal.jpg", "titulo": "Bilal"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/daouda.jpg", "titulo": "Daouda"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/raul-campos.jpg", "titulo": "Raúl Campos"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/raul-alcaina.jpg", "titulo": "Raúl Alcaina"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/carlitos.jpg", "titulo": "Carlitos"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/quique.jpg", "titulo": "Quique"},
+    {"tipo": "cuadro", "foto": "assets/cuadros/r-dipanda.jpg", "titulo": "R. Dipanda"},
+    {"tipo": "jugador", "foto": "assets/cuadros/jesus-lopez.jpg", "titulo": "Jesús López · UD Almería"},
+    {"tipo": "jugador", "foto": "assets/cuadros/antonio-entrega.jpg", "titulo": "Antonio"},
+    {"tipo": "jugador", "foto": "assets/cuadros/dylan-entrega.jpg", "titulo": "Dylan"},
+    {"tipo": "jugador", "foto": "assets/cuadros/jonathan-entrega.jpg", "titulo": "Jonathan"},
+]
 
 TIENDA_JS = """function renderTienda(){
   const CUADROS = __CUADROS__;
+  const SUBS = [['cuadro','Cuadros','Algunos de los cuadros que he hecho.'],['jugador','Con jugadores','Cuadros que he entregado en mano a los propios jugadores.'],['valoracion','Valoraciones','Lo que dicen quienes ya tienen su cuadro.']];
+  const sub = renderTienda.sub || 'cuadro', L = CUADROS.filter(c => c.tipo === sub);
   const row = (n, t, d, h, c) => `<a class="mk-row ${c||''}" href="${h}" target="_blank" rel="noopener"><span class="n">${n}</span><span class="tx"><h4>${t}</h4><p>${d}</p></span><span class="go" aria-hidden="true">→</span></a>`;
   $('#tienda').innerHTML = `<div class="mk-hero"><div class="k">Tienda</div><h2>Cuadros <span>hechos por mí</span></h2><p>Cada cuadro es único y lo preparo a mano. Si quieres uno a tu gusto, hazme tu encargo.</p></div>
-  <h3 class="mk-t"><small>Galería</small>Mis cuadros</h3>
-  ${CUADROS.length ? `<div class="tn-gal">${CUADROS.map(c => `<figure><img src="${esc(c.foto)}" alt="${esc(c.titulo || 'Cuadro de FitnessDPR')}" loading="lazy">${c.titulo ? `<figcaption>${esc(c.titulo)}</figcaption>` : ''}</figure>`).join('')}</div>` : `<div class="tn-soon">🖼️ Muy pronto, fotos de mis cuadros.</div>`}
+  <div class="kinds tn-subs">${SUBS.map(([k,l]) => `<button class="kind" data-s="${k}" aria-pressed="${k===sub}">${l}<span>${CUADROS.filter(c => c.tipo===k).length}</span></button>`).join('')}</div>
+  <p class="tn-sub-txt">${SUBS.find(x => x[0]===sub)[2]}</p>
+  ${L.length ? `<div class="tn-gal">${L.map((c,i) => `<figure data-i="${i}"><img src="${esc(c.foto)}" alt="${esc(c.titulo || 'Cuadro de FitnessDPR')}" loading="lazy">${c.titulo ? `<figcaption>${esc(c.titulo)}</figcaption>` : ''}</figure>`).join('')}</div>` : `<div class="tn-soon">💬 Muy pronto, capturas de lo que dicen los jugadores y clientes.</div>`}
   <h3 class="mk-t"><small>A medida</small>Haz tu encargo</h3>
   <div class="mk-list"><button type="button" class="mk-row dark" id="tn-open"><span class="n">01</span><span class="tx"><h4>Haz tu encargo de cuadro</h4><p>Cuéntame cómo lo quieres y te lo hago.</p></span><span class="go" aria-hidden="true">→</span></button>${row('02','Escríbeme por Instagram','Si lo prefieres, cuéntamelo por mensaje.',LINKS.dm,'lime')}</div>
   <form class="mk-form" id="tn-form" name="encargo-cuadro" hidden><p hidden><input name="bot-field"></p><button type="button" class="mk-back" id="tn-back">← Volver a la tienda</button><div class="mk-fk">Encargo a medida</div><h4>Haz tu encargo de cuadro</h4><p class="mk-fi">Cuéntame qué cuadro quieres y te contesto yo con las opciones.</p>
@@ -429,6 +466,8 @@ TIENDA_JS = """function renderTienda(){
     <label>Equipo, jugador o tema<input name="tema" placeholder="Opcional"></label>
     <label>¿Cómo lo quieres?<textarea name="msg" rows="4" placeholder="Colores, texto, para quién es, fecha…"></textarea></label>
     <button type="submit" class="mk-send">Enviar encargo →</button><p class="mk-fnote">${FORM_NOTE()}</p></form>`;
+  $('#tienda').querySelectorAll('.tn-subs button').forEach(b => b.onclick = () => { renderTienda.sub = b.dataset.s; renderTienda(); });
+  $('#tienda').querySelectorAll('.tn-gal figure').forEach(f => f.onclick = () => { const c = L[+f.dataset.i]; const d = document.createElement('div'); d.className = 'tn-lb'; d.innerHTML = `<img src="${esc(c.foto)}" alt="${esc(c.titulo || '')}"><p>${esc(c.titulo || '')}</p>`; d.onclick = () => d.remove(); document.body.appendChild(d); });
   const fm = $('#tn-form');
   const page = on => { document.body.classList.toggle('mk-page', on); fm.hidden = !on; window.scrollTo(0, on ? Math.max(0, $('#tienda').getBoundingClientRect().top + scrollY - 70) : 0); };
   $('#tn-open').onclick = () => { history.pushState({mkf:1}, ''); page(true); };

@@ -9,6 +9,8 @@ try { lang = localStorage.getItem(KEY) || ''; } catch (e) {}
 if (lang !== 'en') lang = 'es'; // siempre en español salvo que se elija inglés
 
 const D = {
+  'Con jugadores': 'With players', 'Valoraciones': 'Reviews', 'Algunos de los cuadros que he hecho.': 'Some of the frames I’ve made.', 'Cuadros que he entregado en mano a los propios jugadores.': 'Frames I’ve handed to the players themselves.',
+  'Lo que dicen quienes ya tienen su cuadro.': 'What people who already have their frame say.', '💬 Muy pronto, capturas de lo que dicen los jugadores y clientes.': '💬 Coming soon: what players and customers say.',
   'Tienda': 'Shop', 'Cuadros ': 'Frames ', 'hechos por mí': 'made by me', 'Cada cuadro es único y lo preparo a mano. Si quieres uno a tu gusto, hazme tu encargo.': 'Each frame is unique and handmade by me. Want one your way? Place a custom order.',
   'Galería': 'Gallery', 'Mis cuadros': 'My frames', '🖼️ Muy pronto, fotos de mis cuadros.': '🖼️ Photos of my frames coming soon.', 'A medida': 'Custom', 'Haz tu encargo': 'Custom order', 'Haz tu encargo de cuadro': 'Order a custom frame',
   'Cuéntame cómo lo quieres y te lo hago.': 'Tell me how you want it and I’ll make it.', 'Si lo prefieres, cuéntamelo por mensaje.': 'If you prefer, tell me by message.', '← Volver a la tienda': '← Back to the shop', 'Encargo a medida': 'Custom order',
