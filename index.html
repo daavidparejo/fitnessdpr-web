@@ -23,7 +23,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "FitnessDPR", "url": "https://fitnessdpr.com/", "inLanguage": "es"}, {"@type": "Person", "name": "FitnessDPR", "alternateName": "@fitnessdpr", "url": "https://fitnessdpr.com/", "sameAs": ["https://www.instagram.com/fitnessdpr/", "https://www.tiktok.com/@fitnessdpr", "https://www.youtube.com/@fitnessdpr"]}]}</script>
 <script data-goatcounter="https://fitnessdpr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="/assets/i18n.js?v=49b8d361" defer></script>
+<script src="/assets/i18n.js?v=37e36114" defer></script>
 <script src="/assets/site.js?v=ca0d6129" defer></script>
 <script>window.claude={use:async()=>null};</script>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
@@ -350,16 +350,45 @@ body:has(#marcas:not([hidden])) #colab{display:none}
 .mk-hero .k{font:700 14px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .mk-hero h2{font:800 44px/1 var(--display);text-transform:uppercase;margin:6px 0 10px}.mk-hero h2 span{color:var(--accent)}
 .mk-hero p{margin:0;color:var(--ink-muted);max-width:60ch;line-height:1.5}
+.mk-live{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:13px;font-weight:600;color:var(--ink-fg)}
+.mk-live i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:mkp 2s infinite}
+@keyframes mkp{0%{box-shadow:0 0 0 0 rgba(118,193,26,.6)}70%{box-shadow:0 0 0 9px rgba(118,193,26,0)}100%{box-shadow:0 0 0 0 rgba(118,193,26,0)}}
 .mk-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
 .mk-stats > div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
 .mk-stats b{display:block;font:800 36px/1 var(--display);color:var(--accent-text)}.mk-stats span{font-size:12.5px;color:var(--muted)}
-.mk-t{font:800 24px var(--display);text-transform:uppercase;margin:24px 0 10px}
-.mk-sv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.mk-sv > div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
-.mk-sv .i{font-size:26px}.mk-sv h4{font:800 19px/1.1 var(--display);text-transform:uppercase;margin:8px 0 4px}.mk-sv p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.4}
+.mk-t{display:flex;align-items:baseline;gap:10px;font:800 24px var(--display);text-transform:uppercase;margin:26px 0 10px}.mk-t small{font:700 11px var(--display);letter-spacing:.14em;color:var(--muted)}
+.mk-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.mk-row{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
+.mk-row:hover{transform:translateY(-2px);border-color:var(--accent-text)}
+.mk-row .n{font:800 26px/1 var(--display);color:var(--muted);min-width:34px}
+.mk-row .tx{flex:1;min-width:0}.mk-row h4{overflow-wrap:anywhere;margin:0 0 3px;font-size:16.5px;font-weight:700}.mk-row p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.4}
+.mk-row .go{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--ink-fg);font-size:17px}
+.mk-row.dark{background:var(--ink);border-color:rgba(118,193,26,.45);color:var(--ink-fg)}.mk-row.dark p{color:var(--ink-muted)}.mk-row.dark .n{color:var(--accent)}.mk-row.dark .go{background:var(--accent);color:var(--accent-fg)}
+.mk-row.mail h4{overflow-wrap:normal;word-break:normal}
+.mk-row.lime{background:rgba(118,193,26,.14);border-color:rgba(118,193,26,.5)}.mk-row.lime .go{background:var(--accent);color:var(--accent-fg)}
+.mk-tape{overflow:hidden;margin:28px -4px 4px;background:var(--ink);color:var(--accent);transform:rotate(-1.2deg);border-radius:4px}
+.mk-tape div{display:flex;width:max-content;animation:mkt 28s linear infinite}
+.mk-tape span{padding:11px 0;font:800 15px var(--display);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+@keyframes mkt{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mk-tape div,.mk-live i{animation:none}}
+.mk-travel{display:block;margin-top:26px;padding:24px 22px;border-radius:16px;background:radial-gradient(120% 120% at 0% 100%,#1d2a0c 0%,var(--ink) 70%);color:var(--ink-fg);text-decoration:none;border:1px solid rgba(118,193,26,.35)}
+.mk-travel .k{font:700 13px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.mk-travel h3{font:800 38px/1 var(--display);text-transform:uppercase;margin:6px 0 8px}.mk-travel h3 span{color:var(--accent)}
+.mk-travel p{margin:0 0 14px;color:var(--ink-muted);line-height:1.5;max-width:60ch}
+.mk-trip{display:flex;flex-wrap:wrap;gap:8px}
+.mk-trip span{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-weight:600;font-size:14px}.mk-trip i{font-style:normal;font-size:18px}
+.mk-tbtn{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:13px 16px;border-radius:12px;background:#fff;color:#111;font-weight:700;font-size:15px}
+.mk-travel:hover .mk-tbtn{background:var(--accent);color:var(--accent-fg)}
+.mk-soc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mk-soc a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);color:inherit;text-decoration:none;text-align:center}
+.mk-soc a:hover{border-color:var(--accent-text)}
+.mk-soc .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff}.mk-soc .ic svg{width:24px;height:24px}
+.mk-soc b{font-size:15px}.mk-soc span{font-size:12.5px;color:var(--muted)}
 .mk-eq{margin-top:26px}.mk-eq .sec-h h2{font-size:24px}
-.mk-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.mk-cta .btn{text-decoration:none;padding:12px 18px;font-size:15px}
-@media (max-width:760px){.mk-stats,.mk-sv{grid-template-columns:1fr 1fr}.mk-hero{padding:20px 18px}.mk-hero h2{font-size:34px}.mk-stats b{font-size:28px}.mk-cta .btn{flex:1 1 100%;text-align:center}}
+.mk-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mk-btns button,.mk-btns a{font-family:inherit;font-weight:600;font-size:14px;padding:13px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);color:inherit;cursor:pointer;text-align:center;text-decoration:none}
+.mk-btns button:hover,.mk-btns a:hover{border-color:var(--accent-text)}
+@media (max-width:760px){.mk-stats{grid-template-columns:1fr 1fr}.mk-hero{padding:20px 18px}.mk-hero h2{font-size:34px}.mk-stats b{font-size:28px}.mk-row{padding:14px;gap:12px}.mk-row .n{font-size:22px;min-width:26px}.mk-row h4{font-size:15.5px}.mk-row p{font-size:12.5px}.mk-row.mail h4{font-size:13px}.mk-soc{gap:8px}.mk-soc a{padding:14px 6px}}
 /* pestaña Mi equipo */
 .equipo{padding-bottom:10px}
 .eq-h{display:flex!important}
@@ -736,14 +765,34 @@ const inTab = (p, tab) => tab==='bufandas' ? p.seccion==='Bufandas' : tab==='com
 function setTab(t){ if (!TABS.some(x => x[0]===t)) t = 'coleccion'; if (S.tab !== t) { S.tab = t; S.temp = ''; S.cat = ''; S.eq = ''; S.geoF = ''; S.comp = ''; S.limit = 60; } if (location.hash.slice(1) !== t) history.replaceState(null,'','#'+t); render(); }
 addEventListener('hashchange', () => setTab(location.hash.slice(1)));
 function renderMarcas(){
-  const st = [['198K','visualizaciones en un solo reel'],['151K','cuentas alcanzadas con ese reel'],['1.392','seguidores en Instagram'],['+100','piezas en la colección']];
-  const sv = [['🎬','Reels patrocinados','Tu marca integrada en mis vídeos de fútbol y camisetas.'],['📱','Contenido UGC','Vídeos y fotos con tu producto para tus redes y anuncios.'],['📣','Anuncios y menciones','Stories, publicaciones y menciones en mi perfil.'],['🤝','Clubes y eventos','Cobertura de partidos, presentaciones y colaboraciones.']];
-  $('#marcas').innerHTML = `<div class="mk-hero"><div class="k">Para marcas y clubes</div><h2>Trabajemos <span>juntos</span></h2><p>Creo contenido sobre fútbol, camisetas matchworn y la vida de coleccionista. Si tu marca encaja, hagamos algo juntos.</p></div>
+  const ig = (S.cfg.instagram||'fitnessdpr').replace(/^@/,''), tt = (S.cfg.tiktok||'fitnessdpr').replace(/^@/,''), yt = (S.cfg.youtube||'fitnessdpr').replace(/^@/,'');
+  const IGU = 'https://www.instagram.com/' + encodeURIComponent(ig) + '/';
+  const MAIL = s => 'mailto:' + LINKS.email + '?subject=' + encodeURIComponent(s);
+  const st = [['198K','visualizaciones en un solo reel'],['1.392','seguidores en Instagram'],['+100','piezas en la colección'],['15','países visitados']];
+  const row = (n, t, d, h, c) => `<a class="mk-row ${c||''}" href="${h}" ${/^http/.test(h) ? 'target="_blank" rel="noopener"' : ''}><span class="n">${n}</span><span class="tx"><h4>${t}</h4><p>${d}</p></span><span class="go" aria-hidden="true">→</span></a>`;
+  const SV = {ig:['Instagram','linear-gradient(45deg,#f9a03f,#e1306c 55%,#8a3ab9)','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'],
+    tt:['TikTok','#111','<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.4 2.3 1.9 3.9 4.1 4.1v3.2c-1.5 0-2.9-.4-4.1-1.2v6.4a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.3a2.4 2.4 0 1 0 1.5 2.2V3h3.2z"/></svg>'],
+    yt:['YouTube','#e62117','<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1-5.4 3.1z"/></svg>']};
+  const soc = (k, h, sub) => `<a href="${h}" target="_blank" rel="noopener"><span class="ic" style="background:${SV[k][1]}" aria-hidden="true">${SV[k][2]}</span><b>${SV[k][0]}</b><span>${sub}</span></a>`;
+  const trips = [['🇲🇻','Maldivas'],['🇨🇻','Cabo Verde'],['🇦🇪','Dubái'],['🇺🇸','Las Vegas'],['🇺🇸','Los Ángeles']];
+  const tape = ['Matchworn','Fútbol','Reels','UGC','Camisetas','Estadios','Viajes','Colección'].map(w => `<span>&nbsp;${w}&nbsp; ✦</span>`).join('');
+  const vcf = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(['BEGIN:VCARD','VERSION:3.0','FN:FitnessDPR','ORG:FitnessDPR','EMAIL:' + LINKS.email,'URL:https://fitnessdpr.com','X-SOCIALPROFILE;type=instagram:' + IGU,'END:VCARD'].join(String.fromCharCode(13,10)));
+  $('#marcas').innerHTML = `<div class="mk-hero"><div class="k">Para marcas y clubes</div><h2>Trabajemos <span>juntos</span></h2><p>Soy de Barcelona y creo contenido sobre fútbol, camisetas matchworn y la vida de coleccionista. También me encanta viajar. Si tu marca encaja, hagamos algo juntos.</p><div class="mk-live"><i aria-hidden="true"></i>Disponible para colaboraciones</div></div>
   <div class="mk-stats">${st.map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
-  <h3 class="mk-t">Qué puedo hacer</h3>
-  <div class="mk-sv">${sv.map(([i,t,d]) => `<div><div class="i" aria-hidden="true">${i}</div><h4>${t}</h4><p>${d}</p></div>`).join('')}</div>
+  <h3 class="mk-t"><small>Para marcas</small>Qué puedo hacer</h3>
+  <div class="mk-list">${row('01','Mira mi contenido','Reels de fútbol, camisetas y estadios en Instagram.',IGU,'dark')}${row('02','Quiero un vídeo para mi marca','Reels patrocinados, contenido UGC, anuncios y menciones.',LINKS.dm)}${row('03','¿Cuánto cuesta?','Presupuesto a medida según lo que necesites.',MAIL('Presupuesto colaboración FitnessDPR'))}${row('04','Clubes y eventos','Cobertura de partidos, presentaciones y colaboraciones.',MAIL('Club o evento con FitnessDPR'))}</div>
+  <div class="mk-tape" aria-hidden="true"><div>${tape}${tape}${tape}${tape}</div></div>
+  <a class="mk-travel" href="${IGU}" target="_blank" rel="noopener"><div class="k">✈ Viajes y fútbol</div><h3>15 países <span>y contando</span></h3><p>Grabo en primera persona hoteles, experiencias, ciudades y estadios, con planos que dan ganas de ir.</p>
+  <div class="mk-trip">${trips.map(([f,t]) => `<span><i aria-hidden="true">${f}</i>${t}</span>`).join('')}<span>y más…</span></div><div class="mk-tbtn">Ver mis viajes en Instagram <b aria-hidden="true">→</b></div></a>
+  <h3 class="mk-t"><small>Prensa</small>Entrevistas</h3>
+  <div class="mk-list">${LINKS.entrevistas.map(([t,h]) => row('🎙', t, 'Entrevista sobre mi colección.', h)).join('')}</div>
+  <h3 class="mk-t"><small>Mis redes</small>Sígueme</h3>
+  <div class="mk-soc">${soc('ig',IGU,'1.392 seguidores')}${soc('tt','https://www.tiktok.com/@' + encodeURIComponent(tt),'@' + esc(tt))}${soc('yt','https://www.youtube.com/@' + encodeURIComponent(yt),'@' + esc(yt))}</div>
   <div class="mk-eq" id="mk-eq"></div>
-  <div class="mk-cta"><a class="btn primary" href="${LINKS.dm}" target="_blank" rel="noopener">💬 Escríbeme por Instagram</a><a class="btn" href="mailto:${LINKS.email}?subject=Colaboraci%C3%B3n%20con%20FitnessDPR">✉ Enviar un email</a></div>`;
+  <h3 class="mk-t"><small>Hablemos</small>Sin intermediarios</h3>
+  <div class="mk-list">${row('05','Escríbeme por Instagram','Te contesto yo, es la vía más rápida.',LINKS.dm,'lime')}${row('06',esc(LINKS.email),'Para marcas, agencias y colaboraciones.',MAIL('Colaboración con FitnessDPR'),'mail')}</div>
+  <div class="mk-btns"><a href="${vcf}" download="FitnessDPR.vcf">👤 Guardar contacto</a><button type="button" id="mk-copy">✉️ Copiar email</button></div>`;
+  $('#mk-copy').onclick = e => { const b = e.currentTarget; (navigator.clipboard ? navigator.clipboard.writeText(LINKS.email) : Promise.reject()).then(() => { b.textContent = '✓ Email copiado'; }, () => { b.textContent = LINKS.email; }); };
   renderEquipo($('#mk-eq'));
 }
 const EQUIPO = [{"icono": "📱", "nombre": "iPhone 17 Pro Max", "tipo": "Móvil", "uso": "Con él grabo todos los vídeos"}, {"icono": "💻", "nombre": "MacBook Air 15\"", "tipo": "Portátil", "uso": "Donde edito los vídeos"}, {"icono": "🎥", "nombre": "Hohem iSteady X3 SE+", "tipo": "Estabilizador", "uso": "Para que las tomas salgan estables"}, {"icono": "🎙️", "nombre": "Hollyland Lark M2", "tipo": "Micrófono inalámbrico", "uso": "Para que se me oiga bien"}];
@@ -877,7 +926,6 @@ function render(){
 function extraLinks(){
   const a = (h, t) => `<a class="social" href="${h}" target="_blank" rel="noopener">${t}</a>`;
   return `<div class="links">
-    <div class="row"><h4>Entrevistas</h4>${LINKS.entrevistas.map(([t,h]) => a(h, '🎙 ' + t)).join('')}</div>
     <div class="row"><h4>Contacto</h4><button type="button" class="social hl" onclick="document.getElementById('colab').scrollIntoView({behavior:'smooth'})">🤝 Colabora</button>${a(LINKS.dm, '💬 <span>Escríbeme<span class="full"> por Instagram</span></span>')}<a class="social" href="mailto:${LINKS.email}?subject=${encodeURIComponent('Colaboración con FitnessDPR')}" target="_blank" rel="noopener">✉ <span class="full">${LINKS.email}</span><span class="short">Email</span></a></div>
   </div>`;
 }

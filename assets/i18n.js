@@ -9,6 +9,15 @@ try { lang = localStorage.getItem(KEY) || ''; } catch (e) {}
 if (lang !== 'en') lang = 'es'; // siempre en español salvo que se elija inglés
 
 const D = {
+  'Para marcas, agencias y colaboraciones.': 'For brands, agencies and collaborations.',
+  'países visitados': 'countries visited', '✈ Viajes y fútbol': '✈ Travel and football', '15 países ': '15 countries ', 'y contando': 'and counting', 'y más…': 'and more…', 'Ver mis viajes en Instagram ': 'See my travels on Instagram ',
+  'Grabo en primera persona hoteles, experiencias, ciudades y estadios, con planos que dan ganas de ir.': 'I film hotels, experiences, cities and stadiums first-hand, with shots that make you want to go.',
+  'Soy de Barcelona y creo contenido sobre fútbol, camisetas matchworn y la vida de coleccionista. También me encanta viajar. Si tu marca encaja, hagamos algo juntos.': 'I’m from Barcelona and I create content about football, match-worn shirts and collector life. I also love travelling. If your brand fits, let’s make something together.',
+  'Viajes': 'Travel', 'He estado en': 'I’ve been to', 'Maldivas': 'Maldives', 'Cabo Verde': 'Cape Verde', 'Dubái': 'Dubai', 'Prensa': 'Press', 'Entrevista sobre mi colección.': 'Interview about my collection.',
+  'Disponible para colaboraciones': 'Available for collaborations', 'Para marcas': 'For brands', 'Mira mi contenido': 'See my content', 'Reels de fútbol, camisetas y estadios en Instagram.': 'Football, shirt and stadium reels on Instagram.',
+  'Quiero un vídeo para mi marca': 'I want a video for my brand', 'Reels patrocinados, contenido UGC, anuncios y menciones.': 'Sponsored reels, UGC content, ads and mentions.', '¿Cuánto cuesta?': 'How much does it cost?', 'Presupuesto a medida según lo que necesites.': 'Custom quote based on what you need.',
+  'Mis redes': 'My socials', 'Sígueme': 'Follow me', 'Hablemos': "Let's talk", 'Sin intermediarios': 'No middlemen', 'Escríbeme por Instagram': 'Message me on Instagram', 'Te contesto yo, es la vía más rápida.': 'I reply myself, it’s the fastest way.', 'Envíame un email': 'Send me an email',
+  '👤 Guardar contacto': '👤 Save contact', '✉️ Copiar email': '✉️ Copy email', '✓ Email copiado': '✓ Email copied', '1.392 seguidores': '1,392 followers',
   // pestañas y cabecera
   'Colección': 'Collection', 'Bufandas': 'Scarves', 'De tienda': 'Retail', 'Mapa': 'Map', 'Reto 26/27': 'Challenge 26/27', 'Mi equipo': 'My gear', 'Marcas': 'Brands', 'Colabora': 'Work with me', 'Para marcas y clubes': 'For brands and clubs', 'Trabajemos': "Let's work", 'juntos': 'together',
   'Creo contenido sobre fútbol, camisetas matchworn y la vida de coleccionista. Si tu marca encaja, hagamos algo juntos.': 'I create content about football, match-worn shirts and collector life. If your brand fits, let’s make something together.',
