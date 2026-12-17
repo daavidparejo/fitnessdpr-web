@@ -545,7 +545,8 @@ def portable_patches(code):
     code = patch(code, "['3ª RFEF','3ª RFEF'],['Femenino','Femenino'],\n  ['Selecciones y otros países','Selecciones y otros países'],['Otros (fútbol base y regional)','Otros'],",
                  "['3ª RFEF','3ª RFEF'],['Otros (fútbol base y regional)','Amateur'],['Femenino','Femenino'],\n  ['Selecciones y otros países','Selecciones y otros países'],", 'Amateur')
     # pestaña "Marcas" (trabajemos juntos: UGC, anuncios)
-    code = patch(code, "['equipo','Mi equipo']];", "['equipo','Mi equipo'],['marcas','Marcas']];", 'pestaña Marcas')
+    if "['marcas','Marcas']" not in code:
+        code = patch(code, "['equipo','Mi equipo']];", "['equipo','Mi equipo'],['marcas','Marcas']];", 'pestaña Marcas')
     code = patch(code, "  const isEquipo = S.tab === 'equipo';\n",
                  "  const isMarcas = S.tab === 'marcas'; $('#marcas').hidden = !isMarcas;\n"
                  "  if (isMarcas) { $('#v-list').hidden = true; $('#reto').hidden = true; $('#mapa').hidden = true; $('#equipo').hidden = true; renderEditBar(); renderMarcas(); return; }\n"
@@ -557,12 +558,13 @@ def portable_patches(code):
     code = re.sub(r"\n    <div class=\"row\"><h4>Entrevistas</h4>\$\{LINKS\.entrevistas\.map\(.*?\)\.join\(''\)\}</div>", '', code)  # entrevistas solo en Colabora
     # pestaña Tienda (cuadros y encargos) y envío directo de formularios
     code = patch(code, "['marcas','Marcas']];", "['marcas','Marcas'],['tienda','Tienda']];", 'pestaña Tienda')
-    code = patch(code, "  const isMarcas = S.tab === 'marcas'; $('#marcas').hidden = !isMarcas;\n",
+    if "const isTienda" not in code: code = patch(code, "  const isMarcas = S.tab === 'marcas'; $('#marcas').hidden = !isMarcas;\n",
                  "  const isTienda = S.tab === 'tienda'; $('#tienda').hidden = !isTienda;\n"
                  "  if (isTienda) { $('#marcas').hidden = true; $('#v-list').hidden = true; $('#reto').hidden = true; $('#mapa').hidden = true; $('#equipo').hidden = true; renderEditBar(); renderTienda(); return; }\n"
                  "  const isMarcas = S.tab === 'marcas'; $('#marcas').hidden = !isMarcas;\n", 'mostrar Tienda')
     code = patch(code, '<section class="marcas" id="marcas" hidden></section>',
                  '<section class="marcas" id="marcas" hidden></section>\n  <section class="marcas tienda" id="tienda" hidden></section>', 'sección Tienda')
+    code = re.sub(r"\nconst FORM_DIRECT = .*\nconst FORM_NOTE = .*", '', code)  # se vuelven a poner con SEND_JS
     code = put_block(code, 'function sendForm(', SEND_JS, "addEventListener('hashchange', () => setTab(location.hash.slice(1)));", 'envío de formularios')
     code = put_block(code, 'function renderTienda(){', TIENDA_JS.replace('__CUADROS__', json.dumps(CUADROS, ensure_ascii=False)),
                      "addEventListener('hashchange', () => setTab(location.hash.slice(1)));", 'código Tienda')
