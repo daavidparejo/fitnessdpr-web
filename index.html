@@ -329,12 +329,12 @@ dl.facts dt{font-size:13px}
 dl.facts dd{font-size:16px}
 .sports{flex-wrap:wrap}
 /* fila Matchworn / Bufandas / De tienda / Mapa dentro de Colección */
-.kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0 8px}
+.kinds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px 0 8px}
 .kinds .kind{font:700 15px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;padding:8px 6px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;display:flex;align-items:baseline;justify-content:center;gap:6px}
 .kinds .kind span{font:600 11px var(--body);opacity:.6}
 .kinds .kind[aria-pressed="true"]{background:var(--ink);color:var(--ink-fg);border-color:var(--ink)}
 .kinds .kind[aria-pressed="true"] span{color:var(--accent);opacity:1}
-@media (max-width:600px){.kinds{gap:5px;margin:10px 0 4px}.kinds .kind{font-size:12px;padding:7px 3px;border-radius:8px;flex-direction:column;align-items:center;gap:1px}.kinds .kind span{font-size:10px}
+@media (max-width:600px){.kinds{gap:5px;margin:10px 0 4px}.kinds .kind{font-size:11px;padding:7px 2px;border-radius:8px;flex-direction:column;align-items:center;gap:1px}.kinds .kind span{font-size:10px}
   nav.tabs .wrap{justify-content:space-around}}
 /* subcategorías de Matchworn en una sola fila */
 #sheets.sheets{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;gap:5px!important}
@@ -736,7 +736,7 @@ const inTab = (p, tab) => tab==='bufandas' ? p.seccion==='Bufandas' : tab==='com
 function setTab(t){ if (!TABS.some(x => x[0]===t)) t = 'coleccion'; if (S.tab !== t) { S.tab = t; S.temp = ''; S.cat = ''; S.eq = ''; S.geoF = ''; S.comp = ''; S.limit = 60; } if (location.hash.slice(1) !== t) history.replaceState(null,'','#'+t); render(); }
 addEventListener('hashchange', () => setTab(location.hash.slice(1)));
 function renderMarcas(){
-  const st = [['198K','visualizaciones en un solo reel'],['151K','cuentas alcanzadas con ese reel'],['1.392','seguidores en Instagram'],['+160','piezas en la colección']];
+  const st = [['198K','visualizaciones en un solo reel'],['151K','cuentas alcanzadas con ese reel'],['1.392','seguidores en Instagram'],['+100','piezas en la colección']];
   const sv = [['🎬','Reels patrocinados','Tu marca integrada en mis vídeos de fútbol y camisetas.'],['📱','Contenido UGC','Vídeos y fotos con tu producto para tus redes y anuncios.'],['📣','Anuncios y menciones','Stories, publicaciones y menciones en mi perfil.'],['🤝','Clubes y eventos','Cobertura de partidos, presentaciones y colaboraciones.']];
   $('#marcas').innerHTML = `<div class="mk-hero"><div class="k">Para marcas y clubes</div><h2>Trabajemos <span>juntos</span></h2><p>Creo contenido sobre fútbol, camisetas matchworn y la vida de coleccionista. Si tu marca encaja, hagamos algo juntos.</p></div>
   <div class="mk-stats">${st.map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
@@ -778,12 +778,12 @@ function render(){
   const reto = new Set(V.filter(p => p.reto).map(p => p.reto));
   $('#board').innerHTML = `<div><b>${nCam}</b><span>Camisetas usadas</span></div><div><b>${nOtras}</b><span>Botas y accesorios</span></div><div><b>${V.filter(p => inTab(p,'bufandas')).length}</b><span>Bufandas</span></div><div><b>${reto.size}<small style="font-size:22px;color:var(--ink-muted)">/98</small></b><span>Reto 26/27</span></div>`;
   $('#tabs').innerHTML = TABS.map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k===S.tab}">${l}${k!=='reto' && k!=='mapa' && k!=='equipo' ? `<span class="n">${V.filter(p => inTab(p,k)).length}</span>` : ''}</button>`).join('');
-  const KINDS = [['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['mapa','Mapa']];
+  const KINDS = [['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['mapa','Mapa'],['reto','Reto 26/27']];
   const inCol = KINDS.some(x => x[0]===S.tab);
-  $('#tabs').innerHTML = [['coleccion','Colección'],['reto','Reto 26/27'],['marcas','Colabora']].map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k==='coleccion' ? inCol : k===S.tab}">${l}</button>`).join('');
+  $('#tabs').innerHTML = [['coleccion','Colección'],['marcas','Colabora']].map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k==='coleccion' ? inCol : k===S.tab}">${l}</button>`).join('');
   $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));
   $('#kinds').hidden = !inCol;
-  $('#kinds').innerHTML = KINDS.map(([k,l]) => `<button class="kind" data-t="${k}" aria-pressed="${k===S.tab}">${l}${k!=='mapa' ? `<span>${V.filter(p => inTab(p,k)).length}</span>` : ''}</button>`).join('');
+  $('#kinds').innerHTML = KINDS.map(([k,l]) => `<button class="kind" data-t="${k}" aria-pressed="${k===S.tab}">${l}${k!=='mapa' && k!=='reto' ? `<span>${V.filter(p => inTab(p,k)).length}</span>` : ''}</button>`).join('');
   $('#kinds').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));
   const isReto = S.tab === 'reto', isMapa = S.tab === 'mapa';
   const isMarcas = S.tab === 'marcas'; $('#marcas').hidden = !isMarcas;
