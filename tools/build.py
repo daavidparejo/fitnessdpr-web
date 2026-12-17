@@ -161,6 +161,14 @@ button.social{cursor:pointer}
 dl.facts dt{font-size:13px}
 dl.facts dd{font-size:16px}
 .sports{flex-wrap:wrap}
+/* fila Matchworn / Bufandas / De tienda / Mapa dentro de Colección */
+.kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 6px}
+.kinds .kind{font:800 20px/1 var(--display);text-transform:uppercase;letter-spacing:.03em;padding:12px 8px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;display:flex;align-items:baseline;justify-content:center;gap:6px}
+.kinds .kind span{font:600 13px var(--body);opacity:.6}
+.kinds .kind[aria-pressed="true"]{background:var(--ink);color:var(--ink-fg);border-color:var(--ink)}
+.kinds .kind[aria-pressed="true"] span{color:var(--accent);opacity:1}
+@media (max-width:600px){.kinds{gap:5px;margin:10px 0 4px}.kinds .kind{font-size:14px;padding:9px 4px;border-radius:10px;flex-direction:column;align-items:center;gap:2px}.kinds .kind span{font-size:11px}
+  nav.tabs .wrap{justify-content:space-around}}
 /* pestaña Mi equipo */
 .equipo{padding-bottom:10px}
 .eq-h{display:flex!important}
@@ -261,6 +269,15 @@ function renderEquipo(){
   <div class="eq-grid">${EQUIPO.map(e => `<div class="eq-card"><div class="eq-ico" aria-hidden="true">${esc(e.icono||'')}</div><div class="eq-txt"><div class="eq-tipo">${esc(e.tipo||'')}</div><h3>${esc(e.nombre)}</h3>${e.uso ? `<p>${esc(e.uso)}</p>` : ''}${/^https:\\/\\//.test(e.link||'') ? `<a class="btn eq-link" href="${esc(e.link)}" target="_blank" rel="noopener sponsored">Ver en tienda</a>` : ''}</div></div>`).join('')}</div>`;
 }"""
 
+KINDS_JS = """  const KINDS = [['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['mapa','Mapa']];
+  const inCol = KINDS.some(x => x[0]===S.tab);
+  $('#tabs').innerHTML = [['coleccion','Colección'],['reto','Reto 26/27'],['equipo','Mi equipo']].map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k==='coleccion' ? inCol : k===S.tab}">${l}</button>`).join('');
+  $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));
+  $('#kinds').hidden = !inCol;
+  $('#kinds').innerHTML = KINDS.map(([k,l]) => `<button class="kind" data-t="${k}" aria-pressed="${k===S.tab}">${l}${k!=='mapa' ? `<span>${V.filter(p => inTab(p,k)).length}</span>` : ''}</button>`).join('');
+  $('#kinds').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));
+"""
+
 GEO_ALSO_JS = r"""function geoAlso(){
   const a = document.getElementById('active'); if (!a) return;
   let el = document.getElementById('geo-also');
@@ -339,6 +356,11 @@ def portable_patches(code):
                  "addEventListener('hashchange', () => setTab(location.hash.slice(1)));\n" + EQUIPO_JS.replace('__EQUIPO__', json.dumps(EQUIPO, ensure_ascii=False)), 'datos Mi equipo')
     code = patch(code, '<section class="mapa" id="mapa" hidden></section>',
                  '<section class="mapa" id="mapa" hidden></section>\n  <section class="equipo" id="equipo" hidden></section>', 'sección Mi equipo')
+    # Colección agrupa Matchworn / Bufandas / De tienda / Mapa; arriba solo Colección, Reto y Mi equipo
+    code = patch(code, '<main class="wrap">\n  <section id="v-list">',
+                 '<main class="wrap">\n  <div class="kinds" id="kinds" hidden></div>\n  <section id="v-list">', 'fila de tipos')
+    code = patch(code, "  $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));\n",
+                 KINDS_JS, 'pestañas agrupadas')
     return code
 
 

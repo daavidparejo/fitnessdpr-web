@@ -328,6 +328,14 @@ button.social{cursor:pointer}
 dl.facts dt{font-size:13px}
 dl.facts dd{font-size:16px}
 .sports{flex-wrap:wrap}
+/* fila Matchworn / Bufandas / De tienda / Mapa dentro de Colección */
+.kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 6px}
+.kinds .kind{font:800 20px/1 var(--display);text-transform:uppercase;letter-spacing:.03em;padding:12px 8px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;display:flex;align-items:baseline;justify-content:center;gap:6px}
+.kinds .kind span{font:600 13px var(--body);opacity:.6}
+.kinds .kind[aria-pressed="true"]{background:var(--ink);color:var(--ink-fg);border-color:var(--ink)}
+.kinds .kind[aria-pressed="true"] span{color:var(--accent);opacity:1}
+@media (max-width:600px){.kinds{gap:5px;margin:10px 0 4px}.kinds .kind{font-size:14px;padding:9px 4px;border-radius:10px;flex-direction:column;align-items:center;gap:2px}.kinds .kind span{font-size:11px}
+  nav.tabs .wrap{justify-content:space-around}}
 /* pestaña Mi equipo */
 .equipo{padding-bottom:10px}
 .eq-h{display:flex!important}
@@ -617,6 +625,7 @@ $('#app').innerHTML = `
 </div></header>
 <nav class="tabs" aria-label="Secciones"><div class="wrap" role="tablist" id="tabs"></div></nav>
 <main class="wrap">
+  <div class="kinds" id="kinds" hidden></div>
   <section id="v-list">
     <div class="sec-h"><h2 id="l-title"></h2><span class="muted" id="l-hint"></span></div>
     <div class="sheets" id="sheets"></div>
@@ -733,7 +742,13 @@ function render(){
   const reto = new Set(V.filter(p => p.reto).map(p => p.reto));
   $('#board').innerHTML = `<div><b>${nCam}</b><span>Camisetas usadas</span></div><div><b>${nOtras}</b><span>Botas y accesorios</span></div><div><b>${V.filter(p => inTab(p,'bufandas')).length}</b><span>Bufandas</span></div><div><b>${reto.size}<small style="font-size:22px;color:var(--ink-muted)">/98</small></b><span>Reto 26/27</span></div>`;
   $('#tabs').innerHTML = TABS.map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k===S.tab}">${l}${k!=='reto' && k!=='mapa' && k!=='equipo' ? `<span class="n">${V.filter(p => inTab(p,k)).length}</span>` : ''}</button>`).join('');
+  const KINDS = [['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['mapa','Mapa']];
+  const inCol = KINDS.some(x => x[0]===S.tab);
+  $('#tabs').innerHTML = [['coleccion','Colección'],['reto','Reto 26/27'],['equipo','Mi equipo']].map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k==='coleccion' ? inCol : k===S.tab}">${l}</button>`).join('');
   $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));
+  $('#kinds').hidden = !inCol;
+  $('#kinds').innerHTML = KINDS.map(([k,l]) => `<button class="kind" data-t="${k}" aria-pressed="${k===S.tab}">${l}${k!=='mapa' ? `<span>${V.filter(p => inTab(p,k)).length}</span>` : ''}</button>`).join('');
+  $('#kinds').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));
   const isReto = S.tab === 'reto', isMapa = S.tab === 'mapa';
   const isEquipo = S.tab === 'equipo';
   $('#v-list').hidden = isReto || isMapa || isEquipo; $('#reto').hidden = !isReto; $('#mapa').hidden = !isMapa; $('#equipo').hidden = !isEquipo;
