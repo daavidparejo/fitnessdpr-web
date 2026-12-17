@@ -199,6 +199,15 @@ body:has(#marcas:not([hidden])) #colab{display:none}
 .mk-row.dark{background:var(--ink);border-color:rgba(118,193,26,.45);color:var(--ink-fg)}.mk-row.dark p{color:var(--ink-muted)}.mk-row.dark .n{color:var(--accent)}.mk-row.dark .go{background:var(--accent);color:var(--accent-fg)}
 .mk-row.mail h4{overflow-wrap:normal;word-break:normal}
 .mk-row.lime{background:rgba(118,193,26,.14);border-color:rgba(118,193,26,.5)}.mk-row.lime .go{background:var(--accent);color:var(--accent-fg)}
+.mk-row{font:inherit;text-align:left;width:100%;cursor:pointer}
+.mk-form{display:grid;gap:12px;padding:20px;border-radius:var(--r);background:var(--surface);border:1px solid var(--accent-text)}
+.mk-form h4{margin:0;font:800 22px var(--display);text-transform:uppercase}
+.mk-form label{display:grid;gap:6px;font-size:13.5px;font-weight:600}
+.mk-form input,.mk-form select,.mk-form textarea{font:inherit;font-weight:400;font-size:15px;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg,transparent);color:inherit;width:100%;box-sizing:border-box}
+.mk-f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mk-send{font:inherit;font-weight:700;font-size:16px;padding:14px;border:0;border-radius:999px;background:var(--ink);color:var(--ink-fg);cursor:pointer}.mk-send:hover{background:var(--accent);color:var(--accent-fg)}
+.mk-fnote{margin:0;text-align:center;font-size:12.5px;color:var(--muted)}
+@media (max-width:600px){.mk-f2{grid-template-columns:1fr}}
 .mk-tape{overflow:hidden;margin:28px -4px 4px;background:var(--ink);color:var(--accent);transform:rotate(-1.2deg);border-radius:4px}
 .mk-tape div{display:flex;width:max-content;animation:mkt 28s linear infinite}
 .mk-tape span{padding:11px 0;font:800 15px var(--display);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
@@ -349,7 +358,14 @@ MARCAS_JS = """function renderMarcas(){
   $('#marcas').innerHTML = `<div class="mk-hero"><div class="k">Para marcas y clubes</div><h2>Trabajemos <span>juntos</span></h2><p>Soy de Barcelona y creo contenido sobre fútbol, camisetas matchworn y la vida de coleccionista. También me encanta viajar. Si tu marca encaja, hagamos algo juntos.</p><div class="mk-live"><i aria-hidden="true"></i>Disponible para colaboraciones</div></div>
   <div class="mk-stats">${st.map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
   <h3 class="mk-t"><small>Para marcas</small>Qué puedo hacer</h3>
-  <div class="mk-list">${row('01','Mira mi contenido','Reels de fútbol, camisetas y estadios en Instagram.',IGU,'dark')}${row('02','Quiero un vídeo para mi marca','Reels patrocinados, contenido UGC, anuncios y menciones.',LINKS.dm)}${row('03','¿Cuánto cuesta?','Presupuesto a medida según lo que necesites.',MAIL('Presupuesto colaboración FitnessDPR'))}${row('04','Clubes y eventos','Cobertura de partidos, presentaciones y colaboraciones.',MAIL('Club o evento con FitnessDPR'))}</div>
+  <div class="mk-list">${row('01','Mira mi contenido','Reels de fútbol, camisetas y estadios en Instagram.',IGU,'dark')}<button type="button" class="mk-row" id="mk-open" aria-expanded="false" aria-controls="mk-form"><span class="n">02</span><span class="tx"><h4>Quiero un vídeo para mi marca</h4><p>Reels patrocinados, contenido UGC, anuncios y menciones.</p></span><span class="go" aria-hidden="true">↓</span></button>
+  <form class="mk-form" id="mk-form" hidden><h4>Cuéntame tu proyecto</h4>
+    <div class="mk-f2"><label>Nombre<input name="nombre" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
+    <label>Marca o web<input name="marca" placeholder="Opcional"></label>
+    <div class="mk-f2"><label>Tipo de contenido<select name="tipo"><option>Aún no lo sé</option><option>Reel patrocinado</option><option>Contenido UGC</option><option>Anuncio o mención</option><option>Club o evento</option></select></label><label>Nº de vídeos<select name="num"><option>1-2</option><option>3-5</option><option>Más de 5</option></select></label></div>
+    <label>¿Qué necesitas?<textarea name="msg" rows="4" placeholder="Producto, objetivo, fechas…"></textarea></label>
+    <button type="submit" class="mk-send">Enviar mensaje →</button><p class="mk-fnote">Se abrirá tu app de correo con el mensaje listo para enviar.</p></form>
+  ${row('03','Clubes y eventos','Cobertura de partidos, presentaciones y colaboraciones.',MAIL('Club o evento con FitnessDPR'))}</div>
   <div class="mk-tape" aria-hidden="true"><div>${tape}${tape}${tape}${tape}</div></div>
   <div class="mk-travel"><div class="k">✈ Viajes y fútbol</div><h3>15 países <span>y contando</span></h3><p>Grabo en primera persona hoteles, experiencias, ciudades y estadios, con planos que dan ganas de ir.</p>
   <div class="mk-trip">${trips.map(([f,t]) => `<span><i aria-hidden="true">${f}</i>${t}</span>`).join('')}<span>y más…</span></div></div>
@@ -359,9 +375,14 @@ MARCAS_JS = """function renderMarcas(){
   <div class="mk-soc">${soc('ig',IGU,'1.392 seguidores')}${soc('tt','https://www.tiktok.com/@' + encodeURIComponent(tt),'@' + esc(tt))}${soc('yt','https://www.youtube.com/@' + encodeURIComponent(yt),'@' + esc(yt))}</div>
   <div class="mk-eq" id="mk-eq"></div>
   <h3 class="mk-t"><small>Hablemos</small>Sin intermediarios</h3>
-  <div class="mk-list">${row('05','Escríbeme por Instagram','Te contesto yo, es la vía más rápida.',LINKS.dm,'lime')}${row('06',esc(LINKS.email),'Para marcas, agencias y colaboraciones.',MAIL('Colaboración con FitnessDPR'),'mail')}</div>
+  <div class="mk-list">${row('04','Escríbeme por Instagram','Te contesto yo, es la vía más rápida.',LINKS.dm,'lime')}${row('05',esc(LINKS.email),'Para marcas, agencias y colaboraciones.',MAIL('Colaboración con FitnessDPR'),'mail')}</div>
   <div class="mk-btns"><a href="${vcf}" download="FitnessDPR.vcf">👤 Guardar contacto</a><button type="button" id="mk-copy">✉️ Copiar email</button></div>`;
   $('#mk-copy').onclick = e => { const b = e.currentTarget; (navigator.clipboard ? navigator.clipboard.writeText(LINKS.email) : Promise.reject()).then(() => { b.textContent = '✓ Email copiado'; }, () => { b.textContent = LINKS.email; }); };
+  const fm = $('#mk-form'), ob = $('#mk-open');
+  ob.onclick = () => { fm.hidden = !fm.hidden; ob.setAttribute('aria-expanded', !fm.hidden); ob.querySelector('.go').textContent = fm.hidden ? '↓' : '↑'; if (!fm.hidden) fm.querySelector('input').focus(); };
+  fm.onsubmit = e => { e.preventDefault(); const v = Object.fromEntries(new FormData(fm));
+    const body = ['Hola David,', '', v.msg || '', '', 'Nombre: ' + v.nombre, 'Email: ' + v.email, 'Marca o web: ' + (v.marca || '-'), 'Tipo de contenido: ' + v.tipo, 'Nº de vídeos: ' + v.num].join(String.fromCharCode(10));
+    location.href = 'mailto:' + LINKS.email + '?subject=' + encodeURIComponent('Proyecto con FitnessDPR' + (v.marca ? ' · ' + v.marca : '')) + '&body=' + encodeURIComponent(body); };
   renderEquipo($('#mk-eq'));
 }"""
 

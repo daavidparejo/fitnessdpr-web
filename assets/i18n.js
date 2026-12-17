@@ -9,6 +9,8 @@ try { lang = localStorage.getItem(KEY) || ''; } catch (e) {}
 if (lang !== 'en') lang = 'es'; // siempre en español salvo que se elija inglés
 
 const D = {
+  'Cuéntame tu proyecto': 'Tell me about your project', 'Nombre': 'Name', 'Marca o web': 'Brand or website', 'Tipo de contenido': 'Content type', 'Nº de vídeos': 'Number of videos', '¿Qué necesitas?': 'What do you need?', 'Enviar mensaje →': 'Send message →',
+  'Se abrirá tu app de correo con el mensaje listo para enviar.': 'Your email app will open with the message ready to send.', 'Aún no lo sé': 'Not sure yet', 'Reel patrocinado': 'Sponsored reel', 'Anuncio o mención': 'Ad or mention', 'Club o evento': 'Club or event', 'Más de 5': 'More than 5',
   'Para marcas, agencias y colaboraciones.': 'For brands, agencies and collaborations.',
   'países visitados': 'countries visited', '✈ Viajes y fútbol': '✈ Travel and football', '15 países ': '15 countries ', 'y contando': 'and counting', 'y más…': 'and more…', 'Ver mis viajes en Instagram ': 'See my travels on Instagram ',
   'Grabo en primera persona hoteles, experiencias, ciudades y estadios, con planos que dan ganas de ir.': 'I film hotels, experiences, cities and stadiums first-hand, with shots that make you want to go.',
