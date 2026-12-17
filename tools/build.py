@@ -379,7 +379,8 @@ def portable_patches(code):
                  COLAB_HTML.replace('__DM__', '${LINKS.dm}').replace('__EMAIL__', '${LINKS.email}') + '\n<footer><div class="wrap" id="foot"></div></footer>',
                  'bloque Colabora')
     # pestaña "Mi equipo"
-    code = patch(code, "['mapa','Mapa'],['reto','Reto 26/27']];", "['mapa','Mapa'],['reto','Reto 26/27'],['equipo','Mi equipo']];", 'pestaña Mi equipo')
+    if "['equipo','Mi equipo']" not in code:
+        code = patch(code, "['mapa','Mapa'],['reto','Reto 26/27']];", "['mapa','Mapa'],['reto','Reto 26/27'],['equipo','Mi equipo']];", 'pestaña Mi equipo')
     code = patch(code, "${k!=='reto' && k!=='mapa' ? `", "${k!=='reto' && k!=='mapa' && k!=='equipo' ? `", 'sin contador en Mi equipo')
     code = patch(code, "  $('#v-list').hidden = isReto || isMapa; $('#reto').hidden = !isReto; $('#mapa').hidden = !isMapa;\n",
                  "  const isEquipo = S.tab === 'equipo';\n"
@@ -393,8 +394,12 @@ def portable_patches(code):
     # Colección agrupa Matchworn / Bufandas / De tienda / Mapa; arriba solo Colección, Reto y Mi equipo
     code = patch(code, '<main class="wrap">\n  <section id="v-list">',
                  '<main class="wrap">\n  <div class="kinds" id="kinds" hidden></div>\n  <section id="v-list">', 'fila de tipos')
+    if KINDS_JS not in code:  # quitar una versión anterior de las pestañas agrupadas
+        code = re.sub(r"  const KINDS = .*?\$\('#kinds'\)\.querySelectorAll\('button'\)\.forEach\(b => b\.onclick = \(\) => setTab\(b\.dataset\.t\)\);\n",
+                      lambda m: "  $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));\n", code, flags=re.S)
     code = patch(code, "  $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));\n",
                  KINDS_JS, 'pestañas agrupadas')
+    code = code.replace("setTab(['reto','equipo'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'coleccion');", "setTab(location.hash.slice(1) || 'coleccion');")
     code = patch(code, "\nsetTab(location.hash.slice(1) || 'coleccion');",
                  "\nsetTab(['reto','equipo','marcas'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'coleccion');", 'abrir siempre en Matchworn')
     # "Otros" pasa a llamarse "Amateur" y va justo después de 3ª RFEF
