@@ -9,6 +9,7 @@ try { lang = localStorage.getItem(KEY) || ''; } catch (e) {}
 if (lang !== 'en') lang = 'es'; // siempre en español salvo que se elija inglés
 
 const D = {
+  '← Volver a Colabora': '← Back to Work with me', 'Para marcas y agencias': 'For brands and agencies', 'Rellena esto y te contesto yo con ideas y presupuesto.': 'Fill this in and I’ll reply myself with ideas and a quote.',
   'Cuéntame tu proyecto': 'Tell me about your project', 'Nombre': 'Name', 'Marca o web': 'Brand or website', 'Tipo de contenido': 'Content type', 'Nº de vídeos': 'Number of videos', '¿Qué necesitas?': 'What do you need?', 'Enviar mensaje →': 'Send message →',
   'Se abrirá tu app de correo con el mensaje listo para enviar.': 'Your email app will open with the message ready to send.', 'Aún no lo sé': 'Not sure yet', 'Reel patrocinado': 'Sponsored reel', 'Anuncio o mención': 'Ad or mention', 'Club o evento': 'Club or event', 'Más de 5': 'More than 5',
   'Para marcas, agencias y colaboraciones.': 'For brands, agencies and collaborations.',
