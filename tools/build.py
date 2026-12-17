@@ -162,12 +162,12 @@ dl.facts dt{font-size:13px}
 dl.facts dd{font-size:16px}
 .sports{flex-wrap:wrap}
 /* fila Matchworn / Bufandas / De tienda / Mapa dentro de Colección */
-.kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 6px}
-.kinds .kind{font:800 20px/1 var(--display);text-transform:uppercase;letter-spacing:.03em;padding:12px 8px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;display:flex;align-items:baseline;justify-content:center;gap:6px}
-.kinds .kind span{font:600 13px var(--body);opacity:.6}
+.kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0 8px}
+.kinds .kind{font:700 15px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;padding:8px 6px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;display:flex;align-items:baseline;justify-content:center;gap:6px}
+.kinds .kind span{font:600 11px var(--body);opacity:.6}
 .kinds .kind[aria-pressed="true"]{background:var(--ink);color:var(--ink-fg);border-color:var(--ink)}
 .kinds .kind[aria-pressed="true"] span{color:var(--accent);opacity:1}
-@media (max-width:600px){.kinds{gap:5px;margin:10px 0 4px}.kinds .kind{font-size:14px;padding:9px 4px;border-radius:10px;flex-direction:column;align-items:center;gap:2px}.kinds .kind span{font-size:11px}
+@media (max-width:600px){.kinds{gap:5px;margin:10px 0 4px}.kinds .kind{font-size:12px;padding:7px 3px;border-radius:8px;flex-direction:column;align-items:center;gap:1px}.kinds .kind span{font-size:10px}
   nav.tabs .wrap{justify-content:space-around}}
 /* pestaña Mi equipo */
 .equipo{padding-bottom:10px}
@@ -361,6 +361,8 @@ def portable_patches(code):
                  '<main class="wrap">\n  <div class="kinds" id="kinds" hidden></div>\n  <section id="v-list">', 'fila de tipos')
     code = patch(code, "  $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));\n",
                  KINDS_JS, 'pestañas agrupadas')
+    code = patch(code, "\nsetTab(location.hash.slice(1) || 'coleccion');",
+                 "\nsetTab(['reto','equipo'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'coleccion');", 'abrir siempre en Matchworn')
     return code
 
 
