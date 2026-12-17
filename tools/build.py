@@ -63,7 +63,7 @@ TIPO_EN = {'Camiseta de partido': 'Match shirt', 'Camiseta de entreno': 'Trainin
            'Zapatillas': 'Trainers', 'Guantes': 'Gloves', 'Espinilleras': 'Shin pads', 'Tarjeta': 'Card',
            'Camiseta de árbitro': 'Referee shirt', 'Camiseta (edición especial)': 'Shirt (special edition)', 'Bufanda': 'Scarf',
            'Camiseta de tienda': 'Retail shirt', 'Camiseta de tienda (réplica)': 'Retail shirt (replica)', 'Otro': 'Item'}
-SHEET_LBL = {'Otros (fútbol base y regional)': 'Fútbol base y regional', 'Compradas': 'De tienda'}
+SHEET_LBL = {'Otros (fútbol base y regional)': 'Amateur', 'Compradas': 'De tienda'}
 
 
 def tab_of(p):
@@ -371,6 +371,9 @@ def portable_patches(code):
                  KINDS_JS, 'pestañas agrupadas')
     code = patch(code, "\nsetTab(location.hash.slice(1) || 'coleccion');",
                  "\nsetTab(['reto','equipo'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'coleccion');", 'abrir siempre en Matchworn')
+    # "Otros" pasa a llamarse "Amateur" y va justo después de 3ª RFEF
+    code = patch(code, "['3ª RFEF','3ª RFEF'],['Femenino','Femenino'],\n  ['Selecciones y otros países','Selecciones y otros países'],['Otros (fútbol base y regional)','Otros'],",
+                 "['3ª RFEF','3ª RFEF'],['Otros (fútbol base y regional)','Amateur'],['Femenino','Femenino'],\n  ['Selecciones y otros países','Selecciones y otros países'],", 'Amateur')
     return code
 
 

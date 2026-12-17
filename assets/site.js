@@ -40,7 +40,7 @@ function fit(ctx, text, max, size, weight, family) {
 }
 const fecha = p => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(p.fecha || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : (p.temporada || ''); };
 function division(p) {
-  const sec = ['Bufandas', 'Compradas'].includes(p.seccion) ? '' : (p.seccion === 'Otros (fútbol base y regional)' ? 'Fútbol base y regional' : p.seccion || '');
+  const sec = ['Bufandas', 'Compradas'].includes(p.seccion) ? '' : (p.seccion === 'Otros (fútbol base y regional)' ? 'Amateur' : p.seccion || '');
   const comp = p.competicion || '';
   if (!sec) return comp;
   if (!comp || norm(comp) === norm(sec)) return sec;

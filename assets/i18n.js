@@ -21,7 +21,7 @@ const D = {
     'Personal collection of shirts worn in matches by the players themselves. Boots, gloves, scarves and more.\nAll since November 2025',
   // hojas y filtros
   'Todo': 'All', 'Todas': 'All', 'Todos': 'All', 'pieza': 'piece', 'piezas': 'pieces',
-  'Femenino': 'Women', 'Selecciones y otros países': 'National teams & other countries', 'Otros': 'Other',
+  'Femenino': 'Women', 'Selecciones y otros países': 'National teams & other countries', 'Otros': 'Other', 'Amateur': 'Amateur',
   'Otros (fútbol base y regional)': 'Youth & regional football', 'Otros deportes': 'Other sports', 'Selecciones': 'National teams',
   'Fútbol': 'Football', 'Fútbol sala': 'Futsal', 'Vóley': 'Volleyball', 'Básquet': 'Basketball',
   'Elige una categoría y filtra por temporada, equipo o tipo': 'Pick a category and filter by season, team or type',
