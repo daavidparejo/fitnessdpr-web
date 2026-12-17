@@ -782,8 +782,8 @@ function renderMarcas(){
   <h3 class="mk-t"><small>Para marcas</small>Qué puedo hacer</h3>
   <div class="mk-list">${row('01','Mira mi contenido','Reels de fútbol, camisetas y estadios en Instagram.',IGU,'dark')}${row('02','Quiero un vídeo para mi marca','Reels patrocinados, contenido UGC, anuncios y menciones.',LINKS.dm)}${row('03','¿Cuánto cuesta?','Presupuesto a medida según lo que necesites.',MAIL('Presupuesto colaboración FitnessDPR'))}${row('04','Clubes y eventos','Cobertura de partidos, presentaciones y colaboraciones.',MAIL('Club o evento con FitnessDPR'))}</div>
   <div class="mk-tape" aria-hidden="true"><div>${tape}${tape}${tape}${tape}</div></div>
-  <a class="mk-travel" href="${IGU}" target="_blank" rel="noopener"><div class="k">✈ Viajes y fútbol</div><h3>15 países <span>y contando</span></h3><p>Grabo en primera persona hoteles, experiencias, ciudades y estadios, con planos que dan ganas de ir.</p>
-  <div class="mk-trip">${trips.map(([f,t]) => `<span><i aria-hidden="true">${f}</i>${t}</span>`).join('')}<span>y más…</span></div><div class="mk-tbtn">Ver mis viajes en Instagram <b aria-hidden="true">→</b></div></a>
+  <div class="mk-travel"><div class="k">✈ Viajes y fútbol</div><h3>15 países <span>y contando</span></h3><p>Grabo en primera persona hoteles, experiencias, ciudades y estadios, con planos que dan ganas de ir.</p>
+  <div class="mk-trip">${trips.map(([f,t]) => `<span><i aria-hidden="true">${f}</i>${t}</span>`).join('')}<span>y más…</span></div></div>
   <h3 class="mk-t"><small>Prensa</small>Entrevistas</h3>
   <div class="mk-list">${LINKS.entrevistas.map(([t,h]) => row('🎙', t, 'Entrevista sobre mi colección.', h)).join('')}</div>
   <h3 class="mk-t"><small>Mis redes</small>Sígueme</h3>
