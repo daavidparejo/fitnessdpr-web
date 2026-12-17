@@ -406,10 +406,11 @@ SEND_JS = """function sendForm(fm, name, v, subject, lines){
   const mail = () => { location.href = 'mailto:' + LINKS.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(['Hola David,', ''].concat(lines).join(String.fromCharCode(10))); };
   if (!FORM_DIRECT()) return mail();
   const b = fm.querySelector('[type=submit]'); if (b) { b.disabled = true; b.textContent = 'Enviando…'; }
-  fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(Object.assign({'form-name': name, subject: subject}, v)).toString()})
-    .then(r => { if (!r.ok) throw 0; ok(); }).catch(() => { if (b) { b.disabled = false; b.textContent = 'Enviar →'; } mail(); });
+  const d = Object.assign({}, v); delete d['bot-field']; if (v['bot-field']) return ok();
+  fetch('https://formsubmit.co/ajax/' + LINKS.email, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(Object.assign({_subject: subject, _template: 'table', _captcha: 'false', _replyto: v.email, formulario: name}, d))})
+    .then(r => r.json()).then(j => { if (String(j.success) !== 'true') throw 0; ok(); }).catch(() => { if (b) { b.disabled = false; b.textContent = 'Enviar →'; } mail(); });
 }
-const FORM_DIRECT = () => /(^|\\.)fitnessdpr\\.com$|\\.netlify\\.app$/.test(location.hostname);
+const FORM_DIRECT = () => true;
 const FORM_NOTE = () => FORM_DIRECT() ? 'Me llega directamente. Te contesto lo antes posible.' : 'Se abrirá tu app de correo con el mensaje listo para enviar.';"""
 
 CUADROS = []  # fotos de cuadros: {"foto": "assets/cuadros/x.jpg", "titulo": "..."}
