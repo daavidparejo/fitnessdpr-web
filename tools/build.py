@@ -219,7 +219,7 @@ body.mk-page .mk-form h4{font-size:34px}
 .tn-grid .tn-gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:820px}
 .tn-more{display:block;margin:14px auto 0;font-family:inherit;font-weight:700;font-size:15px;padding:12px 22px;border-radius:999px;border:0;background:var(--ink);color:var(--ink-fg);cursor:pointer}.tn-more:hover{background:var(--accent);color:var(--accent-fg)}
 .tn-lb{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);display:grid;place-items:center;align-content:center;gap:10px;padding:20px;cursor:zoom-out}.tn-lb img{max-width:100%;max-height:82vh;border-radius:10px}.tn-lb p{margin:0;color:#fff;font-weight:700}
-@media (max-width:600px){.tn-grid .tn-gal{grid-template-columns:1fr 1fr;gap:8px}.tn-gal figcaption{font-size:12.5px;padding:7px 9px}}
+@media (max-width:600px){.tn-grid .tn-gal{gap:6px}.tn-grid .tn-gal figcaption{font-size:11.5px;padding:6px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tn-gal figcaption{font-size:12.5px;padding:7px 9px}}
 .tn-soon{padding:28px 18px;border-radius:var(--r);border:1px dashed var(--line);text-align:center;color:var(--muted);font-weight:600}
 .mk-ok{display:grid;gap:10px;justify-items:start}.mk-ok b{font:800 28px var(--display);text-transform:uppercase;color:var(--accent-text)}.mk-ok p{margin:0}
 body:has(#tienda:not([hidden])) #colab{display:none}
@@ -453,7 +453,7 @@ CUADROS = [
 TIENDA_JS = """function renderTienda(){
   const CUADROS = __CUADROS__;
   const SUBS = [['cuadro','Cuadros','Algunos de los cuadros que he hecho.'],['jugador','Con jugadores','Cuadros que he entregado en mano a los propios jugadores.'],['valoracion','Valoraciones','Lo que dicen quienes ya tienen su cuadro.']];
-  const sub = renderTienda.sub || 'cuadro', L = CUADROS.filter(c => c.tipo === sub), shown = renderTienda.shown || 6;
+  const sub = renderTienda.sub || 'cuadro', L = CUADROS.filter(c => c.tipo === sub), shown = renderTienda.shown || 3;
   const row = (n, t, d, h, c) => `<a class="mk-row ${c||''}" href="${h}" target="_blank" rel="noopener"><span class="n">${n}</span><span class="tx"><h4>${t}</h4><p>${d}</p></span><span class="go" aria-hidden="true">→</span></a>`;
   $('#tienda').innerHTML = `<div class="mk-hero"><div class="k">Tienda</div><h2>Cuadros <span>hechos por mí</span></h2><p>Cada cuadro es único y lo preparo a mano. Si quieres uno a tu gusto, hazme tu encargo.</p></div>
   <div class="kinds tn-subs">${SUBS.map(([k,l]) => `<button class="kind" data-s="${k}" aria-pressed="${k===sub}">${l}<span>${CUADROS.filter(c => c.tipo===k).length}</span></button>`).join('')}</div>
@@ -467,7 +467,7 @@ TIENDA_JS = """function renderTienda(){
     <label>Equipo, jugador o tema<input name="tema" placeholder="Opcional"></label>
     <label>¿Cómo lo quieres?<textarea name="msg" rows="4" placeholder="Colores, texto, para quién es, fecha…"></textarea></label>
     <button type="submit" class="mk-send">Enviar encargo →</button><p class="mk-fnote">${FORM_NOTE()}</p></form>`;
-  $('#tienda').querySelectorAll('.tn-subs button').forEach(b => b.onclick = () => { renderTienda.sub = b.dataset.s; renderTienda.shown = 6; renderTienda(); });
+  $('#tienda').querySelectorAll('.tn-subs button').forEach(b => b.onclick = () => { renderTienda.sub = b.dataset.s; renderTienda.shown = 3; renderTienda(); });
   if ($('#tienda .tn-more')) $('#tienda .tn-more').onclick = () => { const y = scrollY; renderTienda.shown = shown + 6; renderTienda(); window.scrollTo(0, y); };
   $('#tienda').querySelectorAll('.tn-gal figure').forEach(f => f.onclick = () => { const c = L[+f.dataset.i]; const d = document.createElement('div'); d.className = 'tn-lb'; d.innerHTML = `<img src="${esc(c.foto)}" alt="${esc(c.titulo || '')}"><p>${esc(c.titulo || '')}</p>`; d.onclick = () => d.remove(); document.body.appendChild(d); });
   const fm = $('#tn-form');
