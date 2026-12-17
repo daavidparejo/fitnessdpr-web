@@ -352,7 +352,8 @@ def portable_patches(code):
                  "  const isEquipo = S.tab === 'equipo';\n"
                  "  $('#v-list').hidden = isReto || isMapa || isEquipo; $('#reto').hidden = !isReto; $('#mapa').hidden = !isMapa; $('#equipo').hidden = !isEquipo;\n"
                  "  if (isEquipo) { renderEditBar(); renderEquipo(); return; }\n", 'mostrar Mi equipo')
-    code = patch(code, "addEventListener('hashchange', () => setTab(location.hash.slice(1)));",
+    if 'const EQUIPO = ' not in code:
+      code = patch(code, "addEventListener('hashchange', () => setTab(location.hash.slice(1)));",
                  "addEventListener('hashchange', () => setTab(location.hash.slice(1)));\n" + EQUIPO_JS.replace('__EQUIPO__', json.dumps(EQUIPO, ensure_ascii=False)), 'datos Mi equipo')
     code = patch(code, '<section class="mapa" id="mapa" hidden></section>',
                  '<section class="mapa" id="mapa" hidden></section>\n  <section class="equipo" id="equipo" hidden></section>', 'sección Mi equipo')
