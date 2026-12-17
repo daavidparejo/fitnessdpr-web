@@ -176,6 +176,22 @@ dl.facts dd{font-size:16px}
 #sheets .sheet .y{font-size:15px!important;white-space:nowrap}
 #sheets .sheet .c{font-size:11.5px!important}
 @media (max-width:600px){#sheets.sheets{margin:0 -16px 10px!important;padding:0 16px 2px!important}#sheets .sheet{padding:4px 9px!important}#sheets .sheet .y{font-size:13px!important}#sheets .sheet .c{font-size:10.5px!important}}
+/* pestaña Marcas */
+body:has(#marcas:not([hidden])) #colab{display:none}
+.marcas{padding:10px 0 20px}
+.mk-hero{background:radial-gradient(120% 120% at 100% 0%,#1d2a0c 0%,var(--ink) 65%);color:var(--ink-fg);border-radius:16px;padding:28px 26px;margin-top:16px}
+.mk-hero .k{font:700 14px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.mk-hero h2{font:800 44px/1 var(--display);text-transform:uppercase;margin:6px 0 10px}.mk-hero h2 span{color:var(--accent)}
+.mk-hero p{margin:0;color:var(--ink-muted);max-width:60ch;line-height:1.5}
+.mk-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.mk-stats > div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.mk-stats b{display:block;font:800 36px/1 var(--display);color:var(--accent-text)}.mk-stats span{font-size:12.5px;color:var(--muted)}
+.mk-t{font:800 24px var(--display);text-transform:uppercase;margin:24px 0 10px}
+.mk-sv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mk-sv > div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.mk-sv .i{font-size:26px}.mk-sv h4{font:800 19px/1.1 var(--display);text-transform:uppercase;margin:8px 0 4px}.mk-sv p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.4}
+.mk-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.mk-cta .btn{text-decoration:none;padding:12px 18px;font-size:15px}
+@media (max-width:760px){.mk-stats,.mk-sv{grid-template-columns:1fr 1fr}.mk-hero{padding:20px 18px}.mk-hero h2{font-size:34px}.mk-stats b{font-size:28px}.mk-cta .btn{flex:1 1 100%;text-align:center}}
 /* pestaña Mi equipo */
 .equipo{padding-bottom:10px}
 .eq-h{display:flex!important}
@@ -278,12 +294,22 @@ function renderEquipo(){
 
 KINDS_JS = """  const KINDS = [['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['mapa','Mapa']];
   const inCol = KINDS.some(x => x[0]===S.tab);
-  $('#tabs').innerHTML = [['coleccion','Colección'],['reto','Reto 26/27'],['equipo','Mi equipo']].map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k==='coleccion' ? inCol : k===S.tab}">${l}</button>`).join('');
+  $('#tabs').innerHTML = [['coleccion','Colección'],['reto','Reto 26/27'],['equipo','Mi equipo'],['marcas','Marcas']].map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k==='coleccion' ? inCol : k===S.tab}">${l}</button>`).join('');
   $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));
   $('#kinds').hidden = !inCol;
   $('#kinds').innerHTML = KINDS.map(([k,l]) => `<button class="kind" data-t="${k}" aria-pressed="${k===S.tab}">${l}${k!=='mapa' ? `<span>${V.filter(p => inTab(p,k)).length}</span>` : ''}</button>`).join('');
   $('#kinds').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));
 """
+
+MARCAS_JS = """function renderMarcas(){
+  const st = [['198K','visualizaciones en un solo reel'],['151K','cuentas alcanzadas con ese reel'],['1.392','seguidores en Instagram'],['+160','piezas en la colección']];
+  const sv = [['🎬','Reels patrocinados','Tu marca integrada en mis vídeos de fútbol y camisetas.'],['📱','Contenido UGC','Vídeos y fotos con tu producto para tus redes y anuncios.'],['📣','Anuncios y menciones','Stories, publicaciones y menciones en mi perfil.'],['🤝','Clubes y eventos','Cobertura de partidos, presentaciones y colaboraciones.']];
+  $('#marcas').innerHTML = `<div class="mk-hero"><div class="k">Para marcas y clubes</div><h2>Trabajemos <span>juntos</span></h2><p>Creo contenido sobre fútbol, camisetas matchworn y la vida de coleccionista. Si tu marca encaja, hagamos algo juntos.</p></div>
+  <div class="mk-stats">${st.map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+  <h3 class="mk-t">Qué puedo hacer</h3>
+  <div class="mk-sv">${sv.map(([i,t,d]) => `<div><div class="i" aria-hidden="true">${i}</div><h4>${t}</h4><p>${d}</p></div>`).join('')}</div>
+  <div class="mk-cta"><a class="btn primary" href="${LINKS.dm}" target="_blank" rel="noopener">💬 Escríbeme por Instagram</a><a class="btn" href="mailto:${LINKS.email}?subject=Colaboraci%C3%B3n%20con%20FitnessDPR">✉ Enviar un email</a></div>`;
+}"""
 
 GEO_ALSO_JS = r"""function geoAlso(){
   const a = document.getElementById('active'); if (!a) return;
@@ -370,10 +396,21 @@ def portable_patches(code):
     code = patch(code, "  $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));\n",
                  KINDS_JS, 'pestañas agrupadas')
     code = patch(code, "\nsetTab(location.hash.slice(1) || 'coleccion');",
-                 "\nsetTab(['reto','equipo'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'coleccion');", 'abrir siempre en Matchworn')
+                 "\nsetTab(['reto','equipo','marcas'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'coleccion');", 'abrir siempre en Matchworn')
     # "Otros" pasa a llamarse "Amateur" y va justo después de 3ª RFEF
     code = patch(code, "['3ª RFEF','3ª RFEF'],['Femenino','Femenino'],\n  ['Selecciones y otros países','Selecciones y otros países'],['Otros (fútbol base y regional)','Otros'],",
                  "['3ª RFEF','3ª RFEF'],['Otros (fútbol base y regional)','Amateur'],['Femenino','Femenino'],\n  ['Selecciones y otros países','Selecciones y otros países'],", 'Amateur')
+    # pestaña "Marcas" (trabajemos juntos: UGC, anuncios)
+    code = patch(code, "['equipo','Mi equipo']];", "['equipo','Mi equipo'],['marcas','Marcas']];", 'pestaña Marcas')
+    code = patch(code, "  const isEquipo = S.tab === 'equipo';\n",
+                 "  const isMarcas = S.tab === 'marcas'; $('#marcas').hidden = !isMarcas;\n"
+                 "  if (isMarcas) { $('#v-list').hidden = true; $('#reto').hidden = true; $('#mapa').hidden = true; $('#equipo').hidden = true; renderEditBar(); renderMarcas(); return; }\n"
+                 "  const isEquipo = S.tab === 'equipo';\n", 'mostrar Marcas')
+    if 'function renderMarcas' not in code:
+      code = patch(code, "addEventListener('hashchange', () => setTab(location.hash.slice(1)));",
+                 "addEventListener('hashchange', () => setTab(location.hash.slice(1)));\n" + MARCAS_JS, 'código Marcas')
+    code = patch(code, '<section class="equipo" id="equipo" hidden></section>',
+                 '<section class="equipo" id="equipo" hidden></section>\n  <section class="marcas" id="marcas" hidden></section>', 'sección Marcas')
     return code
 
 

@@ -10,7 +10,13 @@ if (lang !== 'en') lang = 'es'; // siempre en español salvo que se elija inglé
 
 const D = {
   // pestañas y cabecera
-  'Colección': 'Collection', 'Bufandas': 'Scarves', 'De tienda': 'Retail', 'Mapa': 'Map', 'Reto 26/27': 'Challenge 26/27', 'Mi equipo': 'My gear', 'Lo que uso para grabar y editar los vídeos': 'What I use to film and edit my videos',
+  'Colección': 'Collection', 'Bufandas': 'Scarves', 'De tienda': 'Retail', 'Mapa': 'Map', 'Reto 26/27': 'Challenge 26/27', 'Mi equipo': 'My gear', 'Marcas': 'Brands', 'Para marcas y clubes': 'For brands and clubs', 'Trabajemos': "Let's work", 'juntos': 'together',
+  'Creo contenido sobre fútbol, camisetas matchworn y la vida de coleccionista. Si tu marca encaja, hagamos algo juntos.': 'I create content about football, match-worn shirts and collector life. If your brand fits, let’s make something together.',
+  'visualizaciones en un solo reel': 'views on a single reel', 'cuentas alcanzadas con ese reel': 'accounts reached with that reel', 'seguidores en Instagram': 'Instagram followers', 'piezas en la colección': 'pieces in the collection',
+  'Qué puedo hacer': 'What I can do', 'Reels patrocinados': 'Sponsored reels', 'Tu marca integrada en mis vídeos de fútbol y camisetas.': 'Your brand built into my football and shirt videos.',
+  'Contenido UGC': 'UGC content', 'Vídeos y fotos con tu producto para tus redes y anuncios.': 'Videos and photos with your product for your socials and ads.',
+  'Anuncios y menciones': 'Ads and mentions', 'Stories, publicaciones y menciones en mi perfil.': 'Stories, posts and mentions on my profile.',
+  'Clubes y eventos': 'Clubs and events', 'Cobertura de partidos, presentaciones y colaboraciones.': 'Match coverage, launches and collaborations.', 'Lo que uso para grabar y editar los vídeos': 'What I use to film and edit my videos',
   'Móvil': 'Phone', 'Portátil': 'Laptop', 'Estabilizador': 'Gimbal', 'Micrófono inalámbrico': 'Wireless mic',
   'Con él grabo todos los vídeos': 'I film all my videos with it', 'Donde edito los vídeos': 'Where I edit my videos',
   'Para que las tomas salgan estables': 'Keeps every shot steady', 'Para que se me oiga bien': 'So you can hear me clearly', 'Ver en tienda': 'See in store',
