@@ -213,6 +213,13 @@ body:has(#marcas:not([hidden])) #colab{display:none}
 body.mk-page #marcas > :not(#mk-form){display:none!important}
 body.mk-page .mk-form{margin-top:16px;max-width:760px;padding:26px}
 body.mk-page .mk-form h4{font-size:34px}
+.tn-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.tn-gal figure{margin:0;border-radius:var(--r);overflow:hidden;background:var(--surface);border:1px solid var(--line)}.tn-gal img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.tn-gal figcaption{padding:10px 12px;font-weight:600;font-size:14px}
+.tn-soon{padding:28px 18px;border-radius:var(--r);border:1px dashed var(--line);text-align:center;color:var(--muted);font-weight:600}
+.mk-ok{display:grid;gap:10px;justify-items:start}.mk-ok b{font:800 28px var(--display);text-transform:uppercase;color:var(--accent-text)}.mk-ok p{margin:0}
+body:has(#tienda:not([hidden])) #colab{display:none}
+body.mk-page #tienda > :not(#tn-form){display:none!important}
+.mk-send:disabled{opacity:.6;cursor:wait}
 .mk-tape{overflow:hidden;margin:28px -4px 4px;background:var(--ink);color:var(--accent);transform:rotate(-1.2deg);border-radius:4px}
 .mk-tape div{display:flex;width:max-content;animation:mkt 28s linear infinite}
 .mk-tape span{padding:11px 0;font:800 15px var(--display);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
@@ -338,7 +345,7 @@ function renderEquipo(){
 
 KINDS_JS = """  const KINDS = [['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['mapa','Mapa'],['reto','Reto 26/27']];
   const inCol = KINDS.some(x => x[0]===S.tab);
-  $('#tabs').innerHTML = [['coleccion','Colección'],['marcas','__COLAB_TAB__']].map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k==='coleccion' ? inCol : k===S.tab}">${l}</button>`).join('');
+  $('#tabs').innerHTML = [['coleccion','Colección'],['tienda','Tienda'],['marcas','__COLAB_TAB__']].map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k==='coleccion' ? inCol : k===S.tab}">${l}</button>`).join('');
   $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));
   $('#kinds').hidden = !inCol;
   $('#kinds').innerHTML = KINDS.map(([k,l]) => `<button class="kind" data-t="${k}" aria-pressed="${k===S.tab}">${l}${k!=='mapa' && k!=='reto' ? `<span>${V.filter(p => inTab(p,k)).length}</span>` : ''}</button>`).join('');
@@ -376,12 +383,12 @@ MARCAS_JS = """function renderMarcas(){
   <h3 class="mk-t"><small>Hablemos</small>Sin intermediarios</h3>
   <div class="mk-list">${row('04','Escríbeme por Instagram','Te contesto yo, es la vía más rápida.',LINKS.dm,'lime')}${row('05',esc(LINKS.email),'Para marcas, agencias y colaboraciones.',MAIL('Colaboración con FitnessDPR'),'mail')}</div>
   <div class="mk-btns"><a href="${vcf}" download="FitnessDPR.vcf">👤 Guardar contacto</a><button type="button" id="mk-copy">✉️ Copiar email</button></div>
-  <form class="mk-form" id="mk-form" hidden><button type="button" class="mk-back" id="mk-back">← Volver a Colabora</button><div class="mk-fk">Para marcas y agencias</div><h4>Cuéntame tu proyecto</h4><p class="mk-fi">Rellena esto y te contesto yo con ideas y presupuesto.</p>
+  <form class="mk-form" id="mk-form" name="marcas" hidden><p hidden><input name="bot-field"></p><button type="button" class="mk-back" id="mk-back">← Volver a Colabora</button><div class="mk-fk">Para marcas y agencias</div><h4>Cuéntame tu proyecto</h4><p class="mk-fi">Rellena esto y te contesto yo con ideas y presupuesto.</p>
     <div class="mk-f2"><label>Nombre<input name="nombre" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
     <label>Marca o web<input name="marca" placeholder="Opcional"></label>
     <div class="mk-f2"><label>Tipo de contenido<select name="tipo"><option>Aún no lo sé</option><option>Reel patrocinado</option><option>Contenido UGC</option><option>Anuncio o mención</option><option>Club o evento</option></select></label><label>Nº de vídeos<select name="num"><option>1-2</option><option>3-5</option><option>Más de 5</option></select></label></div>
     <label>¿Qué necesitas?<textarea name="msg" rows="4" placeholder="Producto, objetivo, fechas…"></textarea></label>
-    <button type="submit" class="mk-send">Enviar mensaje →</button><p class="mk-fnote">Se abrirá tu app de correo con el mensaje listo para enviar.</p></form>`;
+    <button type="submit" class="mk-send">Enviar mensaje →</button><p class="mk-fnote">${FORM_NOTE()}</p></form>`;
   $('#mk-copy').onclick = e => { const b = e.currentTarget; (navigator.clipboard ? navigator.clipboard.writeText(LINKS.email) : Promise.reject()).then(() => { b.textContent = '✓ Email copiado'; }, () => { b.textContent = LINKS.email; }); };
   const fm = $('#mk-form'), ob = $('#mk-open');
   const page = on => { document.body.classList.toggle('mk-page', on); fm.hidden = !on; window.scrollTo(0, on ? Math.max(0, $('#marcas').getBoundingClientRect().top + scrollY - 70) : 0); };
@@ -390,10 +397,49 @@ MARCAS_JS = """function renderMarcas(){
   window.onpopstate = () => { if (document.body.classList.contains('mk-page')) page(false); };
   document.body.classList.remove('mk-page');
   fm.onsubmit = e => { e.preventDefault(); const v = Object.fromEntries(new FormData(fm));
-    const body = ['Hola David,', '', v.msg || '', '', 'Nombre: ' + v.nombre, 'Email: ' + v.email, 'Marca o web: ' + (v.marca || '-'), 'Tipo de contenido: ' + v.tipo, 'Nº de vídeos: ' + v.num].join(String.fromCharCode(10));
-    location.href = 'mailto:' + LINKS.email + '?subject=' + encodeURIComponent('Proyecto con FitnessDPR' + (v.marca ? ' · ' + v.marca : '')) + '&body=' + encodeURIComponent(body); };
+    sendForm(fm, 'marcas', v, 'Proyecto con FitnessDPR' + (v.marca ? ' · ' + v.marca : ''), [v.msg || '', '', 'Nombre: ' + v.nombre, 'Email: ' + v.email, 'Marca o web: ' + (v.marca || '-'), 'Tipo de contenido: ' + v.tipo, 'Nº de vídeos: ' + v.num]); };
   renderEquipo($('#mk-eq'));
 }"""
+
+SEND_JS = """function sendForm(fm, name, v, subject, lines){
+  const ok = () => { fm.innerHTML = `<div class="mk-ok"><b>✓ ¡Mensaje enviado!</b><p>Gracias, ${esc(v.nombre || '')}. Te contesto lo antes posible a ${esc(v.email || 'tu email')}.</p><button type="button" class="mk-back" onclick="history.back()">← Volver</button></div>`; };
+  const mail = () => { location.href = 'mailto:' + LINKS.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(['Hola David,', ''].concat(lines).join(String.fromCharCode(10))); };
+  if (!FORM_DIRECT()) return mail();
+  const b = fm.querySelector('[type=submit]'); if (b) { b.disabled = true; b.textContent = 'Enviando…'; }
+  fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(Object.assign({'form-name': name, subject: subject}, v)).toString()})
+    .then(r => { if (!r.ok) throw 0; ok(); }).catch(() => { if (b) { b.disabled = false; b.textContent = 'Enviar →'; } mail(); });
+}
+const FORM_DIRECT = () => /(^|\\.)fitnessdpr\\.com$|\\.netlify\\.app$/.test(location.hostname);
+const FORM_NOTE = () => FORM_DIRECT() ? 'Me llega directamente. Te contesto lo antes posible.' : 'Se abrirá tu app de correo con el mensaje listo para enviar.';"""
+
+CUADROS = []  # fotos de cuadros: {"foto": "assets/cuadros/x.jpg", "titulo": "..."}
+
+TIENDA_JS = """function renderTienda(){
+  const CUADROS = __CUADROS__;
+  const row = (n, t, d, h, c) => `<a class="mk-row ${c||''}" href="${h}" target="_blank" rel="noopener"><span class="n">${n}</span><span class="tx"><h4>${t}</h4><p>${d}</p></span><span class="go" aria-hidden="true">→</span></a>`;
+  $('#tienda').innerHTML = `<div class="mk-hero"><div class="k">Tienda</div><h2>Cuadros <span>hechos por mí</span></h2><p>Cada cuadro es único y lo preparo a mano. Si quieres uno a tu gusto, hazme tu encargo.</p></div>
+  <h3 class="mk-t"><small>Galería</small>Mis cuadros</h3>
+  ${CUADROS.length ? `<div class="tn-gal">${CUADROS.map(c => `<figure><img src="${esc(c.foto)}" alt="${esc(c.titulo || 'Cuadro de FitnessDPR')}" loading="lazy">${c.titulo ? `<figcaption>${esc(c.titulo)}</figcaption>` : ''}</figure>`).join('')}</div>` : `<div class="tn-soon">🖼️ Muy pronto, fotos de mis cuadros.</div>`}
+  <h3 class="mk-t"><small>A medida</small>Haz tu encargo</h3>
+  <div class="mk-list"><button type="button" class="mk-row dark" id="tn-open"><span class="n">01</span><span class="tx"><h4>Haz tu encargo de cuadro</h4><p>Cuéntame cómo lo quieres y te lo hago.</p></span><span class="go" aria-hidden="true">→</span></button>${row('02','Escríbeme por Instagram','Si lo prefieres, cuéntamelo por mensaje.',LINKS.dm,'lime')}</div>
+  <form class="mk-form" id="tn-form" name="encargo-cuadro" hidden><p hidden><input name="bot-field"></p><button type="button" class="mk-back" id="tn-back">← Volver a la tienda</button><div class="mk-fk">Encargo a medida</div><h4>Haz tu encargo de cuadro</h4><p class="mk-fi">Cuéntame qué cuadro quieres y te contesto yo con las opciones.</p>
+    <div class="mk-f2"><label>Nombre<input name="nombre" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
+    <div class="mk-f2"><label>Tipo de cuadro<select name="tipo"><option>Aún no lo sé</option><option>Con camiseta</option><option>Con foto</option><option>Otro</option></select></label><label>Tamaño<select name="tamano"><option>Aún no lo sé</option><option>Pequeño</option><option>Mediano</option><option>Grande</option></select></label></div>
+    <label>Equipo, jugador o tema<input name="tema" placeholder="Opcional"></label>
+    <label>¿Cómo lo quieres?<textarea name="msg" rows="4" placeholder="Colores, texto, para quién es, fecha…"></textarea></label>
+    <button type="submit" class="mk-send">Enviar encargo →</button><p class="mk-fnote">${FORM_NOTE()}</p></form>`;
+  const fm = $('#tn-form');
+  const page = on => { document.body.classList.toggle('mk-page', on); fm.hidden = !on; window.scrollTo(0, on ? Math.max(0, $('#tienda').getBoundingClientRect().top + scrollY - 70) : 0); };
+  $('#tn-open').onclick = () => { history.pushState({mkf:1}, ''); page(true); };
+  $('#tn-back').onclick = () => history.state && history.state.mkf ? history.back() : page(false);
+  window.onpopstate = () => { if (document.body.classList.contains('mk-page')) page(false); };
+  document.body.classList.remove('mk-page');
+  fm.onsubmit = e => { e.preventDefault(); const v = Object.fromEntries(new FormData(fm));
+    sendForm(fm, 'encargo-cuadro', v, 'Encargo de cuadro' + (v.tema ? ' · ' + v.tema : ''), [v.msg || '', '', 'Nombre: ' + v.nombre, 'Email: ' + v.email, 'Tipo de cuadro: ' + v.tipo, 'Tamaño: ' + v.tamano, 'Equipo o tema: ' + (v.tema || '-')]); };
+}"""
+
+NETLIFY_FORMS = ('<form name="marcas" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="nombre"><input name="email"><input name="marca"><input name="tipo"><input name="num"><textarea name="msg"></textarea></form>\n'
+                 '<form name="encargo-cuadro" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="nombre"><input name="email"><input name="tipo"><input name="tamano"><input name="tema"><textarea name="msg"></textarea></form>')
 
 GEO_ALSO_JS = r"""function geoAlso(){
   const a = document.getElementById('active'); if (!a) return;
@@ -491,9 +537,9 @@ def portable_patches(code):
                       lambda m: "  $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));\n", code, flags=re.S)
     code = patch(code, "  $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));\n",
                  KINDS_JS.replace('__COLAB_TAB__', COLAB_TAB), 'pestañas agrupadas')
-    code = re.sub(r"\nsetTab\(\[?'reto'.*?\n", "\nsetTab(location.hash.slice(1) || 'coleccion');\n", code)
+    code = re.sub(r"\nsetTab\((?:\[?'reto'|location\.hash\.slice\(1\) === 'reto').*?\n", "\nsetTab(location.hash.slice(1) || 'coleccion');\n", code)
     code = patch(code, "\nsetTab(location.hash.slice(1) || 'coleccion');",
-                 "\nsetTab(location.hash.slice(1) === 'reto' ? 'reto' : ['marcas','equipo'].includes(location.hash.slice(1)) ? 'marcas' : 'coleccion');", 'abrir siempre en Matchworn')
+                 "\nsetTab(['reto','tienda'].includes(location.hash.slice(1)) ? location.hash.slice(1) : ['marcas','equipo'].includes(location.hash.slice(1)) ? 'marcas' : 'coleccion');", 'abrir siempre en Matchworn')
     # "Otros" pasa a llamarse "Amateur" y va justo después de 3ª RFEF
     code = patch(code, "['3ª RFEF','3ª RFEF'],['Femenino','Femenino'],\n  ['Selecciones y otros países','Selecciones y otros países'],['Otros (fútbol base y regional)','Otros'],",
                  "['3ª RFEF','3ª RFEF'],['Otros (fútbol base y regional)','Amateur'],['Femenino','Femenino'],\n  ['Selecciones y otros países','Selecciones y otros países'],", 'Amateur')
@@ -508,6 +554,17 @@ def portable_patches(code):
     code = patch(code, '<section class="equipo" id="equipo" hidden></section>',
                  '<section class="equipo" id="equipo" hidden></section>\n  <section class="marcas" id="marcas" hidden></section>', 'sección Marcas')
     code = re.sub(r"\n    <div class=\"row\"><h4>Entrevistas</h4>\$\{LINKS\.entrevistas\.map\(.*?\)\.join\(''\)\}</div>", '', code)  # entrevistas solo en Colabora
+    # pestaña Tienda (cuadros y encargos) y envío directo de formularios
+    code = patch(code, "['marcas','Marcas']];", "['marcas','Marcas'],['tienda','Tienda']];", 'pestaña Tienda')
+    code = patch(code, "  const isMarcas = S.tab === 'marcas'; $('#marcas').hidden = !isMarcas;\n",
+                 "  const isTienda = S.tab === 'tienda'; $('#tienda').hidden = !isTienda;\n"
+                 "  if (isTienda) { $('#marcas').hidden = true; $('#v-list').hidden = true; $('#reto').hidden = true; $('#mapa').hidden = true; $('#equipo').hidden = true; renderEditBar(); renderTienda(); return; }\n"
+                 "  const isMarcas = S.tab === 'marcas'; $('#marcas').hidden = !isMarcas;\n", 'mostrar Tienda')
+    code = patch(code, '<section class="marcas" id="marcas" hidden></section>',
+                 '<section class="marcas" id="marcas" hidden></section>\n  <section class="marcas tienda" id="tienda" hidden></section>', 'sección Tienda')
+    code = put_block(code, 'function sendForm(', SEND_JS, "addEventListener('hashchange', () => setTab(location.hash.slice(1)));", 'envío de formularios')
+    code = put_block(code, 'function renderTienda(){', TIENDA_JS.replace('__CUADROS__', json.dumps(CUADROS, ensure_ascii=False)),
+                     "addEventListener('hashchange', () => setTab(location.hash.slice(1)));", 'código Tienda')
     return code
 
 
@@ -645,6 +702,7 @@ addEventListener('popstate', () => { if (dlg.open && !location.pathname.startsWi
 <style id="css">{css}{EXTRA_CSS}</style>
 </head><body>
 <div id="app"></div>
+{NETLIFY_FORMS}
 <noscript><div class="noscript-list"><h1>Colección FitnessDPR</h1><ul>{noscript}</ul></div></noscript>
 <script id="data" type="application/json">{data_json}</script>
 <script id="code">{code}</script>

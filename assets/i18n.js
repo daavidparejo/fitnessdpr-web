@@ -9,6 +9,12 @@ try { lang = localStorage.getItem(KEY) || ''; } catch (e) {}
 if (lang !== 'en') lang = 'es'; // siempre en español salvo que se elija inglés
 
 const D = {
+  'Tienda': 'Shop', 'Cuadros ': 'Frames ', 'hechos por mí': 'made by me', 'Cada cuadro es único y lo preparo a mano. Si quieres uno a tu gusto, hazme tu encargo.': 'Each frame is unique and handmade by me. Want one your way? Place a custom order.',
+  'Galería': 'Gallery', 'Mis cuadros': 'My frames', '🖼️ Muy pronto, fotos de mis cuadros.': '🖼️ Photos of my frames coming soon.', 'A medida': 'Custom', 'Haz tu encargo': 'Custom order', 'Haz tu encargo de cuadro': 'Order a custom frame',
+  'Cuéntame cómo lo quieres y te lo hago.': 'Tell me how you want it and I’ll make it.', 'Si lo prefieres, cuéntamelo por mensaje.': 'If you prefer, tell me by message.', '← Volver a la tienda': '← Back to the shop', 'Encargo a medida': 'Custom order',
+  'Cuéntame qué cuadro quieres y te contesto yo con las opciones.': 'Tell me what frame you want and I’ll reply with the options.', 'Tipo de cuadro': 'Frame type', 'Con camiseta': 'With a shirt', 'Con foto': 'With a photo', 'Otro': 'Other', 'Tamaño': 'Size', 'Pequeño': 'Small', 'Mediano': 'Medium', 'Grande': 'Large',
+  'Equipo, jugador o tema': 'Team, player or theme', '¿Cómo lo quieres?': 'How do you want it?', 'Colores, texto, para quién es, fecha…': 'Colours, text, who it’s for, date…', 'Enviar encargo →': 'Send order →',
+  'Me llega directamente. Te contesto lo antes posible.': 'It reaches me directly. I’ll reply as soon as I can.', 'Enviando…': 'Sending…', '✓ ¡Mensaje enviado!': '✓ Message sent!', '← Volver': '← Back',
   '← Volver a Colabora': '← Back to Work with me', 'Para marcas y agencias': 'For brands and agencies', 'Rellena esto y te contesto yo con ideas y presupuesto.': 'Fill this in and I’ll reply myself with ideas and a quote.',
   'Cuéntame tu proyecto': 'Tell me about your project', 'Nombre': 'Name', 'Marca o web': 'Brand or website', 'Tipo de contenido': 'Content type', 'Nº de vídeos': 'Number of videos', '¿Qué necesitas?': 'What do you need?', 'Enviar mensaje →': 'Send message →',
   'Se abrirá tu app de correo con el mensaje listo para enviar.': 'Your email app will open with the message ready to send.', 'Aún no lo sé': 'Not sure yet', 'Reel patrocinado': 'Sponsored reel', 'Anuncio o mención': 'Ad or mention', 'Club o evento': 'Club or event', 'Más de 5': 'More than 5',
