@@ -132,5 +132,12 @@ function igMenu(btn, p) {
   setTimeout(() => document.addEventListener('click', function off(e) { if (!m.contains(e.target)) { m.remove(); document.removeEventListener('click', off, true); } }, true));
 }
 
+// el botón "Colabora" de la cabecera lleva a la pestaña Colabora (el bloque de abajo no se ve en Tienda ni en Colabora)
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('button.social.hl');
+  if (!b || !/Colabora/.test(b.textContent)) return;
+  e.stopImmediatePropagation(); e.preventDefault(); location.hash = 'marcas';
+}, true);
+
 window.FDPR = {SITE, share, story, igMenu, post: p => story(p, 'post'), toast, _division: division, _fecha: fecha};
 })();
