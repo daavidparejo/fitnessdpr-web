@@ -221,6 +221,7 @@ body.mk-page .mk-form h4{font-size:34px}
 .tn-lb{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);display:grid;place-items:center;align-content:center;gap:10px;padding:20px;cursor:zoom-out}.tn-lb img{max-width:100%;max-height:82vh;border-radius:10px}.tn-lb p{margin:0;color:#fff;font-weight:700}
 @media (max-width:600px){.tn-grid .tn-gal{gap:6px}.tn-grid .tn-gal figcaption{font-size:11.5px;padding:6px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tn-gal figcaption{font-size:12.5px;padding:7px 9px}}
 .tn-soon{padding:28px 18px;border-radius:var(--r);border:1px dashed var(--line);text-align:center;color:var(--muted);font-weight:600}
+.mk-fsub{font-size:12.5px;font-weight:400;opacity:.7}.mk-form input[type=file]{padding:9px}.tn-sent{background:#e5f5d0;border:1px solid #9bd35a;color:#173d00;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px}
 .mk-ok{display:grid;gap:10px;justify-items:start}.mk-ok b{font:800 28px var(--display);text-transform:uppercase;color:var(--accent-text)}.mk-ok p{margin:0}
 body:has(#tienda:not([hidden])) #colab{display:none}
 body.mk-page #tienda > :not(#tn-form){display:none!important}
@@ -457,22 +458,35 @@ TIENDA_JS = """function renderTienda(){
   const sub = renderTienda.sub || 'cuadro', L = CUADROS.filter(c => c.tipo === sub), shown = renderTienda.shown || 3;
   const row = (n, t, d, h, c) => `<a class="mk-row ${c||''}" href="${h}" target="_blank" rel="noopener"><span class="n">${n}</span><span class="tx"><h4>${t}</h4><p>${d}</p></span><span class="go" aria-hidden="true">→</span></a>`;
   $('#tienda').innerHTML = `<div class="mk-hero"><div class="k">Tienda</div><h2>Cuadros <span>hechos por mí</span></h2><p>Cada cuadro es único y lo preparo a mano. Si quieres uno a tu gusto, hazme tu encargo.</p></div>
+  <h3 class="mk-t"><small>A medida</small>Haz tu encargo</h3>
+  <div class="mk-list"><button type="button" class="mk-row dark" id="tn-open"><span class="n">01</span><span class="tx"><h4>Haz tu encargo de cuadro</h4><p>Cuéntame cómo lo quieres y te lo hago.</p></span><span class="go" aria-hidden="true">→</span></button>${row('02','Escríbeme por Instagram','Si lo prefieres, cuéntamelo por mensaje.',LINKS.dm,'lime')}</div>
+  <h3 class="mk-t"><small>Galería</small>Mis cuadros</h3>
   <div class="kinds tn-subs">${SUBS.map(([k,l]) => `<button class="kind" data-s="${k}" aria-pressed="${k===sub}">${l}<span>${CUADROS.filter(c => c.tipo===k).length}</span></button>`).join('')}</div>
   <p class="tn-sub-txt">${SUBS.find(x => x[0]===sub)[2]}</p>
   ${L.length ? `<div class="tn-grid"><div class="tn-gal">${L.slice(0, shown).map((c,i) => `<figure data-i="${i}"><img src="${esc(c.foto)}" alt="${esc(c.titulo || 'Cuadro de FitnessDPR')}" loading="lazy">${c.titulo ? `<figcaption>${esc(c.titulo)}</figcaption>` : ''}</figure>`).join('')}</div>${L.length > shown ? `<button type="button" class="tn-more">Ver más ${sub === 'jugador' ? 'fotos' : 'cuadros'} (${L.length - shown}) ↓</button>` : ''}</div>` : `<div class="tn-soon">💬 Muy pronto, capturas de lo que dicen los jugadores y clientes.</div>`}
-  <h3 class="mk-t"><small>A medida</small>Haz tu encargo</h3>
-  <div class="mk-list"><button type="button" class="mk-row dark" id="tn-open"><span class="n">01</span><span class="tx"><h4>Haz tu encargo de cuadro</h4><p>Cuéntame cómo lo quieres y te lo hago.</p></span><span class="go" aria-hidden="true">→</span></button>${row('02','Escríbeme por Instagram','Si lo prefieres, cuéntamelo por mensaje.',LINKS.dm,'lime')}</div>
   <form class="mk-form" id="tn-form" name="encargo-cuadro" hidden><p hidden><input name="bot-field"></p><button type="button" class="mk-back" id="tn-back">← Volver a la tienda</button><div class="mk-fk">Encargo a medida</div><h4>Haz tu encargo de cuadro</h4><p class="mk-fi">Cuéntame qué cuadro quieres y te contesto yo con las opciones.</p>
     <div class="mk-f2"><label>Nombre<input name="nombre" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
     <div class="mk-f2"><label>Tipo de cuadro<select name="tipo"><option>Aún no lo sé</option><option>Con camiseta</option><option>Con foto</option><option>Otro</option></select></label><label>Tamaño<select name="tamano"><option>Aún no lo sé</option><option>10x15 cm</option><option>20x25 cm</option><option>20x30 cm</option><option>Otra medida</option></select></label></div>
     <label id="tn-medida" style="display:none">¿Qué medida quieres?<input name="medida" placeholder="Ej.: 30x40 cm"></label>
     <label>Equipo, jugador o tema<input name="tema" placeholder="Opcional"></label>
+    <label>Fotos para el cuadro<input type="file" name="fotos" id="tn-fotos" accept="image/*" multiple><span class="mk-fsub" id="tn-fotos-n">Opcional · hasta 3 fotos (la tuya, la del jugador, la camiseta…)</span></label>
     <label>¿Cómo lo quieres?<textarea name="msg" rows="4" placeholder="Colores, texto, para quién es, fecha…"></textarea></label>
     <button type="submit" class="mk-send">Enviar encargo →</button><p class="mk-fnote">${FORM_NOTE()}</p></form>`;
   $('#tienda').querySelectorAll('.tn-subs button').forEach(b => b.onclick = () => { renderTienda.sub = b.dataset.s; renderTienda.shown = 3; renderTienda(); });
   if ($('#tienda .tn-more')) $('#tienda .tn-more').onclick = () => { const y = scrollY; renderTienda.shown = shown + 6; renderTienda(); window.scrollTo(0, y); };
   $('#tienda').querySelectorAll('.tn-gal figure').forEach(f => f.onclick = () => { const c = L[+f.dataset.i]; const d = document.createElement('div'); d.className = 'tn-lb'; d.innerHTML = `<img src="${esc(c.foto)}" alt="${esc(c.titulo || '')}"><p>${esc(c.titulo || '')}</p>`; d.onclick = () => d.remove(); document.body.appendChild(d); });
   const fm = $('#tn-form');
+  const shrink = f => new Promise(res => { const u = URL.createObjectURL(f), im = new Image(); im.onload = () => { const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => res(b ? new File([b], (f.name || 'foto').replace(/\\.[^.]*$/, '') + '.jpg', {type: 'image/jpeg'}) : f), 'image/jpeg', 0.82); }; im.onerror = () => { URL.revokeObjectURL(u); res(f); }; im.src = u; });
+  const sendFotos = async (fm, v, files) => { const b = fm.querySelector('[type=submit]'); b.disabled = true; b.textContent = 'Enviando fotos…';
+    const f = document.createElement('form'); f.method = 'POST'; f.enctype = 'multipart/form-data'; f.action = 'https://formsubmit.co/' + LINKS.email; f.hidden = true;
+    const add = (n, val) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = val; f.appendChild(i); };
+    add('_subject', 'Encargo de cuadro' + (v.tema ? ' · ' + v.tema : '')); add('_template', 'table'); add('_captcha', 'false'); add('_replyto', v.email); add('_next', location.origin + location.pathname + '?enviado=1#tienda'); add('formulario', 'encargo-cuadro');
+    Object.entries(v).forEach(([k, val]) => { if (k !== 'bot-field') add(k, val); });
+    const small = await Promise.all(files.map(shrink));
+    small.forEach((file, i) => { const inp = document.createElement('input'); inp.type = 'file'; inp.name = 'foto' + (i + 1); const dt = new DataTransfer(); dt.items.add(file); inp.files = dt.files; f.appendChild(inp); });
+    document.body.appendChild(f); f.submit(); };
+  if (new URLSearchParams(location.search).has('enviado')) { history.replaceState(null, '', location.pathname + '#tienda'); const d = document.createElement('div'); d.className = 'tn-sent'; d.innerHTML = '<b>✓ ¡Encargo enviado!</b> Me han llegado tus fotos. Te contesto lo antes posible.'; $('#tienda').prepend(d); }
+  $('#tn-fotos').onchange = () => { const n = $('#tn-fotos').files.length; $('#tn-fotos-n').textContent = n ? (n > 3 ? 'Has elegido ' + n + ' fotos: se enviarán las 3 primeras' : n + (n === 1 ? ' foto elegida' : ' fotos elegidas')) : 'Opcional · hasta 3 fotos (la tuya, la del jugador, la camiseta…)'; };
   fm.tamano.onchange = () => { const o = fm.tamano.value === 'Otra medida'; $('#tn-medida').style.display = o ? '' : 'none'; if (o) fm.medida.focus(); };
   const page = on => { document.body.classList.toggle('mk-page', on); fm.hidden = !on; window.scrollTo(0, on ? Math.max(0, $('#tienda').getBoundingClientRect().top + scrollY - 70) : 0); };
   $('#tn-open').onclick = () => { history.pushState({mkf:1}, ''); page(true); };
@@ -480,7 +494,10 @@ TIENDA_JS = """function renderTienda(){
   window.onpopstate = () => { if (document.body.classList.contains('mk-page')) page(false); };
   document.body.classList.remove('mk-page');
   fm.onsubmit = e => { e.preventDefault(); const v = Object.fromEntries(new FormData(fm));
-    if (v.tamano === 'Otra medida') v.tamano = 'Otra medida: ' + (v.medida || 'sin indicar'); delete v.medida;
+    if (v.tamano === 'Otra medida') v.tamano = 'Otra medida: ' + (v.medida || 'sin indicar'); delete v.medida; delete v.fotos;
+    const files = [...$('#tn-fotos').files].slice(0, 3); const h = location.hostname;
+    if (files.length && !v['bot-field'] && (h.endsWith('fitnessdpr.com') || h.endsWith('github.io') || h === 'localhost')) return sendFotos(fm, v, files);
+    if (files.length) v.fotos = files.length + ' foto(s): pídeselas por Instagram o email';
     sendForm(fm, 'encargo-cuadro', v, 'Encargo de cuadro' + (v.tema ? ' · ' + v.tema : ''), [v.msg || '', '', 'Nombre: ' + v.nombre, 'Email: ' + v.email, 'Tipo de cuadro: ' + v.tipo, 'Tamaño: ' + v.tamano, 'Equipo o tema: ' + (v.tema || '-')]); };
 }"""
 
