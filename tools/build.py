@@ -465,12 +465,12 @@ TIENDA_JS = """function renderTienda(){
   <p class="tn-sub-txt">${SUBS.find(x => x[0]===sub)[2]}</p>
   ${L.length ? `<div class="tn-grid"><div class="tn-gal">${L.slice(0, shown).map((c,i) => `<figure data-i="${i}"><img src="${esc(c.foto)}" alt="${esc(c.titulo || 'Cuadro de FitnessDPR')}" loading="lazy">${c.titulo ? `<figcaption>${esc(c.titulo)}</figcaption>` : ''}</figure>`).join('')}</div>${L.length > shown ? `<button type="button" class="tn-more">Ver más ${sub === 'jugador' ? 'fotos' : 'cuadros'} (${L.length - shown}) ↓</button>` : ''}</div>` : `<div class="tn-soon">💬 Muy pronto, capturas de lo que dicen los jugadores y clientes.</div>`}
   <form class="mk-form" id="tn-form" name="encargo-cuadro" hidden><p hidden><input name="bot-field"></p><button type="button" class="mk-back" id="tn-back">← Volver a la tienda</button><div class="mk-fk">Encargo a medida</div><h4>Haz tu encargo de cuadro</h4><p class="mk-fi">Cuéntame qué cuadro quieres y te contesto yo con las opciones.</p>
-    <div class="mk-f2"><label>Nombre<input name="nombre" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
+    <div class="mk-f2"><label>Nombre<input name="nombre" required autocomplete="name"></label><label>Email (para contestarte)<input name="email" type="email" required autocomplete="email"></label></div>
     <div class="mk-f2"><label>Tipo de cuadro<select name="tipo"><option>Aún no lo sé</option><option>Con camiseta</option><option>Con foto</option><option>Otro</option></select></label><label>Tamaño<select name="tamano"><option>Aún no lo sé</option><option>10x15 cm</option><option>20x25 cm</option><option>20x30 cm</option><option>Otra medida</option></select></label></div>
     <label id="tn-medida" style="display:none">¿Qué medida quieres?<input name="medida" placeholder="Ej.: 30x40 cm"></label>
-    <label>Equipo, jugador o tema<input name="tema" placeholder="Opcional"></label>
+    <label>Equipo, jugador o tema<input name="tema" required placeholder="Ej.: Pedri, FC Barcelona"></label>
     <label>Fotos para el cuadro<input type="file" name="fotos" id="tn-fotos" accept="image/*" multiple><span class="mk-fsub" id="tn-fotos-n">Opcional · hasta 3 fotos (la tuya, la del jugador, la camiseta…)</span></label>
-    <label>¿Cómo lo quieres?<textarea name="msg" rows="4" placeholder="Colores, texto, para quién es, fecha…"></textarea></label>
+    <label>¿Cómo lo quieres?<textarea name="msg" rows="4" required placeholder="Colores, texto, para quién es, fecha…"></textarea></label>
     <button type="submit" class="mk-send">Enviar encargo →</button><p class="mk-fnote">${FORM_NOTE()}</p></form>`;
   $('#tienda').querySelectorAll('.tn-subs button').forEach(b => b.onclick = () => { renderTienda.sub = b.dataset.s; renderTienda.shown = 3; renderTienda(); });
   if ($('#tienda .tn-more')) $('#tienda .tn-more').onclick = () => { const y = scrollY; renderTienda.shown = shown + 6; renderTienda(); window.scrollTo(0, y); };
@@ -487,7 +487,7 @@ TIENDA_JS = """function renderTienda(){
     document.body.appendChild(f); f.submit(); };
   if (new URLSearchParams(location.search).has('enviado')) { history.replaceState(null, '', location.pathname + '#tienda'); const d = document.createElement('div'); d.className = 'tn-sent'; d.innerHTML = '<b>✓ ¡Encargo enviado!</b> Me han llegado tus fotos. Te contesto lo antes posible.'; $('#tienda').prepend(d); }
   $('#tn-fotos').onchange = () => { const n = $('#tn-fotos').files.length; $('#tn-fotos-n').textContent = n ? (n > 3 ? 'Has elegido ' + n + ' fotos: se enviarán las 3 primeras' : n + (n === 1 ? ' foto elegida' : ' fotos elegidas')) : 'Opcional · hasta 3 fotos (la tuya, la del jugador, la camiseta…)'; };
-  fm.tamano.onchange = () => { const o = fm.tamano.value === 'Otra medida'; $('#tn-medida').style.display = o ? '' : 'none'; if (o) fm.medida.focus(); };
+  fm.tamano.onchange = () => { const o = fm.tamano.value === 'Otra medida'; $('#tn-medida').style.display = o ? '' : 'none'; fm.medida.required = o; if (o) fm.medida.focus(); };
   const page = on => { document.body.classList.toggle('mk-page', on); fm.hidden = !on; window.scrollTo(0, on ? Math.max(0, $('#tienda').getBoundingClientRect().top + scrollY - 70) : 0); };
   $('#tn-open').onclick = () => { history.pushState({mkf:1}, ''); page(true); };
   $('#tn-back').onclick = () => history.state && history.state.mkf ? history.back() : page(false);
