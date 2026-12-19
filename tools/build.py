@@ -464,7 +464,8 @@ TIENDA_JS = """function renderTienda(){
   <div class="mk-list"><button type="button" class="mk-row dark" id="tn-open"><span class="n">01</span><span class="tx"><h4>Haz tu encargo de cuadro</h4><p>Cuéntame cómo lo quieres y te lo hago.</p></span><span class="go" aria-hidden="true">→</span></button>${row('02','Escríbeme por Instagram','Si lo prefieres, cuéntamelo por mensaje.',LINKS.dm,'lime')}</div>
   <form class="mk-form" id="tn-form" name="encargo-cuadro" hidden><p hidden><input name="bot-field"></p><button type="button" class="mk-back" id="tn-back">← Volver a la tienda</button><div class="mk-fk">Encargo a medida</div><h4>Haz tu encargo de cuadro</h4><p class="mk-fi">Cuéntame qué cuadro quieres y te contesto yo con las opciones.</p>
     <div class="mk-f2"><label>Nombre<input name="nombre" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
-    <div class="mk-f2"><label>Tipo de cuadro<select name="tipo"><option>Aún no lo sé</option><option>Con camiseta</option><option>Con foto</option><option>Otro</option></select></label><label>Tamaño<select name="tamano"><option>Aún no lo sé</option><option>10x15 cm</option><option>20x25 cm</option><option>21x30 cm</option></select></label></div>
+    <div class="mk-f2"><label>Tipo de cuadro<select name="tipo"><option>Aún no lo sé</option><option>Con camiseta</option><option>Con foto</option><option>Otro</option></select></label><label>Tamaño<select name="tamano"><option>Aún no lo sé</option><option>10x15 cm</option><option>20x25 cm</option><option>20x30 cm</option><option>Otra medida</option></select></label></div>
+    <label id="tn-medida" style="display:none">¿Qué medida quieres?<input name="medida" placeholder="Ej.: 30x40 cm"></label>
     <label>Equipo, jugador o tema<input name="tema" placeholder="Opcional"></label>
     <label>¿Cómo lo quieres?<textarea name="msg" rows="4" placeholder="Colores, texto, para quién es, fecha…"></textarea></label>
     <button type="submit" class="mk-send">Enviar encargo →</button><p class="mk-fnote">${FORM_NOTE()}</p></form>`;
@@ -472,12 +473,14 @@ TIENDA_JS = """function renderTienda(){
   if ($('#tienda .tn-more')) $('#tienda .tn-more').onclick = () => { const y = scrollY; renderTienda.shown = shown + 6; renderTienda(); window.scrollTo(0, y); };
   $('#tienda').querySelectorAll('.tn-gal figure').forEach(f => f.onclick = () => { const c = L[+f.dataset.i]; const d = document.createElement('div'); d.className = 'tn-lb'; d.innerHTML = `<img src="${esc(c.foto)}" alt="${esc(c.titulo || '')}"><p>${esc(c.titulo || '')}</p>`; d.onclick = () => d.remove(); document.body.appendChild(d); });
   const fm = $('#tn-form');
+  fm.tamano.onchange = () => { const o = fm.tamano.value === 'Otra medida'; $('#tn-medida').style.display = o ? '' : 'none'; if (o) fm.medida.focus(); };
   const page = on => { document.body.classList.toggle('mk-page', on); fm.hidden = !on; window.scrollTo(0, on ? Math.max(0, $('#tienda').getBoundingClientRect().top + scrollY - 70) : 0); };
   $('#tn-open').onclick = () => { history.pushState({mkf:1}, ''); page(true); };
   $('#tn-back').onclick = () => history.state && history.state.mkf ? history.back() : page(false);
   window.onpopstate = () => { if (document.body.classList.contains('mk-page')) page(false); };
   document.body.classList.remove('mk-page');
   fm.onsubmit = e => { e.preventDefault(); const v = Object.fromEntries(new FormData(fm));
+    if (v.tamano === 'Otra medida') v.tamano = 'Otra medida: ' + (v.medida || 'sin indicar'); delete v.medida;
     sendForm(fm, 'encargo-cuadro', v, 'Encargo de cuadro' + (v.tema ? ' · ' + v.tema : ''), [v.msg || '', '', 'Nombre: ' + v.nombre, 'Email: ' + v.email, 'Tipo de cuadro: ' + v.tipo, 'Tamaño: ' + v.tamano, 'Equipo o tema: ' + (v.tema || '-')]); };
 }"""
 
