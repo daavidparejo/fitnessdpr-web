@@ -340,6 +340,7 @@ EQUIPO = [
     {"icono": "💻", "nombre": "MacBook Air 15\"", "tipo": "Portátil", "uso": "Donde edito los vídeos"},
     {"icono": "🎥", "nombre": "Hohem iSteady X3 SE+", "tipo": "Estabilizador", "uso": "Para que las tomas salgan estables"},
     {"icono": "🎙️", "nombre": "Hollyland Lark M2", "tipo": "Micrófono inalámbrico", "uso": "Para que se me oiga bien"},
+    {"icono": "🎧", "nombre": "Mi rincón de grabación", "tipo": "Espacio para podcast y entrevistas", "uso": "Un sitio preparado para grabar podcasts, entrevistas y charlas con invitados"},
 ]
 
 EQUIPO_JS = """const EQUIPO = __EQUIPO__;
