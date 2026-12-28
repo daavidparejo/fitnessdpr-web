@@ -286,6 +286,11 @@ section > .mk-hero:first-child{margin-top:4px!important}
 .mk-t{margin:18px 0 8px!important}.mk-tape{margin-top:18px!important}.mk-travel{margin-top:16px!important}
 .mk-allvid{display:inline-block;margin-top:10px;font-weight:700;color:var(--accent-text);text-decoration:none}
 #contacto{display:none!important}.mk-row .n span{font-size:22px}
+.mk-travel{padding:14px 16px!important;border-radius:14px!important}.mk-travel .k{font-size:11px!important}.mk-travel h3{font-size:22px!important;margin:2px 0 4px!important}.mk-travel p{font-size:13px!important;line-height:1.4!important;margin:0 0 8px!important}
+.mk-trip{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:6px!important;scrollbar-width:none}.mk-trip::-webkit-scrollbar{display:none}.mk-trip span{flex:none;padding:5px 10px!important;font-size:12.5px!important;white-space:nowrap}.mk-trip i{font-size:14px!important}
+#tienda:not([hidden]){background:#e9f2da;box-shadow:0 0 0 100vmax #e9f2da;clip-path:inset(0 -100vmax);padding-top:22px!important;padding-bottom:24px!important;margin-top:22px!important}
+body.mk-page #tienda{background:none;box-shadow:none;border-top:0;padding-top:4px!important;margin-top:0!important}
+#col-teaser{margin-top:16px!important}
 .tn-sent{background:#e5f5d0;border:1px solid #9bd35a;color:#173d00;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px}
 .mk-ok{display:grid;gap:10px;justify-items:start}.mk-ok b{font:800 28px var(--display);text-transform:uppercase;color:var(--accent-text)}.mk-ok p{margin:0}
 body:has(#tienda:not([hidden])) #colab{display:none}
