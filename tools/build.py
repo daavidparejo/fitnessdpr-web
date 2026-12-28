@@ -221,7 +221,19 @@ body.mk-page .mk-form h4{font-size:34px}
 .tn-lb{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);display:grid;place-items:center;align-content:center;gap:10px;padding:20px;cursor:zoom-out}.tn-lb img{max-width:100%;max-height:82vh;border-radius:10px}.tn-lb p{margin:0;color:#fff;font-weight:700}
 @media (max-width:600px){.tn-grid .tn-gal{gap:6px}.tn-grid .tn-gal figcaption{font-size:11.5px;padding:6px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tn-gal figcaption{font-size:12.5px;padding:7px 9px}}
 .tn-soon{padding:28px 18px;border-radius:var(--r);border:1px dashed var(--line);text-align:center;color:var(--muted);font-weight:600}
-.mk-fsub{font-size:12.5px;font-weight:400;opacity:.7}.mk-form input[type=file]{padding:9px}.tn-sent{background:#e5f5d0;border:1px solid #9bd35a;color:#173d00;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px}
+.mk-fsub{font-size:12.5px;font-weight:400;opacity:.7}.mk-form input[type=file]{padding:9px}.in-hero h2{font-size:40px}.in-hero .mk-live{margin-bottom:14px}
+.in-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 8px}
+.in-card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.in-card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.10)}.in-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.in-img{display:block;aspect-ratio:4/3;overflow:hidden;background:#ddd}.in-img img{width:100%;height:100%;object-fit:cover;display:block}
+.in-tx{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}.in-tx .n{font:800 15px var(--display);color:var(--accent-text)}
+.in-tx h3{font:800 26px/1 var(--display);text-transform:uppercase;margin:0}.in-tx p{margin:0;font-size:14.5px;opacity:.8;line-height:1.45}
+.in-btn{margin-top:auto;padding-top:10px;font-weight:700;font-size:15px;color:var(--accent-text)}
+.in-card.dark{background:radial-gradient(120% 120% at 100% 0%,#1d2a0c 0%,var(--ink) 65%);color:var(--ink-fg);border-color:transparent}.in-card.dark .in-tx{justify-content:flex-start;padding-top:22px}.in-card.dark .n,.in-card.dark .in-btn{color:var(--accent)}
+.in-st{display:block;font-size:14px;line-height:1.7;margin-top:8px;opacity:.95}.in-st b{font:800 22px var(--display);color:var(--accent);margin-right:4px}
+@media (max-width:760px){.in-grid{grid-template-columns:1fr}.in-img{aspect-ratio:16/10}.in-hero h2{font-size:34px}}
+body:has(#inicio:not([hidden])) #board,body:has(#inicio:not([hidden])) #colab{display:none}
+.tn-sent{background:#e5f5d0;border:1px solid #9bd35a;color:#173d00;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px}
 .mk-ok{display:grid;gap:10px;justify-items:start}.mk-ok b{font:800 28px var(--display);text-transform:uppercase;color:var(--accent-text)}.mk-ok p{margin:0}
 body:has(#tienda:not([hidden])) #colab{display:none}
 body.mk-page #tienda > :not(#tn-form){display:none!important}
@@ -352,7 +364,7 @@ function renderEquipo(){
 
 KINDS_JS = """  const KINDS = [['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['mapa','Mapa'],['reto','Reto 26/27']];
   const inCol = KINDS.some(x => x[0]===S.tab);
-  $('#tabs').innerHTML = [['coleccion','Colección'],['tienda','Tienda'],['marcas','__COLAB_TAB__']].map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k==='coleccion' ? inCol : k===S.tab}">${l}</button>`).join('');
+  $('#tabs').innerHTML = [['inicio','Inicio'],['coleccion','Colección'],['tienda','Tienda'],['marcas','__COLAB_TAB__']].map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k==='coleccion' ? inCol : k===S.tab}">${l}</button>`).join('');
   $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));
   $('#kinds').hidden = !inCol;
   $('#kinds').innerHTML = KINDS.map(([k,l]) => `<button class="kind" data-t="${k}" aria-pressed="${k===S.tab}">${l}${k!=='mapa' && k!=='reto' ? `<span>${V.filter(p => inTab(p,k)).length}</span>` : ''}</button>`).join('');
@@ -501,6 +513,21 @@ TIENDA_JS = """function renderTienda(){
     sendForm(fm, 'encargo-cuadro', v, 'Encargo de cuadro' + (v.tema ? ' · ' + v.tema : ''), [v.msg || '', '', 'Nombre: ' + v.nombre, 'Email: ' + v.email, 'Tipo de cuadro: ' + v.tipo, 'Tamaño: ' + v.tamano, 'Equipo o tema: ' + (v.tema || '-')]); };
 }"""
 
+# portada "Inicio": la web no es solo la colección, también cuadros y colaboraciones (David, 28 dic 2026)
+INICIO_JS = """function renderInicio(){
+  const C = visible().filter(p => inTab(p,'coleccion'));
+  const card = (k, img, n, t, d, b, extra) => `<button type="button" class="in-card${img ? '' : ' dark'}" data-go="${k}">${img ? `<span class="in-img"><img src="${img}" alt="" loading="lazy"></span>` : ''}<span class="in-tx"><span class="n">${n}</span><h3>${t}</h3><p>${d}</p>${extra || ''}<span class="in-btn">${b} →</span></span></button>`;
+  $('#inicio').innerHTML = `<div class="mk-hero in-hero"><div class="mk-live"><i></i>Disponible para encargos y colaboraciones</div><div class="k">FitnessDPR</div><h2>Fútbol, camisetas <span>y cuadros</span></h2><p>Soy David, de Barcelona. Colecciono camisetas usadas en partido, hago cuadros a mano y creo contenido de fútbol para marcas y clubes.</p></div>
+  <div class="in-grid">
+    ${card('coleccion','assets/inicio/coleccion.jpg','01','Mi colección',`+${Math.floor(C.length / 10) * 10} piezas usadas en partido: camisetas, botas, guantes y bufandas de LaLiga, RFEF y más.`,'Ver la colección')}
+    ${card('tienda','assets/cuadros/antonio.jpg','02','Cuadros por encargo','Cuadros únicos hechos a mano. Pide el tuyo con tu jugador, tu equipo o tu propia foto.','Haz tu encargo')}
+    ${card('marcas','','03','Colaboraciones','Reels patrocinados, contenido UGC y anuncios para marcas, clubes y eventos.','Trabajemos juntos',`<span class="in-st"><b>198K</b> vistas en un reel<br><b>1.392</b> seguidores en Instagram</span>`)}
+  </div>
+  <h3 class="mk-t"><small>Contacto</small>Hablemos</h3>
+  <div class="mk-list"><a class="mk-row lime" href="${LINKS.dm}" target="_blank" rel="noopener"><span class="n">IG</span><span class="tx"><h4>Escríbeme por Instagram</h4><p>La forma más rápida de hablar conmigo.</p></span><span class="go" aria-hidden="true">→</span></a><a class="mk-row mail" href="mailto:${LINKS.email}"><span class="n">@</span><span class="tx"><h4>${esc(LINKS.email)}</h4><p>Para marcas, agencias, encargos y colaboraciones.</p></span><span class="go" aria-hidden="true">→</span></a></div>`;
+  $('#inicio').querySelectorAll('[data-go]').forEach(b => b.onclick = () => { setTab(b.dataset.go); window.scrollTo(0, Math.max(0, $('#tabs').getBoundingClientRect().top + scrollY - 4)); });
+}"""
+
 NETLIFY_FORMS = ('<form name="marcas" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="nombre"><input name="email"><input name="marca"><input name="tipo"><input name="num"><textarea name="msg"></textarea></form>\n'
                  '<form name="encargo-cuadro" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="nombre"><input name="email"><input name="tipo"><input name="tamano"><input name="tema"><textarea name="msg"></textarea></form>')
 
@@ -630,6 +657,17 @@ def portable_patches(code):
     code = put_block(code, 'function sendForm(', SEND_JS, "addEventListener('hashchange', () => setTab(location.hash.slice(1)));", 'envío de formularios')
     code = put_block(code, 'function renderTienda(){', TIENDA_JS.replace('__CUADROS__', json.dumps(CUADROS, ensure_ascii=False)),
                      "addEventListener('hashchange', () => setTab(location.hash.slice(1)));", 'código Tienda')
+    # portada Inicio
+    code = patch(code, "['tienda','Tienda']];", "['tienda','Tienda'],['inicio','Inicio']];", 'pestaña Inicio')
+    if "const isInicio" not in code: code = patch(code, "  const isTienda = S.tab === 'tienda'; $('#tienda').hidden = !isTienda;\n",
+                 "  const isInicio = S.tab === 'inicio'; $('#inicio').hidden = !isInicio;\n"
+                 "  if (isInicio) { $('#tienda').hidden = true; $('#marcas').hidden = true; $('#v-list').hidden = true; $('#reto').hidden = true; $('#mapa').hidden = true; $('#equipo').hidden = true; renderEditBar(); renderInicio(); return; }\n"
+                 "  const isTienda = S.tab === 'tienda'; $('#tienda').hidden = !isTienda;\n", 'mostrar Inicio')
+    code = patch(code, '<section class="marcas tienda" id="tienda" hidden></section>',
+                 '<section class="marcas tienda" id="tienda" hidden></section>\n  <section class="marcas inicio" id="inicio" hidden></section>', 'sección Inicio')
+    code = put_block(code, 'function renderInicio(){', INICIO_JS, "addEventListener('hashchange', () => setTab(location.hash.slice(1)));", 'código Inicio')
+    code = patch(code, "\nsetTab(['reto','tienda'].includes(location.hash.slice(1)) ? location.hash.slice(1) : ['marcas','equipo'].includes(location.hash.slice(1)) ? 'marcas' : 'coleccion');",
+                 "\nsetTab(['reto','tienda'].includes(location.hash.slice(1)) ? location.hash.slice(1) : ['marcas','equipo'].includes(location.hash.slice(1)) ? 'marcas' : ['coleccion','bufandas','compradas','mapa'].includes(location.hash.slice(1)) ? 'coleccion' : 'inicio');", 'abrir en Inicio')
     return code
 
 
@@ -748,9 +786,9 @@ addEventListener('popstate', () => { if (dlg.open && !location.pathname.startsWi
     n_buf = sum(1 for p in pub if tab_of(p) == 'bufandas')
     socials = [f"https://www.instagram.com/{cfg.get('instagram') or 'fitnessdpr'}/", f"https://www.tiktok.com/@{cfg.get('tiktok') or 'fitnessdpr'}",
                f"https://www.youtube.com/@{cfg.get('youtube') or 'fitnessdpr'}"]
-    title = 'FitnessDPR · Colección de camisetas de fútbol usadas en partido'
-    desc = (f'Colección de FitnessDPR: {n_cam} piezas usadas en partido (camisetas, botas, guantes) de LaLiga, 1ª, 2ª y 3ª RFEF, '
-            f'selecciones y más, {n_buf} bufandas y el Reto 26/27.')
+    title = 'FitnessDPR · Camisetas matchworn, cuadros de fútbol y colaboraciones'
+    desc = (f'FitnessDPR: colección de {n_cam} piezas de fútbol usadas en partido y {n_buf} bufandas, cuadros de fútbol hechos a mano por encargo '
+            f'y colaboraciones con marcas y clubes (reels, UGC y anuncios).')
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebSite', 'name': 'FitnessDPR', 'url': SITE + '/', 'inLanguage': 'es'},
         {'@type': 'Person', 'name': 'FitnessDPR', 'alternateName': '@fitnessdpr', 'url': SITE + '/', 'sameAs': socials}]}
