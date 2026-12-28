@@ -233,7 +233,7 @@ body.mk-page .mk-form h4{font-size:34px}
 .in-st{display:block;font-size:14px;line-height:1.7;margin-top:8px;opacity:.95}.in-st b{font:800 22px var(--display);color:var(--accent);margin-right:4px}
 @media (max-width:760px){.in-grid{grid-template-columns:1fr}.in-img{aspect-ratio:16/10}.in-hero h2{font-size:34px}}
 body:has(#col-teaser:not([hidden])) #board,body:has(#col-teaser:not([hidden])) #colab{display:none}
-body.mk-page main > section:not(:has(.mk-form:not([hidden]))){display:none!important}
+body.mk-page main > section:not(:has(.mk-form:not([hidden]), #tn-pd:not([hidden]))){display:none!important}
 .in-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.in-jump button{all:unset;cursor:pointer;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 14px;font-weight:600;font-size:14.5px}.in-jump button:hover{background:rgba(255,255,255,.16)}
 #inicio,#tienda,#col-teaser,#marcas,#contacto{scroll-margin-top:60px}#contacto{margin-top:28px}#tienda .mk-hero:first-child{margin-top:28px}#col-teaser{margin-top:28px}
 .in-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:0;background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -248,15 +248,19 @@ body.mk-page main > section:not(:has(.mk-form:not([hidden]))){display:none!impor
 .tn-new{align-self:flex-start;background:var(--accent);color:#111;font:800 12px var(--display);letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
 @media (max-width:760px){.tn-merch{grid-template-columns:1fr}}
 .tn-trust{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.tn-trust span{border:1px solid var(--line);background:var(--surface,#fff);border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:600}
-.tn-shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-.tn-prod{background:var(--surface,#fff);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}.tn-prod:hover{box-shadow:0 10px 28px rgba(0,0,0,.1);transform:translateY(-2px)}
-.tn-prod-img{position:relative;aspect-ratio:1;background:#fff;overflow:hidden}.tn-prod-img img{width:100%;height:100%;object-fit:cover;display:block}.tn-prod-img img.tn-contain{object-fit:contain}
-.tn-badge{position:absolute;top:12px;left:12px;background:var(--accent);color:#111;font:800 12px var(--display);letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
-.tn-prod-tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:9px;flex:1}.tn-prod-tx h4{font:800 24px/1 var(--display);text-transform:uppercase;margin:0}.tn-prod-tx p{margin:0;opacity:.8;line-height:1.45;font-size:14.5px}
-.tn-chips{display:flex;flex-wrap:wrap;gap:6px}.tn-chips span{border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:13px;font-weight:600}
-.tn-price{font-weight:700;font-size:14.5px;color:var(--accent-text)}.tn-buy{margin-top:auto;width:100%}
+.tn-shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;max-width:760px}
+.tn-prod{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface,#fff);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}.tn-prod:hover{box-shadow:0 10px 28px rgba(0,0,0,.1);transform:translateY(-2px)}.tn-prod:focus-visible{outline:3px solid var(--accent)}
+.tn-prod-img{position:relative;display:block;aspect-ratio:1;background:#fff;overflow:hidden}.tn-prod-img img,.tn-pd-main img,.tn-pd-th img{width:100%;height:100%;object-fit:cover;display:block}img.tn-contain{object-fit:contain!important}
+.tn-badge{position:absolute;top:10px;left:10px;background:var(--accent);color:#111;font:800 11px var(--display);letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.tn-prod-tx{display:flex;flex-direction:column;gap:3px;padding:11px 13px 13px}.tn-prod-tx b{font:800 18px/1.05 var(--display);text-transform:uppercase}.tn-prod-tx small{font-size:13px;opacity:.75}
+.tn-price{font-weight:700;font-size:13.5px;color:var(--accent-text)}.tn-see{font-size:13px;font-weight:700;margin-top:4px}
+.tn-pd{margin-top:16px}.tn-pd-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;margin-top:14px}
+.tn-pd-main{aspect-ratio:1;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.tn-pd-th{display:flex;gap:8px;margin-top:10px}.tn-pd-th button{all:unset;cursor:pointer;width:68px;height:68px;border-radius:10px;overflow:hidden;border:2px solid transparent;background:#fff}.tn-pd-th button[aria-pressed=true]{border-color:var(--accent)}
+.tn-pd-info{display:flex;flex-direction:column;gap:12px}.tn-pd-info .tn-badge{position:static;align-self:flex-start}.tn-pd-info h2{font:800 38px/1 var(--display);text-transform:uppercase;margin:0}.tn-pd-info .tn-price{font-size:16px}.tn-pd-info p{margin:0;line-height:1.55;opacity:.85}
+.tn-specs{margin:4px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface,#fff)}.tn-specs div{display:grid;grid-template-columns:130px 1fr;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}.tn-specs div:first-child{border-top:0}.tn-specs dt{font-weight:700;font-size:13.5px}.tn-specs dd{margin:0;font-size:14px;opacity:.85}
+@media (max-width:600px){.tn-shop{grid-template-columns:1fr 1fr;gap:10px}.tn-prod-tx b{font-size:15.5px}.tn-prod-tx small,.tn-price,.tn-see{font-size:12px}.tn-pd-grid{grid-template-columns:1fr;gap:16px}.tn-pd-info h2{font-size:30px}.tn-specs div{grid-template-columns:105px 1fr}}
 .tn-help{display:block;margin:14px 0 6px;padding:14px 16px;border-radius:12px;background:#e5f5d0;color:#173d00;text-decoration:none;font-size:14.5px}
-@media (max-width:600px){.tn-prod-img{aspect-ratio:4/3}}
 .mk-more{border:1px solid var(--line);background:var(--surface,#fff);border-radius:14px;margin:0 0 10px;overflow:hidden}
 .mk-more summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:14px 16px}
 .mk-more summary::-webkit-details-marker{display:none}.mk-more summary>span{grid-row:1/3;font-size:22px}.mk-more summary b{font-size:15.5px}.mk-more summary small{grid-column:2;opacity:.7;font-size:13px}
@@ -264,10 +268,14 @@ body.mk-page main > section:not(:has(.mk-form:not([hidden]))){display:none!impor
 .mk-more[open] summary::after{content:'–'}.mk-more>div{padding:0 14px 14px}.mk-more .eq-h{display:none}.mk-more .mk-list{margin:0}
 #h-links{display:none!important}
 @media (max-width:600px){.hero{padding-bottom:12px!important}.hero p{margin-top:8px!important}}
+.mk-hero{padding:20px 22px!important}.mk-hero h2{font-size:30px!important;margin:4px 0 8px!important}.mk-hero p{font-size:14.5px}.mk-hero .k{font-size:12.5px}.mk-travel h3{font-size:28px!important}
+@media (max-width:600px){.mk-hero{padding:16px 18px!important}.mk-hero h2{font-size:25px!important}.mk-hero p{font-size:14px}.mk-travel h3{font-size:24px!important}}
+.hero .avatar{width:64px!important;height:64px!important}.hero .wordmark{max-width:250px!important}.hero p{font-size:14px!important;max-width:62ch}.hero{padding-bottom:16px!important}
+@media (max-width:600px){.hero .avatar{width:40px!important;height:40px!important;margin:0 9px 0 0!important}.hero .wordmark{max-width:175px!important}.hero p{font-size:12.5px!important;line-height:1.45!important;margin-top:6px!important}.hero .social.ico{width:32px!important;height:32px!important}.hero .social.ico svg{width:16px!important;height:16px!important}.hero{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important;padding-bottom:10px!important}}
 .tn-sent{background:#e5f5d0;border:1px solid #9bd35a;color:#173d00;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px}
 .mk-ok{display:grid;gap:10px;justify-items:start}.mk-ok b{font:800 28px var(--display);text-transform:uppercase;color:var(--accent-text)}.mk-ok p{margin:0}
 body:has(#tienda:not([hidden])) #colab{display:none}
-body.mk-page #tienda > :not(#tn-form){display:none!important}
+body.mk-page #tienda > :not(#tn-form):not(#tn-pd){display:none!important}
 .mk-send:disabled{opacity:.6;cursor:wait}
 .mk-tape{overflow:hidden;margin:28px -4px 4px;background:var(--ink);color:var(--accent);transform:rotate(-1.2deg);border-radius:4px}
 .mk-tape div{display:flex;width:max-content;animation:mkt 28s linear infinite}
@@ -499,14 +507,21 @@ TIENDA_JS = """function renderTienda(){
   const SUBS = [['cuadro','Cuadros','Algunos de los cuadros que he hecho.'],['jugador','Con jugadores','Cuadros que he entregado en mano a los propios jugadores.'],['valoracion','Valoraciones','Lo que dicen quienes ya tienen su cuadro.']];
   const sub = renderTienda.sub || 'cuadro', L = CUADROS.filter(c => c.tipo === sub), shown = renderTienda.shown || 3;
   const row = (n, t, d, h, c) => `<a class="mk-row ${c||''}" href="${h}" target="_blank" rel="noopener"><span class="n">${n}</span><span class="tx"><h4>${t}</h4><p>${d}</p></span><span class="go" aria-hidden="true">→</span></a>`;
-  const prod = (p, img, badge, t, d, chips, price, btn) => `<article class="tn-prod"><div class="tn-prod-img">${img}<span class="tn-badge">${badge}</span></div><div class="tn-prod-tx"><h4>${t}</h4><p>${d}</p><div class="tn-chips">${chips.map(c => `<span>${c}</span>`).join('')}</div><div class="tn-price">${price}</div><button type="button" class="mk-send tn-buy" data-p="${p}"${p === 'cuadro' ? ' id="tn-open"' : ''}>${btn} →</button></div></article>`;
+  const PRODS = [
+    {id:'cuadro', badge:'Personalizado', t:'Cuadro personalizado', short:'Tu jugador, tu equipo o tu foto', price:'Precio según tamaño', btn:'Personalizar y pedir',
+     fotos:['assets/cuadros/antonio.jpg','assets/cuadros/jonathan.jpg','assets/cuadros/bourama.jpg','assets/cuadros/antonio-entrega.jpg'],
+     d:'Tu jugador, tu equipo o tu propia foto en un cuadro único y personalizado. Cuéntame cómo lo quieres y te contesto con las opciones y el precio.',
+     specs:[['Tamaños','10x15 cm · 20x25 cm · 20x30 cm · a medida'],['Diseño','Con tu jugador, tu equipo o tu propia foto'],['Personalización','Nombre, dorsal, colores, texto o fecha'],['Fotos','Puedes mandarme hasta 3 fotos con el pedido'],['Cómo funciona','1. Me cuentas qué quieres · 2. Te contesto con opciones y precio · 3. Lo preparo para ti'],['Precio','Según el tamaño: te paso presupuesto sin compromiso']]},
+    {id:'taza', badge:'Nuevo', t:'Taza FitnessDPR', short:'Negra con el logo FitnessDPR', price:'Pregúntame el precio', btn:'Pedir taza', contain:true,
+     fotos:['assets/cuadros/taza-izq.jpg','assets/cuadros/taza-der.jpg'],
+     d:'Taza negra con el logo de FitnessDPR y @fitnessdpr. Para el café de antes del partido o para regalar a un futbolero.',
+     specs:[['Color','Negra'],['Diseño','Logo FitnessDPR a los dos lados, con @fitnessdpr'],['Cantidad','Desde 1 unidad'],['Precio','Pregúntame el precio y el envío']]}];
+  const card = P => `<button type="button" class="tn-prod" data-p="${P.id}"${P.id === 'cuadro' ? ' id="tn-open"' : ''}><span class="tn-prod-img"><img src="${P.fotos[0]}" alt="${esc(P.t)}" loading="lazy"${P.contain ? ' class="tn-contain"' : ''}><span class="tn-badge">${P.badge}</span></span><span class="tn-prod-tx"><b>${P.t}</b><small>${P.short}</small><span class="tn-price">${P.price}</span><span class="tn-see">Ver producto →</span></span></button>`;
   $('#tienda').innerHTML = `<div class="mk-hero"><div class="k">Cuadros y merch</div><h2>Tienda <span>FitnessDPR</span></h2><p>Cuadros personalizados y merch de FitnessDPR. Elige tu producto y pídelo en un minuto.</p></div>
   <div class="tn-trust"><span>🎨 100% personalizado</span><span>💬 Te atiendo yo</span><span>📦 Preparado con cariño</span></div>
   <h3 class="mk-t"><small>Productos</small>Elige el tuyo</h3>
-  <div class="tn-shop">
-    ${prod('cuadro','<img src="assets/cuadros/antonio.jpg" alt="Cuadro personalizado de FitnessDPR" loading="lazy">','Personalizado','Cuadro personalizado','Tu jugador, tu equipo o tu propia foto en un cuadro único y personalizado.',['10x15 cm','20x25 cm','20x30 cm','A medida'],'Precio según tamaño · te paso presupuesto','Personalizar y pedir')}
-    ${prod('taza','<img src="assets/cuadros/taza-izq.jpg" alt="Taza FitnessDPR" loading="lazy" class="tn-contain">','Nuevo','Taza FitnessDPR','Taza negra con el logo de FitnessDPR y @fitnessdpr. Para el café de antes del partido o para regalar.',['Negra','Logo FitnessDPR'],'Pregúntame el precio','Pedir taza')}
-  </div>
+  <div class="tn-shop">${PRODS.map(card).join('')}</div>
+  <div class="tn-pd" id="tn-pd" hidden></div>
   <a class="tn-help" href="${LINKS.dm}" target="_blank" rel="noopener">💬 ¿Tienes dudas o prefieres hablarlo? <b>Escríbeme por Instagram →</b></a>
   <h3 class="mk-t"><small>Galería</small>Trabajos hechos</h3>
   <div class="kinds tn-subs">${SUBS.map(([k,l]) => `<button class="kind" data-s="${k}" aria-pressed="${k===sub}">${l}<span>${CUADROS.filter(c => c.tipo===k).length}</span></button>`).join('')}</div>
@@ -537,13 +552,23 @@ TIENDA_JS = """function renderTienda(){
   if (new URLSearchParams(location.search).has('enviado')) { history.replaceState(null, '', location.pathname + '#tienda'); const d = document.createElement('div'); d.className = 'tn-sent'; d.innerHTML = '<b>✓ ¡Encargo enviado!</b> Me han llegado tus fotos. Te contesto lo antes posible.'; $('#tienda').prepend(d); }
   $('#tn-fotos').onchange = () => { const n = $('#tn-fotos').files.length; $('#tn-fotos-n').textContent = n ? (n > 3 ? 'Has elegido ' + n + ' fotos: se enviarán las 3 primeras' : n + (n === 1 ? ' foto elegida' : ' fotos elegidas')) : 'Opcional · hasta 3 fotos (la tuya, la del jugador, la camiseta…)'; };
   fm.tamano.onchange = () => { const o = fm.tamano.value === 'Otra medida'; $('#tn-medida').style.display = o ? '' : 'none'; fm.medida.required = o; if (o) fm.medida.focus(); };
-  const page = on => { document.body.classList.toggle('mk-page', on); fm.hidden = !on; window.scrollTo(0, on ? Math.max(0, $('#tienda').getBoundingClientRect().top + scrollY - 70) : 0); };
+  const pd = $('#tn-pd');
+  const showPd = id => { const P = PRODS.find(x => x.id === id) || PRODS[0];
+    pd.innerHTML = `<button type="button" class="mk-back" id="tn-pd-back">← Volver a la tienda</button><div class="tn-pd-grid"><div class="tn-pd-gal"><div class="tn-pd-main"><img id="tn-pd-img" src="${P.fotos[0]}" alt="${esc(P.t)}"${P.contain ? ' class="tn-contain"' : ''}></div>${P.fotos.length > 1 ? `<div class="tn-pd-th">${P.fotos.map((f,i) => `<button type="button" data-f="${f}" aria-pressed="${i===0}"><img src="${f}" alt="" loading="lazy"${P.contain ? ' class="tn-contain"' : ''}></button>`).join('')}</div>` : ''}</div>
+    <div class="tn-pd-info"><span class="tn-badge">${P.badge}</span><h2>${P.t}</h2><div class="tn-price">${P.price}</div><p>${P.d}</p><dl class="tn-specs">${P.specs.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><button type="button" class="mk-send" id="tn-pd-buy">${P.btn} →</button><a class="tn-help" href="${LINKS.dm}" target="_blank" rel="noopener">💬 ¿Dudas? <b>Escríbeme por Instagram →</b></a></div></div>`;
+    pd.querySelectorAll('.tn-pd-th button').forEach(b => b.onclick = () => { $('#tn-pd-img').src = b.dataset.f; pd.querySelectorAll('.tn-pd-th button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    $('#tn-pd-back').onclick = () => history.state && history.state.tn ? history.back() : view('none');
+    $('#tn-pd-buy').onclick = () => { history.pushState({tn:'form', p:P.id}, ''); view('form', P.id); }; };
+  const view = (mode, id) => { const on = mode !== 'none'; document.body.classList.toggle('mk-page', on);
+    if (mode === 'pd') showPd(id); pd.hidden = mode !== 'pd'; if (mode === 'form') setProd(id); fm.hidden = mode !== 'form';
+    window.scrollTo(0, Math.max(0, $('#tienda').getBoundingClientRect().top + scrollY - 70)); };
+  renderTienda.view = view;
   const setProd = p => { const t = p === 'taza'; fm.producto.value = t ? 'Taza FitnessDPR' : 'Cuadro personalizado'; $('#tn-fk').textContent = t ? 'Merch FitnessDPR' : 'Cuadro personalizado'; $('#tn-ft').textContent = t ? 'Pide tu taza FitnessDPR' : 'Pide tu cuadro personalizado';
     $('#tn-fi').textContent = t ? 'Dime cuántas quieres y te contesto yo con el precio y el envío.' : 'Cuéntame qué cuadro quieres y te contesto yo con las opciones y el precio.';
     $('#tn-taza-f').hidden = !t; $('#tn-cuadro-f').hidden = t; fm.tema.required = !t; fm.msg.required = !t; fm.msg.placeholder = t ? 'Opcional: para quién es, dirección de envío aproximada…' : 'Colores, texto, para quién es, fecha…'; if (t) fm.medida.required = false; };
-  $('#tienda').querySelectorAll('.tn-buy').forEach(b => b.onclick = () => { setProd(b.dataset.p); history.pushState({mkf:1}, ''); page(true); });
-  $('#tn-back').onclick = () => history.state && history.state.mkf ? history.back() : page(false);
-  window.onpopstate = () => { if (document.body.classList.contains('mk-page')) page(false); };
+  $('#tienda').querySelectorAll('.tn-prod').forEach(b => b.onclick = () => { history.pushState({tn:'pd', p:b.dataset.p}, ''); view('pd', b.dataset.p); });
+  $('#tn-back').onclick = () => history.state && history.state.tn ? history.back() : view('none');
+  window.onpopstate = () => { const st = history.state; if (st && st.tn) view(st.tn, st.p); else if (document.body.classList.contains('mk-page')) view('none'); };
   document.body.classList.remove('mk-page');
   fm.onsubmit = e => { e.preventDefault(); const v = Object.fromEntries(new FormData(fm));
     if (v.producto === 'Taza FitnessDPR') { ['tipo','tamano','medida','tema','fotos'].forEach(k => delete v[k]); return sendForm(fm, 'pedido-taza', v, 'Pedido de taza FitnessDPR · ' + v.cantidad, [v.msg || '', '', 'Nombre: ' + v.nombre, 'Email: ' + v.email, 'Producto: Taza FitnessDPR', 'Cantidad: ' + v.cantidad]); }
@@ -569,7 +594,7 @@ INICIO_JS = """function renderInicio(){
   if (h) { const out = []; for (let e = h; e && e.id !== 'mk-form'; e = e.nextElementSibling) out.push(e); out.forEach(e => ct.appendChild(e)); }
   const m = $('#marcas').parentNode; ['#marcas','#tienda','#col-teaser','#contacto'].forEach(q => m.appendChild($(q)));
   document.querySelectorAll('#col-teaser [data-t]').forEach(b => b.onclick = () => { setTab(b.dataset.t); window.scrollTo(0, 0); });
-  window.onpopstate = () => { if (document.body.classList.contains('mk-page')) { const f = $('#tn-form').hidden ? '#marcas' : '#tienda'; document.body.classList.remove('mk-page'); $('#tn-form').hidden = true; $('#mk-form').hidden = true; top($(f)); } };
+  window.onpopstate = () => { const st = history.state; if (st && st.tn && renderTienda.view) return renderTienda.view(st.tn, st.p); if (document.body.classList.contains('mk-page')) { const f = $('#mk-form').hidden ? '#tienda' : '#marcas'; document.body.classList.remove('mk-page'); $('#tn-form').hidden = true; $('#mk-form').hidden = true; $('#tn-pd').hidden = true; top($(f)); } };
 }"""
 
 NETLIFY_FORMS = ('<form name="marcas" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="nombre"><input name="email"><input name="marca"><input name="tipo"><input name="num"><textarea name="msg"></textarea></form>\n'
