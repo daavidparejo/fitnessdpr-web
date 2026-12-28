@@ -399,7 +399,7 @@ body.mk-page .mk-form h4{font-size:34px}
 .in-card.dark{background:radial-gradient(120% 120% at 100% 0%,#1d2a0c 0%,var(--ink) 65%);color:var(--ink-fg);border-color:transparent}.in-card.dark .in-tx{justify-content:flex-start;padding-top:22px}.in-card.dark .n,.in-card.dark .in-btn{color:var(--accent)}
 .in-st{display:block;font-size:14px;line-height:1.7;margin-top:8px;opacity:.95}.in-st b{font:800 22px var(--display);color:var(--accent);margin-right:4px}
 @media (max-width:760px){.in-grid{grid-template-columns:1fr}.in-img{aspect-ratio:16/10}.in-hero h2{font-size:34px}}
-body:has(#inicio:not([hidden])) #board,body:has(#inicio:not([hidden])) #colab{display:none}
+body:has(#marcas:not([hidden])) #board{display:none}
 .tn-sent{background:#e5f5d0;border:1px solid #9bd35a;color:#173d00;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px}
 .mk-ok{display:grid;gap:10px;justify-items:start}.mk-ok b{font:800 28px var(--display);text-transform:uppercase;color:var(--accent-text)}.mk-ok p{margin:0}
 body:has(#tienda:not([hidden])) #colab{display:none}
@@ -743,7 +743,6 @@ $('#app').innerHTML = `
   <section class="equipo" id="equipo" hidden></section>
   <section class="marcas" id="marcas" hidden></section>
   <section class="marcas tienda" id="tienda" hidden></section>
-  <section class="marcas inicio" id="inicio" hidden></section>
 </main>
 <section class="colab" id="colab"><div class="wrap"><div class="colab-in">
   <div><h2>Colabora <span>conmigo</span></h2><p class="q">¿Tienes una idea? Escríbeme y la hacemos juntos.</p>
@@ -802,7 +801,7 @@ function renderMapa(V){
 /* ---------- render ---------- */
 const SHEETS = [['LaLiga','LaLiga'],['LaLiga 2','LaLiga 2'],['1ª RFEF','1ª RFEF'],['2ª RFEF','2ª RFEF'],['3ª RFEF','3ª RFEF'],['Otros (fútbol base y regional)','Amateur'],['Femenino','Femenino'],
   ['Selecciones y otros países','Selecciones y otros países'],['Otros deportes','Otros deportes']];
-const TABS = [['coleccion','Colección'],['bufandas','Bufandas'],['compradas','De tienda'],['mapa','Mapa'],['reto','Reto 26/27'],['equipo','Mi equipo'],['marcas','Marcas'],['tienda','Tienda'],['inicio','Inicio']];
+const TABS = [['coleccion','Colección'],['bufandas','Bufandas'],['compradas','De tienda'],['mapa','Mapa'],['reto','Reto 26/27'],['equipo','Mi equipo'],['marcas','Marcas'],['tienda','Tienda']];
 const tipoLbl = t => String(t||'').replace(/comprada/i, 'de tienda');
 const sheetLbl = s => (SHEETS.find(x => x[0]===s) || [s,s])[1];
 const inTab = (p, tab) => tab==='bufandas' ? p.seccion==='Bufandas' : tab==='compradas' ? p.seccion==='Compradas' : (p.seccion!=='Bufandas' && p.seccion!=='Compradas');
@@ -811,15 +810,15 @@ addEventListener('hashchange', () => setTab(location.hash.slice(1)));
 function renderInicio(){
   const C = visible().filter(p => inTab(p,'coleccion'));
   const card = (k, img, n, t, d, b, extra) => `<button type="button" class="in-card${img ? '' : ' dark'}" data-go="${k}">${img ? `<span class="in-img"><img src="${img}" alt="" loading="lazy"></span>` : ''}<span class="in-tx"><span class="n">${n}</span><h3>${t}</h3><p>${d}</p>${extra || ''}<span class="in-btn">${b} →</span></span></button>`;
-  $('#inicio').innerHTML = `<div class="mk-hero in-hero"><div class="mk-live"><i></i>Disponible para encargos y colaboraciones</div><div class="k">FitnessDPR</div><h2>Fútbol, camisetas <span>y cuadros</span></h2><p>Soy David, de Barcelona. Colecciono camisetas usadas en partido, hago cuadros a mano y creo contenido de fútbol para marcas y clubes.</p></div>
+  const old = $('#mk-inicio'); if (old) old.remove();
+  $('#marcas').insertAdjacentHTML('afterbegin', `<div id="mk-inicio"><div class="mk-hero in-hero"><div class="k">FitnessDPR</div><h2>Fútbol, camisetas <span>y cuadros</span></h2><p>Soy David, de Barcelona. Colecciono camisetas usadas en partido, hago cuadros a mano y creo contenido de fútbol para marcas y clubes.</p></div>
   <div class="in-grid">
     ${card('coleccion','assets/inicio/coleccion.jpg','01','Mi colección',`+${Math.floor(C.length / 10) * 10} piezas usadas en partido: camisetas, botas, guantes y bufandas de LaLiga, RFEF y más.`,'Ver la colección')}
     ${card('tienda','assets/cuadros/antonio.jpg','02','Cuadros por encargo','Cuadros únicos hechos a mano. Pide el tuyo con tu jugador, tu equipo o tu propia foto.','Haz tu encargo')}
     ${card('marcas','','03','Colaboraciones','Reels patrocinados, contenido UGC y anuncios para marcas, clubes y eventos.','Trabajemos juntos',`<span class="in-st"><b>198K</b> vistas en un reel<br><b>1.392</b> seguidores en Instagram</span>`)}
-  </div>
-  <h3 class="mk-t"><small>Contacto</small>Hablemos</h3>
-  <div class="mk-list"><a class="mk-row lime" href="${LINKS.dm}" target="_blank" rel="noopener"><span class="n">IG</span><span class="tx"><h4>Escríbeme por Instagram</h4><p>La forma más rápida de hablar conmigo.</p></span><span class="go" aria-hidden="true">→</span></a><a class="mk-row mail" href="mailto:${LINKS.email}"><span class="n">@</span><span class="tx"><h4>${esc(LINKS.email)}</h4><p>Para marcas, agencias, encargos y colaboraciones.</p></span><span class="go" aria-hidden="true">→</span></a></div>`;
-  $('#inicio').querySelectorAll('[data-go]').forEach(b => b.onclick = () => { setTab(b.dataset.go); window.scrollTo(0, Math.max(0, $('#tabs').getBoundingClientRect().top + scrollY - 4)); });
+  </div></div>`);
+  const top = el => window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + scrollY - 60));
+  $('#mk-inicio').querySelectorAll('[data-go]').forEach(b => b.onclick = () => { if (b.dataset.go === 'marcas') return top($('#mk-inicio').nextElementSibling); setTab(b.dataset.go); top($('#tabs')); });
 }
 function renderTienda(){
   const CUADROS = [{"tipo": "cuadro", "foto": "assets/cuadros/antonio.jpg", "titulo": "Antonio"}, {"tipo": "cuadro", "foto": "assets/cuadros/jonathan.jpg", "titulo": "Jonathan"}, {"tipo": "cuadro", "foto": "assets/cuadros/bourama.jpg", "titulo": "Bourama"}, {"tipo": "cuadro", "foto": "assets/cuadros/dylan.jpg", "titulo": "Dylan"}, {"tipo": "cuadro", "foto": "assets/cuadros/mario-de-luis.jpg", "titulo": "Mario de Luis"}, {"tipo": "cuadro", "foto": "assets/cuadros/cesar-gelabert.jpg", "titulo": "César Gelabert"}, {"tipo": "cuadro", "foto": "assets/cuadros/sidibe.jpg", "titulo": "Sidibé"}, {"tipo": "cuadro", "foto": "assets/cuadros/maty.jpg", "titulo": "Maty"}, {"tipo": "cuadro", "foto": "assets/cuadros/nzanza.jpg", "titulo": "Nzanza"}, {"tipo": "cuadro", "foto": "assets/cuadros/jorge-castillo.jpg", "titulo": "Jorge Castillo"}, {"tipo": "cuadro", "foto": "assets/cuadros/llorenc-busquets.jpg", "titulo": "Llorenç Busquets"}, {"tipo": "cuadro", "foto": "assets/cuadros/saidu.jpg", "titulo": "Saidu"}, {"tipo": "cuadro", "foto": "assets/cuadros/diego-fuoli.jpg", "titulo": "Diego Fuoli"}, {"tipo": "cuadro", "foto": "assets/cuadros/yasmine-zouhir.jpg", "titulo": "Yasmine Zouhir"}, {"tipo": "cuadro", "foto": "assets/cuadros/anthony-rodriguez.jpg", "titulo": "Anthony Rodríguez"}, {"tipo": "cuadro", "foto": "assets/cuadros/bruno.jpg", "titulo": "Bruno"}, {"tipo": "cuadro", "foto": "assets/cuadros/cantero.jpg", "titulo": "Cantero"}, {"tipo": "cuadro", "foto": "assets/cuadros/bilal.jpg", "titulo": "Bilal"}, {"tipo": "cuadro", "foto": "assets/cuadros/daouda.jpg", "titulo": "Daouda"}, {"tipo": "cuadro", "foto": "assets/cuadros/raul-campos.jpg", "titulo": "Raúl Campos"}, {"tipo": "cuadro", "foto": "assets/cuadros/raul-alcaina.jpg", "titulo": "Raúl Alcaina"}, {"tipo": "cuadro", "foto": "assets/cuadros/carlitos.jpg", "titulo": "Carlitos"}, {"tipo": "cuadro", "foto": "assets/cuadros/quique.jpg", "titulo": "Quique"}, {"tipo": "cuadro", "foto": "assets/cuadros/r-dipanda.jpg", "titulo": "R. Dipanda"}, {"tipo": "jugador", "foto": "assets/cuadros/jesus-lopez.jpg", "titulo": "Jesús López · UD Almería"}, {"tipo": "jugador", "foto": "assets/cuadros/antonio-entrega.jpg", "titulo": "Antonio"}, {"tipo": "jugador", "foto": "assets/cuadros/dylan-entrega.jpg", "titulo": "Dylan"}, {"tipo": "jugador", "foto": "assets/cuadros/jonathan-entrega.jpg", "titulo": "Jonathan"}];
@@ -960,18 +959,16 @@ function render(){
   $('#tabs').innerHTML = TABS.map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k===S.tab}">${l}${k!=='reto' && k!=='mapa' && k!=='equipo' ? `<span class="n">${V.filter(p => inTab(p,k)).length}</span>` : ''}</button>`).join('');
   const KINDS = [['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['mapa','Mapa'],['reto','Reto 26/27']];
   const inCol = KINDS.some(x => x[0]===S.tab);
-  $('#tabs').innerHTML = [['inicio','Inicio'],['coleccion','Colección'],['tienda','Tienda'],['marcas','Colabora']].map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k==='coleccion' ? inCol : k===S.tab}">${l}</button>`).join('');
+  $('#tabs').innerHTML = [['coleccion','Colección'],['tienda','Tienda'],['marcas','Colabora']].map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k==='coleccion' ? inCol : k===S.tab}">${l}</button>`).join('');
   $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));
   $('#kinds').hidden = !inCol;
   $('#kinds').innerHTML = KINDS.map(([k,l]) => `<button class="kind" data-t="${k}" aria-pressed="${k===S.tab}">${l}${k!=='mapa' && k!=='reto' ? `<span>${V.filter(p => inTab(p,k)).length}</span>` : ''}</button>`).join('');
   $('#kinds').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));
   const isReto = S.tab === 'reto', isMapa = S.tab === 'mapa';
-  const isInicio = S.tab === 'inicio'; $('#inicio').hidden = !isInicio;
-  if (isInicio) { $('#tienda').hidden = true; $('#marcas').hidden = true; $('#v-list').hidden = true; $('#reto').hidden = true; $('#mapa').hidden = true; $('#equipo').hidden = true; renderEditBar(); renderInicio(); return; }
   const isTienda = S.tab === 'tienda'; $('#tienda').hidden = !isTienda;
   if (isTienda) { $('#marcas').hidden = true; $('#v-list').hidden = true; $('#reto').hidden = true; $('#mapa').hidden = true; $('#equipo').hidden = true; renderEditBar(); renderTienda(); return; }
   const isMarcas = S.tab === 'marcas'; $('#marcas').hidden = !isMarcas;
-  if (isMarcas) { $('#v-list').hidden = true; $('#reto').hidden = true; $('#mapa').hidden = true; $('#equipo').hidden = true; renderEditBar(); renderMarcas(); return; }
+  if (isMarcas) { $('#v-list').hidden = true; $('#reto').hidden = true; $('#mapa').hidden = true; $('#equipo').hidden = true; renderEditBar(); renderMarcas(); renderInicio(); return; }
   const isEquipo = S.tab === 'equipo';
   $('#v-list').hidden = isReto || isMapa || isEquipo; $('#reto').hidden = !isReto; $('#mapa').hidden = !isMapa; $('#equipo').hidden = !isEquipo;
   if (isEquipo) { renderEditBar(); renderEquipo(); return; }
@@ -1240,7 +1237,7 @@ function buildPage(){
     + '<style id="css">' + css + '</style>\n<div id="app"></div>\n<script id="data" type="application/json">' + data + '<\/script>\n<script id="code">' + code + '<\/script>\n</body></html>';
 }
 
-setTab(['reto','tienda'].includes(location.hash.slice(1)) ? location.hash.slice(1) : ['marcas','equipo'].includes(location.hash.slice(1)) ? 'marcas' : ['coleccion','bufandas','compradas','mapa'].includes(location.hash.slice(1)) ? 'coleccion' : 'inicio');
+setTab(['reto','tienda'].includes(location.hash.slice(1)) ? location.hash.slice(1) : ['coleccion','bufandas','compradas','mapa'].includes(location.hash.slice(1)) ? 'coleccion' : 'marcas');
 (async () => {
   const user = await claude.use('user');
   canEdit = user ? !!(await user.canEdit().catch(() => false)) : false;
