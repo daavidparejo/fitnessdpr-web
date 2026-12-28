@@ -281,6 +281,10 @@ body.mk-page main > section:not(:has(.mk-form:not([hidden]), #tn-pd:not([hidden]
 .mk-reel b{position:absolute;left:10px;right:10px;bottom:10px;z-index:1;font-size:13px;line-height:1.3}
 .mk-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#111;display:grid;place-items:center;font-size:17px;padding-left:3px;box-sizing:border-box}
 @media (max-width:600px){.mk-reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -16px;padding:0 16px 4px}.mk-reel{flex:0 0 44%;scroll-snap-align:start}}
+.mk-shopbar{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 14px 10px 10px;border-radius:14px;background:var(--accent);color:#111;text-decoration:none}
+.mk-shopbar img{width:48px;height:48px;border-radius:10px;object-fit:cover;background:#fff;flex:none}.mk-shopbar img.tn-contain{object-fit:contain}
+.mk-shopbar span{flex:1;min-width:0}.mk-shopbar small{display:block;font:700 11px var(--display);letter-spacing:.12em;text-transform:uppercase;opacity:.75}.mk-shopbar b{font-size:14.5px;line-height:1.3}
+.mk-shopbar i{font-style:normal;font-weight:800;width:34px;height:34px;border-radius:50%;background:#111;color:var(--accent);display:grid;place-items:center;flex:none}
 .tn-sent{background:#e5f5d0;border:1px solid #9bd35a;color:#173d00;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px}
 .mk-ok{display:grid;gap:10px;justify-items:start}.mk-ok b{font:800 28px var(--display);text-transform:uppercase;color:var(--accent-text)}.mk-ok p{margin:0}
 body:has(#tienda:not([hidden])) #colab{display:none}
@@ -443,6 +447,7 @@ MARCAS_JS = """function renderMarcas(){
   const vcf = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(['BEGIN:VCARD','VERSION:3.0','FN:FitnessDPR','ORG:FitnessDPR','EMAIL:' + LINKS.email,'URL:https://fitnessdpr.com','X-SOCIALPROFILE;type=instagram:' + IGU,'END:VCARD'].join(String.fromCharCode(13,10)));
   $('#marcas').innerHTML = `<div class="mk-hero"><div class="k">Para marcas y clubes</div><h2>Trabajemos <span>juntos</span></h2><p>Soy de Barcelona y creo contenido sobre fútbol, camisetas matchworn y la vida de coleccionista. También me encanta viajar.</p><div class="mk-live"><i aria-hidden="true"></i>Disponible para colaboraciones</div></div>
   <div class="mk-stats">${st.map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+  <a class="mk-shopbar" href="#tienda"><img src="assets/cuadros/antonio.jpg" alt="" loading="lazy"><img src="assets/cuadros/taza-izq.jpg" alt="" loading="lazy" class="tn-contain"><span><small>Tienda FitnessDPR</small><b>Cuadros personalizados desde 15 € y taza FitnessDPR</b></span><i aria-hidden="true">→</i></a>
   <details class="mk-more mk-gear"><summary><span>🎥</span><b>Grabo con iPhone 17 Pro Max, estabilizador Hohem y micro Hollyland</b><small>Más detalles de mi equipo</small></summary><div class="mk-eq" id="mk-eq"></div></details>
   ${REELS.length ? `<h3 class="mk-t"><small>Instagram</small>Mis mejores vídeos</h3><div class="mk-reels">${REELS.map(v => `<a class="mk-reel" href="https://www.instagram.com/reel/${esc(v.id)}/" target="_blank" rel="noopener"><img src="assets/reels/${esc(v.id)}.jpg" alt="${esc(v.t)}" loading="lazy"><span class="mk-play" aria-hidden="true">▶</span><b>${esc(v.t)}</b></a>`).join('')}</div>` : ''}
   <h3 class="mk-t"><small>Para marcas</small>Qué puedo hacer</h3>
