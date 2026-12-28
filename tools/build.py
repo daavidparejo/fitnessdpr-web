@@ -494,11 +494,11 @@ TIENDA_JS = """function renderTienda(){
   const sub = renderTienda.sub || 'cuadro', L = CUADROS.filter(c => c.tipo === sub), shown = renderTienda.shown || 3;
   const row = (n, t, d, h, c) => `<a class="mk-row ${c||''}" href="${h}" target="_blank" rel="noopener"><span class="n">${n}</span><span class="tx"><h4>${t}</h4><p>${d}</p></span><span class="go" aria-hidden="true">→</span></a>`;
   const prod = (p, img, badge, t, d, chips, price, btn) => `<article class="tn-prod"><div class="tn-prod-img">${img}<span class="tn-badge">${badge}</span></div><div class="tn-prod-tx"><h4>${t}</h4><p>${d}</p><div class="tn-chips">${chips.map(c => `<span>${c}</span>`).join('')}</div><div class="tn-price">${price}</div><button type="button" class="mk-send tn-buy" data-p="${p}"${p === 'cuadro' ? ' id="tn-open"' : ''}>${btn} →</button></div></article>`;
-  $('#tienda').innerHTML = `<div class="mk-hero"><div class="k">Cuadros y merch</div><h2>Tienda <span>FitnessDPR</span></h2><p>Cuadros personalizados hechos a mano por mí y merch de FitnessDPR. Elige tu producto y pídelo en un minuto.</p></div>
-  <div class="tn-trust"><span>✋ Hecho a mano</span><span>🎨 100% personalizado</span><span>💬 Te atiendo yo</span><span>📦 Preparado con cariño</span></div>
+  $('#tienda').innerHTML = `<div class="mk-hero"><div class="k">Cuadros y merch</div><h2>Tienda <span>FitnessDPR</span></h2><p>Cuadros personalizados y merch de FitnessDPR. Elige tu producto y pídelo en un minuto.</p></div>
+  <div class="tn-trust"><span>🎨 100% personalizado</span><span>💬 Te atiendo yo</span><span>📦 Preparado con cariño</span></div>
   <h3 class="mk-t"><small>Productos</small>Elige el tuyo</h3>
   <div class="tn-shop">
-    ${prod('cuadro','<img src="assets/cuadros/antonio.jpg" alt="Cuadro personalizado de FitnessDPR" loading="lazy">','Personalizado','Cuadro personalizado','Tu jugador, tu equipo o tu propia foto en un cuadro único, diseñado y hecho a mano.',['10x15 cm','20x25 cm','20x30 cm','A medida'],'Precio según tamaño · te paso presupuesto','Personalizar y pedir')}
+    ${prod('cuadro','<img src="assets/cuadros/antonio.jpg" alt="Cuadro personalizado de FitnessDPR" loading="lazy">','Personalizado','Cuadro personalizado','Tu jugador, tu equipo o tu propia foto en un cuadro único y personalizado.',['10x15 cm','20x25 cm','20x30 cm','A medida'],'Precio según tamaño · te paso presupuesto','Personalizar y pedir')}
     ${prod('taza','<img src="assets/cuadros/taza-izq.jpg" alt="Taza FitnessDPR" loading="lazy" class="tn-contain">','Nuevo','Taza FitnessDPR','Taza negra con el logo de FitnessDPR y @fitnessdpr. Para el café de antes del partido o para regalar.',['Negra','Logo FitnessDPR'],'Pregúntame el precio','Pedir taza')}
   </div>
   <a class="tn-help" href="${LINKS.dm}" target="_blank" rel="noopener">💬 ¿Tienes dudas o prefieres hablarlo? <b>Escríbeme por Instagram →</b></a>
@@ -833,7 +833,7 @@ addEventListener('popstate', () => { if (dlg.open && !location.pathname.startsWi
     socials = [f"https://www.instagram.com/{cfg.get('instagram') or 'fitnessdpr'}/", f"https://www.tiktok.com/@{cfg.get('tiktok') or 'fitnessdpr'}",
                f"https://www.youtube.com/@{cfg.get('youtube') or 'fitnessdpr'}"]
     title = 'FitnessDPR · Camisetas matchworn, cuadros de fútbol y colaboraciones'
-    desc = (f'FitnessDPR: colección de {n_cam} piezas de fútbol usadas en partido y {n_buf} bufandas, cuadros de fútbol hechos a mano por encargo '
+    desc = (f'FitnessDPR: colección de {n_cam} piezas de fútbol usadas en partido y {n_buf} bufandas, cuadros de fútbol personalizados por encargo '
             f'y colaboraciones con marcas y clubes (reels, UGC y anuncios).')
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebSite', 'name': 'FitnessDPR', 'url': SITE + '/', 'inLanguage': 'es'},
