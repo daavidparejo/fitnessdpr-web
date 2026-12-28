@@ -232,7 +232,16 @@ body.mk-page .mk-form h4{font-size:34px}
 .in-card.dark{background:radial-gradient(120% 120% at 100% 0%,#1d2a0c 0%,var(--ink) 65%);color:var(--ink-fg);border-color:transparent}.in-card.dark .in-tx{justify-content:flex-start;padding-top:22px}.in-card.dark .n,.in-card.dark .in-btn{color:var(--accent)}
 .in-st{display:block;font-size:14px;line-height:1.7;margin-top:8px;opacity:.95}.in-st b{font:800 22px var(--display);color:var(--accent);margin-right:4px}
 @media (max-width:760px){.in-grid{grid-template-columns:1fr}.in-img{aspect-ratio:16/10}.in-hero h2{font-size:34px}}
-body:has(#marcas:not([hidden])) #board{display:none}
+body:has(#inicio:not([hidden])) #board,body:has(#inicio:not([hidden])) #colab{display:none}
+body.mk-page main > section:not(:has(.mk-form:not([hidden]))){display:none!important}
+.in-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.in-jump button{all:unset;cursor:pointer;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 14px;font-weight:600;font-size:14.5px}.in-jump button:hover{background:rgba(255,255,255,.16)}
+#inicio,#tienda,#col-teaser,#marcas{scroll-margin-top:60px}#col-teaser{margin-top:28px}
+.in-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:0;background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.in-col-img{position:relative;min-height:240px;background:#ddd}.in-col-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}.in-col-tx{padding:20px 22px;display:flex;flex-direction:column;gap:14px}.in-col-tx p{margin:0;opacity:.8;line-height:1.5}
+.in-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.in-nums div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.in-nums b{display:block;font:800 28px/1 var(--display);color:var(--accent-text)}.in-nums span{font-size:12.5px;opacity:.75}
+.in-kinds{display:flex;flex-wrap:wrap;gap:6px}.in-kinds button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600}.in-kinds button:hover{border-color:var(--accent)}
+.in-all{align-self:flex-start}
+@media (max-width:760px){.in-col{grid-template-columns:1fr}.in-col-img{min-height:0;aspect-ratio:16/10}}
 .tn-sent{background:#e5f5d0;border:1px solid #9bd35a;color:#173d00;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px}
 .mk-ok{display:grid;gap:10px;justify-items:start}.mk-ok b{font:800 28px var(--display);text-transform:uppercase;color:var(--accent-text)}.mk-ok p{margin:0}
 body:has(#tienda:not([hidden])) #colab{display:none}
@@ -364,8 +373,8 @@ function renderEquipo(){
 
 KINDS_JS = """  const KINDS = [['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['mapa','Mapa'],['reto','Reto 26/27']];
   const inCol = KINDS.some(x => x[0]===S.tab);
-  $('#tabs').innerHTML = [['coleccion','Colección'],['tienda','Tienda'],['marcas','__COLAB_TAB__']].map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k==='coleccion' ? inCol : k===S.tab}">${l}</button>`).join('');
-  $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));
+  $('#tabs').innerHTML = (S.tab === 'inicio' ? [['#tienda','Cuadros'],['#col-teaser','Colección'],['#marcas','__COLAB_TAB__'],['#mk-contacto','Contacto']] : [['inicio','← Inicio'],['coleccion','Colección']]).map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k==='coleccion' && inCol}">${l}</button>`).join('');
+  $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => { const t = b.dataset.t; if (t[0] !== '#') { setTab(t); return window.scrollTo(0, 0); } const e = $(t); if (e) window.scrollTo(0, Math.max(0, e.getBoundingClientRect().top + scrollY - 60)); });
   $('#kinds').hidden = !inCol;
   $('#kinds').innerHTML = KINDS.map(([k,l]) => `<button class="kind" data-t="${k}" aria-pressed="${k===S.tab}">${l}${k!=='mapa' && k!=='reto' ? `<span>${V.filter(p => inTab(p,k)).length}</span>` : ''}</button>`).join('');
   $('#kinds').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));
@@ -399,7 +408,7 @@ MARCAS_JS = """function renderMarcas(){
   <h3 class="mk-t"><small>Mis redes</small>Sígueme</h3>
   <div class="mk-soc">${soc('ig',IGU,'1.392 seguidores')}${soc('tt','https://www.tiktok.com/@' + encodeURIComponent(tt),'@' + esc(tt))}${soc('yt','https://www.youtube.com/@' + encodeURIComponent(yt),'@' + esc(yt))}</div>
   <div class="mk-eq" id="mk-eq"></div>
-  <h3 class="mk-t"><small>Hablemos</small>Sin intermediarios</h3>
+  <h3 class="mk-t" id="mk-contacto"><small>Hablemos</small>Sin intermediarios</h3>
   <div class="mk-list">${row('04','Escríbeme por Instagram','Te contesto yo, es la vía más rápida.',LINKS.dm,'lime')}${row('05',esc(LINKS.email),'Para marcas, agencias y colaboraciones.',MAIL('Colaboración con FitnessDPR'),'mail')}</div>
   <div class="mk-btns"><a href="${vcf}" download="FitnessDPR.vcf">👤 Guardar contacto</a><button type="button" id="mk-copy">✉️ Copiar email</button></div>
   <form class="mk-form" id="mk-form" name="marcas" hidden><p hidden><input name="bot-field"></p><button type="button" class="mk-back" id="mk-back">← Volver a Colabora</button><div class="mk-fk">Para marcas y agencias</div><h4>Cuéntame tu proyecto</h4><p class="mk-fi">Rellena esto y te contesto yo con ideas y presupuesto.</p>
@@ -515,17 +524,19 @@ TIENDA_JS = """function renderTienda(){
 
 # portada "Inicio": la web no es solo la colección, también cuadros y colaboraciones (David, 28 dic 2026)
 INICIO_JS = """function renderInicio(){
-  const C = visible().filter(p => inTab(p,'coleccion'));
-  const card = (k, img, n, t, d, b, extra) => `<button type="button" class="in-card${img ? '' : ' dark'}" data-go="${k}">${img ? `<span class="in-img"><img src="${img}" alt="" loading="lazy"></span>` : ''}<span class="in-tx"><span class="n">${n}</span><h3>${t}</h3><p>${d}</p>${extra || ''}<span class="in-btn">${b} →</span></span></button>`;
-  const old = $('#mk-inicio'); if (old) old.remove();
-  $('#marcas').insertAdjacentHTML('afterbegin', `<div id="mk-inicio"><div class="mk-hero in-hero"><div class="k">FitnessDPR</div><h2>Fútbol, camisetas <span>y cuadros</span></h2><p>Soy David, de Barcelona. Colecciono camisetas usadas en partido, hago cuadros a mano y creo contenido de fútbol para marcas y clubes.</p></div>
-  <div class="in-grid">
-    ${card('coleccion','assets/inicio/coleccion.jpg','01','Mi colección',`+${Math.floor(C.length / 10) * 10} piezas usadas en partido: camisetas, botas, guantes y bufandas de LaLiga, RFEF y más.`,'Ver la colección')}
-    ${card('tienda','assets/cuadros/antonio.jpg','02','Cuadros por encargo','Cuadros únicos hechos a mano. Pide el tuyo con tu jugador, tu equipo o tu propia foto.','Haz tu encargo')}
-    ${card('marcas','','03','Colaboraciones','Reels patrocinados, contenido UGC y anuncios para marcas, clubes y eventos.','Trabajemos juntos',`<span class="in-st"><b>198K</b> vistas en un reel<br><b>1.392</b> seguidores en Instagram</span>`)}
-  </div></div>`);
-  const top = el => window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + scrollY - 60));
-  $('#mk-inicio').querySelectorAll('[data-go]').forEach(b => b.onclick = () => { if (b.dataset.go === 'marcas') return top($('#mk-inicio').nextElementSibling); setTab(b.dataset.go); top($('#tabs')); });
+  const V = visible(), C = V.filter(p => inTab(p,'coleccion')), n = k => V.filter(p => inTab(p,k)).length;
+  const top = el => { if (el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + scrollY - 60)); };
+  $('#inicio').innerHTML = `<div class="mk-hero in-hero"><div class="mk-live"><i></i>Disponible para encargos y colaboraciones</div><div class="k">FitnessDPR</div><h2>Fútbol, camisetas <span>y cuadros</span></h2><p>Soy David, de Barcelona. Hago cuadros de fútbol a mano, creo contenido para marcas y clubes y colecciono camisetas usadas en partido.</p>
+  <div class="in-jump"><button type="button" data-j="#tienda">🖼️ Cuadros por encargo</button><button type="button" data-j="#marcas">🤝 Colaboraciones</button><button type="button" data-j="#col-teaser">👕 Mi colección</button></div></div>`;
+  $('#col-teaser').innerHTML = `<h3 class="mk-t in-sec"><small>Colección</small>Mi colección matchworn</h3>
+  <div class="in-col"><div class="in-col-img"><img src="assets/inicio/coleccion.jpg" alt="Camiseta de la colección de FitnessDPR" loading="lazy"></div><div class="in-col-tx"><p>Camisetas, botas y guantes usados en partido por los propios jugadores, y bufandas de muchos equipos. Todo desde noviembre de 2025.</p>
+  <div class="in-nums"><div><b>${C.length}</b><span>piezas matchworn</span></div><div><b>${n('bufandas')}</b><span>bufandas</span></div><div><b>${n('compradas')}</b><span>de tienda</span></div></div>
+  <div class="in-kinds">${[['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['mapa','Mapa'],['reto','Reto 26/27']].map(([k,l]) => `<button type="button" data-t="${k}">${l}</button>`).join('')}</div>
+  <button type="button" class="mk-send in-all" data-t="coleccion">Ver toda la colección →</button></div></div>`;
+  const m = $('#inicio').parentNode; ['#inicio','#tienda','#col-teaser','#marcas'].forEach(q => m.appendChild($(q)));
+  document.querySelectorAll('#inicio [data-j]').forEach(b => b.onclick = () => top($(b.dataset.j)));
+  document.querySelectorAll('#col-teaser [data-t]').forEach(b => b.onclick = () => { setTab(b.dataset.t); window.scrollTo(0, 0); });
+  window.onpopstate = () => { if (document.body.classList.contains('mk-page')) { const f = $('#tn-form').hidden ? '#marcas' : '#tienda'; document.body.classList.remove('mk-page'); $('#tn-form').hidden = true; $('#mk-form').hidden = true; top($(f)); } };
 }"""
 
 NETLIFY_FORMS = ('<form name="marcas" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="nombre"><input name="email"><input name="marca"><input name="tipo"><input name="num"><textarea name="msg"></textarea></form>\n'
@@ -657,11 +668,19 @@ def portable_patches(code):
     code = put_block(code, 'function sendForm(', SEND_JS, "addEventListener('hashchange', () => setTab(location.hash.slice(1)));", 'envío de formularios')
     code = put_block(code, 'function renderTienda(){', TIENDA_JS.replace('__CUADROS__', json.dumps(CUADROS, ensure_ascii=False)),
                      "addEventListener('hashchange', () => setTab(location.hash.slice(1)));", 'código Tienda')
-    # portada (presentación + 3 tarjetas) arriba de Colabora, y la web abre en Colabora
-    code = patch(code, "renderEditBar(); renderMarcas(); return; }", "renderEditBar(); renderMarcas(); renderInicio(); return; }", 'portada en Colabora')
-    code = put_block(code, 'function renderInicio(){', INICIO_JS, "addEventListener('hashchange', () => setTab(location.hash.slice(1)));", 'código portada')
+    # web de una sola página (David, 28 dic 2026): presentación, cuadros, colección (resumen) y colabora seguidos; la colección completa aparte
+    code = patch(code, "['tienda','Tienda']];", "['tienda','Tienda'],['inicio','Inicio']];", 'vista Inicio')
+    code = patch(code, "function setTab(t){ if (!TABS.some(x => x[0]===t)) t = 'coleccion';",
+                 "function setTab(t){ if (['marcas','tienda','equipo'].includes(t)) { const q = t === 'tienda' ? '#tienda' : '#marcas'; t = 'inicio'; setTimeout(() => { const e = $(q); if (e) window.scrollTo(0, Math.max(0, e.getBoundingClientRect().top + scrollY - 60)); }, 40); } if (!TABS.some(x => x[0]===t)) t = 'coleccion';", 'secciones dentro de Inicio')
+    if "const isInicio" not in code: code = patch(code, "  const isTienda = S.tab === 'tienda'; $('#tienda').hidden = !isTienda;\n",
+                 "  const isInicio = S.tab === 'inicio'; $('#inicio').hidden = !isInicio; $('#col-teaser').hidden = !isInicio;\n"
+                 "  if (isInicio) { $('#v-list').hidden = true; $('#reto').hidden = true; $('#mapa').hidden = true; $('#equipo').hidden = true; $('#tienda').hidden = false; $('#marcas').hidden = false; renderEditBar(); renderTienda(); renderMarcas(); renderInicio(); return; }\n"
+                 "  const isTienda = S.tab === 'tienda'; $('#tienda').hidden = !isTienda;\n", 'mostrar Inicio')
+    code = patch(code, '<section class="marcas tienda" id="tienda" hidden></section>',
+                 '<section class="marcas tienda" id="tienda" hidden></section>\n  <section class="marcas inicio" id="inicio" hidden></section>\n  <section class="marcas col-teaser" id="col-teaser" hidden></section>', 'secciones Inicio')
+    code = put_block(code, 'function renderInicio(){', INICIO_JS, "addEventListener('hashchange', () => setTab(location.hash.slice(1)));", 'código Inicio')
     code = patch(code, "\nsetTab(['reto','tienda'].includes(location.hash.slice(1)) ? location.hash.slice(1) : ['marcas','equipo'].includes(location.hash.slice(1)) ? 'marcas' : 'coleccion');",
-                 "\nsetTab(['reto','tienda'].includes(location.hash.slice(1)) ? location.hash.slice(1) : ['coleccion','bufandas','compradas','mapa'].includes(location.hash.slice(1)) ? 'coleccion' : 'marcas');", 'abrir en Colabora')
+                 "\nsetTab(['reto','tienda','marcas','equipo','coleccion','bufandas','compradas','mapa'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'inicio');", 'abrir en Inicio')
     return code
 
 
