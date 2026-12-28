@@ -406,6 +406,7 @@ EQUIPO = [
 
 # vídeos destacados en Colabora (David, 28 dic 2026): id del reel, título y portada en assets/reels/<id>.jpg
 REELS = [
+    {"id": "DbqpipgqDMA", "t": "Empieza el reto: 98 equipos en 1 temporada"},
     {"id": "DS-114SisIT", "t": "Cómo enmarcar una camiseta usada en partido"},
 ]
 
@@ -528,10 +529,10 @@ TIENDA_JS = """function renderTienda(){
      fotos:['assets/cuadros/antonio.jpg','assets/cuadros/jonathan.jpg','assets/cuadros/bourama.jpg','assets/cuadros/antonio-entrega.jpg'],
      d:'Tu jugador, tu equipo o tu propia foto en un cuadro único y personalizado. Cuéntame cómo lo quieres y te contesto con las opciones y el precio.',
      specs:[['Tamaños','10x15 cm · 20x25 cm · 20x30 cm · a medida'],['Diseño','Con tu jugador, tu equipo o tu propia foto'],['Personalización','Nombre, dorsal, colores, texto o fecha'],['Fotos','Puedes mandarme hasta 3 fotos con el pedido'],['Cómo funciona','1. Me cuentas qué quieres · 2. Te contesto con opciones y precio · 3. Lo preparo para ti'],['Precio','Según el tamaño: te paso presupuesto sin compromiso']]},
-    {id:'taza', badge:'Nuevo', t:'Taza FitnessDPR', short:'Negra con el logo FitnessDPR', price:'Pregúntame el precio', btn:'Pedir taza', contain:true,
+    {id:'taza', badge:'Nuevo', t:'Taza FitnessDPR', short:'Negra con el logo FitnessDPR', price:'20 € · envío aparte', btn:'Pedir taza', contain:true,
      fotos:['assets/cuadros/taza-izq.jpg','assets/cuadros/taza-der.jpg'],
      d:'Taza negra con el logo de FitnessDPR y @fitnessdpr. Para el café de antes del partido o para regalar a un futbolero.',
-     specs:[['Color','Negra'],['Diseño','Logo FitnessDPR a los dos lados, con @fitnessdpr'],['Cantidad','Desde 1 unidad'],['Precio','Pregúntame el precio y el envío']]}];
+     specs:[['Color','Negra'],['Diseño','Logo FitnessDPR a los dos lados, con @fitnessdpr'],['Cantidad','Desde 1 unidad'],['Precio','20 € por taza'],['Envío','Aparte, según dónde se envíe']]}];
   const card = P => `<button type="button" class="tn-prod" data-p="${P.id}"${P.id === 'cuadro' ? ' id="tn-open"' : ''}><span class="tn-prod-img"><img src="${P.fotos[0]}" alt="${esc(P.t)}" loading="lazy"${P.contain ? ' class="tn-contain"' : ''}><span class="tn-badge">${P.badge}</span></span><span class="tn-prod-tx"><b>${P.t}</b><small>${P.short}</small><span class="tn-price">${P.price}</span><span class="tn-see">Ver producto →</span></span></button>`;
   $('#tienda').innerHTML = `<div class="mk-hero"><div class="k">Cuadros y merch</div><h2>Tienda <span>FitnessDPR</span></h2><p>Cuadros personalizados y merch de FitnessDPR. Elige tu producto y pídelo en un minuto.</p></div>
   <div class="tn-trust"><span>🎨 100% personalizado</span><span>💬 Te atiendo yo</span><span>📦 Preparado con cariño</span></div>

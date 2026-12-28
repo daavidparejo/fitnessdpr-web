@@ -9,6 +9,7 @@ try { lang = localStorage.getItem(KEY) || ''; } catch (e) {}
 if (lang !== 'en') lang = 'es'; // siempre en español salvo que se elija inglés
 
 const D = {
+  '20 € · envío aparte': '€20 · shipping extra', '20 € por taza': '€20 per mug', 'Envío': 'Shipping', 'Aparte, según dónde se envíe': 'Extra, depending on destination', 'Empieza el reto: 98 equipos en 1 temporada': 'The challenge begins: 98 teams in 1 season',
   'Mis mejores vídeos': 'My best videos', 'Cómo enmarcar una camiseta usada en partido': 'How to frame a match-worn shirt',
   'Grabo con iPhone 17 Pro Max, estabilizador Hohem y micro Hollyland': 'I film with an iPhone 17 Pro Max, a Hohem gimbal and a Hollyland mic', 'Más detalles de mi equipo': 'More about my gear',
   'Soy de Barcelona y creo contenido sobre fútbol, camisetas matchworn y la vida de coleccionista. También me encanta viajar.': 'I’m from Barcelona and I create content about football, match-worn shirts and collector life. I also love travelling.',
