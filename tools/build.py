@@ -257,6 +257,13 @@ body.mk-page main > section:not(:has(.mk-form:not([hidden]))){display:none!impor
 .tn-price{font-weight:700;font-size:14.5px;color:var(--accent-text)}.tn-buy{margin-top:auto;width:100%}
 .tn-help{display:block;margin:14px 0 6px;padding:14px 16px;border-radius:12px;background:#e5f5d0;color:#173d00;text-decoration:none;font-size:14.5px}
 @media (max-width:600px){.tn-prod-img{aspect-ratio:4/3}}
+.mk-more{border:1px solid var(--line);background:var(--surface,#fff);border-radius:14px;margin:0 0 10px;overflow:hidden}
+.mk-more summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:14px 16px}
+.mk-more summary::-webkit-details-marker{display:none}.mk-more summary>span{grid-row:1/3;font-size:22px}.mk-more summary b{font-size:15.5px}.mk-more summary small{grid-column:2;opacity:.7;font-size:13px}
+.mk-more summary::after{content:'+';grid-column:3;grid-row:1/3;font:700 22px var(--display);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink,#111);color:var(--accent)}
+.mk-more[open] summary::after{content:'–'}.mk-more>div{padding:0 14px 14px}.mk-more .eq-h{display:none}.mk-more .mk-list{margin:0}
+#h-links{display:none!important}
+@media (max-width:600px){.hero{padding-bottom:12px!important}.hero p{margin-top:8px!important}}
 .tn-sent{background:#e5f5d0;border:1px solid #9bd35a;color:#173d00;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px}
 .mk-ok{display:grid;gap:10px;justify-items:start}.mk-ok b{font:800 28px var(--display);text-transform:uppercase;color:var(--accent-text)}.mk-ok p{margin:0}
 body:has(#tienda:not([hidden])) #colab{display:none}
@@ -418,14 +425,13 @@ MARCAS_JS = """function renderMarcas(){
   <div class="mk-tape" aria-hidden="true"><div>${tape}${tape}${tape}${tape}</div></div>
   <div class="mk-travel"><div class="k">✈ Viajes y fútbol</div><h3>15 países <span>y contando</span></h3><p>Grabo en primera persona hoteles, experiencias, ciudades y estadios, con planos que dan ganas de ir.</p>
   <div class="mk-trip">${trips.map(([f,t]) => `<span><i aria-hidden="true">${f}</i>${t}</span>`).join('')}<span>y más…</span></div></div>
-  <h3 class="mk-t"><small>Prensa</small>Entrevistas</h3>
-  <div class="mk-list">${LINKS.entrevistas.map(([t,h]) => row('🎙', t, 'Entrevista sobre mi colección.', h)).join('')}</div>
-  <h3 class="mk-t"><small>Mis redes</small>Sígueme</h3>
-  <div class="mk-soc">${soc('ig',IGU,'1.425 seguidores')}${soc('tt','https://www.tiktok.com/@' + encodeURIComponent(tt),'@' + esc(tt))}${soc('yt','https://www.youtube.com/@' + encodeURIComponent(yt),'@' + esc(yt))}</div>
-  <div class="mk-eq" id="mk-eq"></div>
   <h3 class="mk-t" id="mk-contacto"><small>Hablemos</small>Sin intermediarios</h3>
   <div class="mk-list">${row('04','Escríbeme por Instagram','Te contesto yo, es la vía más rápida.',LINKS.dm,'lime')}${row('05',esc(LINKS.email),'Para marcas, agencias y colaboraciones.',MAIL('Colaboración con FitnessDPR'),'mail')}</div>
   <div class="mk-btns"><a href="${vcf}" download="FitnessDPR.vcf">👤 Guardar contacto</a><button type="button" id="mk-copy">✉️ Copiar email</button></div>
+  <h3 class="mk-t mk-more-t"><small>Más sobre mí</small>Conóceme</h3>
+  <details class="mk-more"><summary><span>📱</span><b>Mis redes</b><small>Instagram, TikTok y YouTube</small></summary><div class="mk-soc">${soc('ig',IGU,'1.425 seguidores')}${soc('tt','https://www.tiktok.com/@' + encodeURIComponent(tt),'@' + esc(tt))}${soc('yt','https://www.youtube.com/@' + encodeURIComponent(yt),'@' + esc(yt))}</div></details>
+  <details class="mk-more"><summary><span>🎙</span><b>Entrevistas</b><small>${LINKS.entrevistas.length} entrevistas sobre mi colección</small></summary><div class="mk-list">${LINKS.entrevistas.map(([t,h]) => row('🎙', t, 'Entrevista sobre mi colección.', h)).join('')}</div></details>
+  <details class="mk-more"><summary><span>🎥</span><b>Mi equipo</b><small>Lo que uso para grabar y editar</small></summary><div class="mk-eq" id="mk-eq"></div></details>
   <form class="mk-form" id="mk-form" name="marcas" hidden><p hidden><input name="bot-field"></p><button type="button" class="mk-back" id="mk-back">← Volver a Colabora</button><div class="mk-fk">Para marcas y agencias</div><h4>Cuéntame tu proyecto</h4><p class="mk-fi">Rellena esto y te contesto yo con ideas y presupuesto.</p>
     <div class="mk-f2"><label>Nombre<input name="nombre" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
     <label>Marca o web<input name="marca" placeholder="Opcional"></label>
