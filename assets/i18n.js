@@ -9,6 +9,7 @@ try { lang = localStorage.getItem(KEY) || ''; } catch (e) {}
 if (lang !== 'en') lang = 'es'; // siempre en español salvo que se elija inglés
 
 const D = {
+  'Hablemos': 'Let’s talk', 'Para marcas y clubes': 'For brands and clubs', 'Escríbeme al correo': 'Email me', ' · se abre tu correo en un clic': ' · opens your email in one click', 'Cuéntame tu proyecto': 'Tell me about your project', 'Reels patrocinados, UGC, anuncios, clubes o eventos: rellena el formulario y te contesto.': 'Sponsored reels, UGC, ads, clubs or events: fill in the form and I’ll reply.', 'Ver todo mi contenido en Instagram →': 'See all my content on Instagram →',
   'Prensa': 'Press', 'Me han entrevistado': 'Interviews',
   'Cuadros personalizados desde 15 € y taza FitnessDPR': 'Custom frames from €15 and the FitnessDPR mug', 'Tienda FitnessDPR': 'FitnessDPR Shop',
   'Desde 15 € · envío aparte': 'From €15 · shipping extra', 'Precios': 'Prices', '10x15 cm: 15 € · 20x25 cm: 20 € · 20x30 cm: 25 € · otra medida: te paso presupuesto': '10x15 cm: €15 · 20x25 cm: €20 · 20x30 cm: €25 · other sizes: I’ll send a quote', '1. Me cuentas qué quieres · 2. Te confirmo el diseño · 3. Lo preparo para ti': '1. Tell me what you want · 2. I confirm the design · 3. I prepare it for you',

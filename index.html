@@ -23,7 +23,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "FitnessDPR", "url": "https://fitnessdpr.com/", "inLanguage": "es"}, {"@type": "Person", "name": "FitnessDPR", "alternateName": "@fitnessdpr", "url": "https://fitnessdpr.com/", "sameAs": ["https://www.instagram.com/fitnessdpr/", "https://www.tiktok.com/@fitnessdpr", "https://www.youtube.com/@fitnessdpr"]}]}</script>
 <script data-goatcounter="https://fitnessdpr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="/assets/i18n.js?v=109b3eab" defer></script>
+<script src="/assets/i18n.js?v=a7bae76c" defer></script>
 <script src="/assets/site.js?v=71491140" defer></script>
 <script>window.claude={use:async()=>null};</script>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
@@ -451,6 +451,8 @@ body.mk-page main > section:not(:has(.mk-form:not([hidden]), #tn-pd:not([hidden]
 #marcas,#tienda,#col-teaser,#contacto{padding-top:4px!important;padding-bottom:6px!important;margin-top:8px!important}
 section > .mk-hero:first-child{margin-top:4px!important}
 .mk-t{margin:18px 0 8px!important}.mk-tape{margin-top:18px!important}.mk-travel{margin-top:16px!important}
+.mk-allvid{display:inline-block;margin-top:10px;font-weight:700;color:var(--accent-text);text-decoration:none}
+#contacto{display:none!important}.mk-row .n span{font-size:22px}
 .tn-sent{background:#e5f5d0;border:1px solid #9bd35a;color:#173d00;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px}
 .mk-ok{display:grid;gap:10px;justify-items:start}.mk-ok b{font:800 28px var(--display);text-transform:uppercase;color:var(--accent-text)}.mk-ok p{margin:0}
 body:has(#tienda:not([hidden])) #colab{display:none}
@@ -870,7 +872,7 @@ function renderInicio(){
   <div class="in-nums"><div><b>${C.length}</b><span>piezas matchworn</span></div><div><b>${n('bufandas')}</b><span>bufandas</span></div><div><b>${n('compradas')}</b><span>de tienda</span></div></div>
   <div class="in-kinds">${[['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['mapa','Mapa'],['reto','Reto 26/27']].map(([k,l]) => `<button type="button" data-t="${k}">${l}</button>`).join('')}</div>
   <button type="button" class="mk-send in-all" data-t="coleccion">Ver toda la colección →</button></div></div>`;
-  const ct = $('#contacto'); ct.innerHTML = ''; const h = $('#mk-contacto');
+  const ct = $('#contacto'); ct.innerHTML = ''; ct.hidden = true; const h = null;
   if (h) { const out = []; for (let e = h; e && e.id !== 'mk-form'; e = e.nextElementSibling) out.push(e); out.forEach(e => ct.appendChild(e)); }
   const m = $('#marcas').parentNode; ['#marcas','#tienda','#col-teaser','#contacto'].forEach(q => m.appendChild($(q)));
   document.querySelectorAll('#col-teaser [data-t]').forEach(b => b.onclick = () => { setTab(b.dataset.t); window.scrollTo(0, 0); });
@@ -981,17 +983,14 @@ function renderMarcas(){
   $('#marcas').innerHTML = `<div class="mk-hero"><div class="k">Para marcas y clubes</div><h2>Trabajemos <span>juntos</span></h2><p>Soy de Barcelona y creo contenido sobre fútbol, camisetas matchworn y la vida de coleccionista. También me encanta viajar.</p><div class="mk-live"><i aria-hidden="true"></i>Disponible para colaboraciones</div></div>
   <div class="mk-stats">${st.map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
   <details class="mk-more mk-gear"><summary><span>🎥</span><b>Grabo con iPhone 17 Pro Max, estabilizador Hohem y micro Hollyland</b><small>Más detalles de mi equipo</small></summary><div class="mk-eq" id="mk-eq"></div></details>
-  ${REELS.length ? `<h3 class="mk-t"><small>Instagram</small>Mis mejores vídeos</h3><div class="mk-reels">${REELS.map(v => `<a class="mk-reel" href="https://www.instagram.com/reel/${esc(v.id)}/" target="_blank" rel="noopener"><img src="assets/reels/${esc(v.id)}.jpg" alt="${esc(v.t)}" loading="lazy"><span class="mk-play" aria-hidden="true">▶</span><b>${esc(v.t)}</b></a>`).join('')}</div>` : ''}
+  ${REELS.length ? `<h3 class="mk-t"><small>Instagram</small>Mis mejores vídeos</h3><div class="mk-reels">${REELS.map(v => `<a class="mk-reel" href="https://www.instagram.com/reel/${esc(v.id)}/" target="_blank" rel="noopener"><img src="assets/reels/${esc(v.id)}.jpg" alt="${esc(v.t)}" loading="lazy"><span class="mk-play" aria-hidden="true">▶</span><b>${esc(v.t)}</b></a>`).join('')}</div><a class="mk-allvid" href="${IGU}" target="_blank" rel="noopener">Ver todo mi contenido en Instagram →</a>` : ''}
   <h3 class="mk-t"><small>Prensa</small>Me han entrevistado</h3><div class="mk-list">${LINKS.entrevistas.map(([t,h]) => row('🎙', t, 'Entrevista sobre mi colección.', h)).join('')}</div>
-  <h3 class="mk-t"><small>Para marcas</small>Qué puedo hacer</h3>
-  <div class="mk-list">${row('01','Mira mi contenido','Reels de fútbol, camisetas y estadios en Instagram.',IGU,'dark')}<button type="button" class="mk-row" id="mk-open" aria-expanded="false" aria-controls="mk-form"><span class="n">02</span><span class="tx"><h4>Quiero un vídeo para mi marca</h4><p>Reels patrocinados, contenido UGC, anuncios y menciones.</p></span><span class="go" aria-hidden="true">→</span></button>
-  ${row('03','Clubes y eventos','Cobertura de partidos, presentaciones y colaboraciones.',MAIL('Club o evento con FitnessDPR'))}</div>
+  <h3 class="mk-t" id="mk-contacto"><small>Para marcas y clubes</small>Hablemos</h3>
+  <div class="mk-list">${row('<span aria-hidden="true">💬</span>','Escríbeme por Instagram','Te contesto yo, es la vía más rápida.',LINKS.dm,'lime')}${row('<span aria-hidden="true">✉️</span>','Escríbeme al correo',esc(LINKS.email) + ' · se abre tu correo en un clic',MAIL('Colaboración con FitnessDPR'),'dark')}<button type="button" class="mk-row" id="mk-open" aria-expanded="false" aria-controls="mk-form"><span class="n"><span aria-hidden="true">📝</span></span><span class="tx"><h4>Cuéntame tu proyecto</h4><p>Reels patrocinados, UGC, anuncios, clubes o eventos: rellena el formulario y te contesto.</p></span><span class="go" aria-hidden="true">→</span></button></div>
+  <div class="mk-btns"><a href="${vcf}" download="FitnessDPR.vcf">👤 Guardar contacto</a><button type="button" id="mk-copy">✉️ Copiar email</button></div>
   <div class="mk-tape" aria-hidden="true"><div>${tape}${tape}${tape}${tape}</div></div>
   <div class="mk-travel"><div class="k">✈ Viajes y fútbol</div><h3>15 países <span>y contando</span></h3><p>Grabo en primera persona hoteles, experiencias, ciudades y estadios, con planos que dan ganas de ir.</p>
   <div class="mk-trip">${trips.map(([f,t]) => `<span><i aria-hidden="true">${f}</i>${t}</span>`).join('')}<span>y más…</span></div></div>
-  <h3 class="mk-t" id="mk-contacto"><small>Hablemos</small>Sin intermediarios</h3>
-  <div class="mk-list">${row('04','Escríbeme por Instagram','Te contesto yo, es la vía más rápida.',LINKS.dm,'lime')}${row('05',esc(LINKS.email),'Para marcas, agencias y colaboraciones.',MAIL('Colaboración con FitnessDPR'),'mail')}</div>
-  <div class="mk-btns"><a href="${vcf}" download="FitnessDPR.vcf">👤 Guardar contacto</a><button type="button" id="mk-copy">✉️ Copiar email</button></div>
   <form class="mk-form" id="mk-form" name="marcas" hidden><p hidden><input name="bot-field"></p><button type="button" class="mk-back" id="mk-back">← Volver a Colabora</button><div class="mk-fk">Para marcas y agencias</div><h4>Cuéntame tu proyecto</h4><p class="mk-fi">Rellena esto y te contesto yo con ideas y presupuesto.</p>
     <div class="mk-f2"><label>Nombre<input name="nombre" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
     <label>Marca o web<input name="marca" placeholder="Opcional"></label>
@@ -1043,7 +1042,7 @@ function render(){
   $('#tabs').innerHTML = TABS.map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k===S.tab}">${l}${k!=='reto' && k!=='mapa' && k!=='equipo' ? `<span class="n">${V.filter(p => inTab(p,k)).length}</span>` : ''}</button>`).join('');
   const KINDS = [['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['mapa','Mapa'],['reto','Reto 26/27']];
   const inCol = KINDS.some(x => x[0]===S.tab);
-  $('#tabs').innerHTML = (S.tab === 'inicio' ? [['#marcas','Colabora'],['#tienda','Tienda'],['#col-teaser','Colección'],['#contacto','Contacto']] : [['inicio','← Inicio'],['coleccion','Colección']]).map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k==='coleccion' && inCol}">${l}</button>`).join('');
+  $('#tabs').innerHTML = (S.tab === 'inicio' ? [['#marcas','Colabora'],['#tienda','Tienda'],['#col-teaser','Colección'],['#mk-contacto','Contacto']] : [['inicio','← Inicio'],['coleccion','Colección']]).map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k==='coleccion' && inCol}">${l}</button>`).join('');
   $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => { const t = b.dataset.t; if (t[0] !== '#') { setTab(t); return window.scrollTo(0, 0); } const e = $(t); if (e) window.scrollTo(0, Math.max(0, e.getBoundingClientRect().top + scrollY - 60)); });
   $('#kinds').hidden = !inCol;
   $('#kinds').innerHTML = KINDS.map(([k,l]) => `<button class="kind" data-t="${k}" aria-pressed="${k===S.tab}">${l}${k!=='mapa' && k!=='reto' ? `<span>${V.filter(p => inTab(p,k)).length}</span>` : ''}</button>`).join('');
