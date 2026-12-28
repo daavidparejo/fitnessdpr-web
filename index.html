@@ -448,6 +448,9 @@ body.mk-page main > section:not(:has(.mk-form:not([hidden]), #tn-pd:not([hidden]
 .mk-reel b{position:absolute;left:10px;right:10px;bottom:10px;z-index:1;font-size:13px;line-height:1.3}
 .mk-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#111;display:grid;place-items:center;font-size:17px;padding-left:3px;box-sizing:border-box}
 @media (max-width:600px){.mk-reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -16px;padding:0 16px 4px}.mk-reel{flex:0 0 44%;scroll-snap-align:start}}
+#marcas,#tienda,#col-teaser,#contacto{padding-top:4px!important;padding-bottom:6px!important;margin-top:8px!important}
+section > .mk-hero:first-child{margin-top:4px!important}
+.mk-t{margin:18px 0 8px!important}.mk-tape{margin-top:18px!important}.mk-travel{margin-top:16px!important}
 .tn-sent{background:#e5f5d0;border:1px solid #9bd35a;color:#173d00;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px}
 .mk-ok{display:grid;gap:10px;justify-items:start}.mk-ok b{font:800 28px var(--display);text-transform:uppercase;color:var(--accent-text)}.mk-ok p{margin:0}
 body:has(#tienda:not([hidden])) #colab{display:none}
@@ -889,7 +892,6 @@ function renderTienda(){
      specs:[['Color','Negra'],['Diseño','Logo FitnessDPR a los dos lados, con @fitnessdpr'],['Cantidad','Desde 1 unidad'],['Precio','20 € por taza'],['Envío','Aparte, según dónde se envíe']]}];
   const card = P => `<button type="button" class="tn-prod" data-p="${P.id}"${P.id === 'cuadro' ? ' id="tn-open"' : ''}><span class="tn-prod-img"><img src="${P.fotos[0]}" alt="${esc(P.t)}" loading="lazy"${P.contain ? ' class="tn-contain"' : ''}><span class="tn-badge">${P.badge}</span></span><span class="tn-prod-tx"><b>${P.t}</b><small>${P.short}</small><span class="tn-price">${P.price}</span><span class="tn-see">Ver producto →</span></span></button>`;
   $('#tienda').innerHTML = `<div class="mk-hero"><div class="k">Cuadros y merch</div><h2>Tienda <span>FitnessDPR</span></h2><p>Cuadros personalizados y merch de FitnessDPR. Elige tu producto y pídelo en un minuto.</p></div>
-  <div class="tn-trust"><span>🎨 100% personalizado</span><span>💬 Te atiendo yo</span><span>📦 Preparado con cariño</span></div>
   <h3 class="mk-t"><small>Productos</small>Elige el tuyo</h3>
   <div class="tn-shop">${PRODS.map(card).join('')}</div>
   <div class="tn-pd" id="tn-pd" hidden></div>
