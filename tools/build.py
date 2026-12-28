@@ -445,6 +445,7 @@ MARCAS_JS = """function renderMarcas(){
   <div class="mk-stats">${st.map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
   <details class="mk-more mk-gear"><summary><span>🎥</span><b>Grabo con iPhone 17 Pro Max, estabilizador Hohem y micro Hollyland</b><small>Más detalles de mi equipo</small></summary><div class="mk-eq" id="mk-eq"></div></details>
   ${REELS.length ? `<h3 class="mk-t"><small>Instagram</small>Mis mejores vídeos</h3><div class="mk-reels">${REELS.map(v => `<a class="mk-reel" href="https://www.instagram.com/reel/${esc(v.id)}/" target="_blank" rel="noopener"><img src="assets/reels/${esc(v.id)}.jpg" alt="${esc(v.t)}" loading="lazy"><span class="mk-play" aria-hidden="true">▶</span><b>${esc(v.t)}</b></a>`).join('')}</div>` : ''}
+  <h3 class="mk-t"><small>Prensa</small>Me han entrevistado</h3><div class="mk-list">${LINKS.entrevistas.map(([t,h]) => row('🎙', t, 'Entrevista sobre mi colección.', h)).join('')}</div>
   <h3 class="mk-t"><small>Para marcas</small>Qué puedo hacer</h3>
   <div class="mk-list">${row('01','Mira mi contenido','Reels de fútbol, camisetas y estadios en Instagram.',IGU,'dark')}<button type="button" class="mk-row" id="mk-open" aria-expanded="false" aria-controls="mk-form"><span class="n">02</span><span class="tx"><h4>Quiero un vídeo para mi marca</h4><p>Reels patrocinados, contenido UGC, anuncios y menciones.</p></span><span class="go" aria-hidden="true">→</span></button>
   ${row('03','Clubes y eventos','Cobertura de partidos, presentaciones y colaboraciones.',MAIL('Club o evento con FitnessDPR'))}</div>
@@ -454,9 +455,6 @@ MARCAS_JS = """function renderMarcas(){
   <h3 class="mk-t" id="mk-contacto"><small>Hablemos</small>Sin intermediarios</h3>
   <div class="mk-list">${row('04','Escríbeme por Instagram','Te contesto yo, es la vía más rápida.',LINKS.dm,'lime')}${row('05',esc(LINKS.email),'Para marcas, agencias y colaboraciones.',MAIL('Colaboración con FitnessDPR'),'mail')}</div>
   <div class="mk-btns"><a href="${vcf}" download="FitnessDPR.vcf">👤 Guardar contacto</a><button type="button" id="mk-copy">✉️ Copiar email</button></div>
-  <h3 class="mk-t mk-more-t"><small>Más sobre mí</small>Conóceme</h3>
-  <details class="mk-more"><summary><span>📱</span><b>Mis redes</b><small>Instagram, TikTok y YouTube</small></summary><div class="mk-soc">${soc('ig',IGU,'1.425 seguidores')}${soc('tt','https://www.tiktok.com/@' + encodeURIComponent(tt),'@' + esc(tt))}${soc('yt','https://www.youtube.com/@' + encodeURIComponent(yt),'@' + esc(yt))}</div></details>
-  <details class="mk-more"><summary><span>🎙</span><b>Entrevistas</b><small>${LINKS.entrevistas.length} entrevistas sobre mi colección</small></summary><div class="mk-list">${LINKS.entrevistas.map(([t,h]) => row('🎙', t, 'Entrevista sobre mi colección.', h)).join('')}</div></details>
   <form class="mk-form" id="mk-form" name="marcas" hidden><p hidden><input name="bot-field"></p><button type="button" class="mk-back" id="mk-back">← Volver a Colabora</button><div class="mk-fk">Para marcas y agencias</div><h4>Cuéntame tu proyecto</h4><p class="mk-fi">Rellena esto y te contesto yo con ideas y presupuesto.</p>
     <div class="mk-f2"><label>Nombre<input name="nombre" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
     <label>Marca o web<input name="marca" placeholder="Opcional"></label>

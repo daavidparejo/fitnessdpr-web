@@ -9,6 +9,7 @@ try { lang = localStorage.getItem(KEY) || ''; } catch (e) {}
 if (lang !== 'en') lang = 'es'; // siempre en español salvo que se elija inglés
 
 const D = {
+  'Prensa': 'Press', 'Me han entrevistado': 'Interviews',
   'Cuadros personalizados desde 15 € y taza FitnessDPR': 'Custom frames from €15 and the FitnessDPR mug', 'Tienda FitnessDPR': 'FitnessDPR Shop',
   'Desde 15 € · envío aparte': 'From €15 · shipping extra', 'Precios': 'Prices', '10x15 cm: 15 € · 20x25 cm: 20 € · 20x30 cm: 25 € · otra medida: te paso presupuesto': '10x15 cm: €15 · 20x25 cm: €20 · 20x30 cm: €25 · other sizes: I’ll send a quote', '1. Me cuentas qué quieres · 2. Te confirmo el diseño · 3. Lo preparo para ti': '1. Tell me what you want · 2. I confirm the design · 3. I prepare it for you',
   '20 € · envío aparte': '€20 · shipping extra', '20 € por taza': '€20 per mug', 'Envío': 'Shipping', 'Aparte, según dónde se envíe': 'Extra, depending on destination', 'Empieza el reto: 98 equipos en 1 temporada': 'The challenge begins: 98 teams in 1 season',
