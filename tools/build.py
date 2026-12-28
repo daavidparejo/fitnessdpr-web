@@ -275,6 +275,12 @@ body.mk-page main > section:not(:has(.mk-form:not([hidden]), #tn-pd:not([hidden]
 #tienda > #tn-works{display:none}#tn-pd #tn-works{margin-top:28px}
 .mk-gear{margin-top:12px}.mk-gear summary b{font-size:14.5px;line-height:1.3}.mk-gear .mk-eq{margin-top:4px}.mk-gear .eq-h{display:none!important}
 .eq-has-foto{flex-direction:column;align-items:stretch}.eq-foto{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:10px}
+.mk-reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:760px}
+.mk-reel{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:9/16;background:#111;color:#fff;text-decoration:none}
+.mk-reel img{width:100%;height:100%;object-fit:cover;display:block}.mk-reel::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.85))}
+.mk-reel b{position:absolute;left:10px;right:10px;bottom:10px;z-index:1;font-size:13px;line-height:1.3}
+.mk-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#111;display:grid;place-items:center;font-size:17px;padding-left:3px;box-sizing:border-box}
+@media (max-width:600px){.mk-reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -16px;padding:0 16px 4px}.mk-reel{flex:0 0 44%;scroll-snap-align:start}}
 .tn-sent{background:#e5f5d0;border:1px solid #9bd35a;color:#173d00;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px}
 .mk-ok{display:grid;gap:10px;justify-items:start}.mk-ok b{font:800 28px var(--display);text-transform:uppercase;color:var(--accent-text)}.mk-ok p{margin:0}
 body:has(#tienda:not([hidden])) #colab{display:none}
@@ -398,6 +404,11 @@ EQUIPO = [
     {"icono": "🎧", "nombre": "Mi rincón de grabación", "tipo": "Espacio para podcast y entrevistas", "uso": "Un sitio preparado para grabar podcasts, entrevistas y charlas con invitados"},
 ]
 
+# vídeos destacados en Colabora (David, 28 dic 2026): id del reel, título y portada en assets/reels/<id>.jpg
+REELS = [
+    {"id": "DS-114SisIT", "t": "Cómo enmarcar una camiseta usada en partido"},
+]
+
 EQUIPO_JS = """const EQUIPO = __EQUIPO__;
 function renderEquipo(){
   (arguments[0] || $('#equipo')).innerHTML = `<div class="sec-h eq-h"><h2>Mi equipo</h2><span class="hint">Lo que uso para grabar y editar los vídeos</span></div>
@@ -416,6 +427,7 @@ KINDS_JS = """  const KINDS = [['coleccion','Matchworn'],['bufandas','Bufandas']
 COLAB_TAB = 'Colabora'  # nombre de la pestaña para marcas
 
 MARCAS_JS = """function renderMarcas(){
+  const REELS = __REELS__;
   const ig = (S.cfg.instagram||'fitnessdpr').replace(/^@/,''), tt = (S.cfg.tiktok||'fitnessdpr').replace(/^@/,''), yt = (S.cfg.youtube||'fitnessdpr').replace(/^@/,'');
   const IGU = 'https://www.instagram.com/' + encodeURIComponent(ig) + '/';
   const MAIL = s => 'mailto:' + LINKS.email + '?subject=' + encodeURIComponent(s);
@@ -431,6 +443,7 @@ MARCAS_JS = """function renderMarcas(){
   $('#marcas').innerHTML = `<div class="mk-hero"><div class="k">Para marcas y clubes</div><h2>Trabajemos <span>juntos</span></h2><p>Soy de Barcelona y creo contenido sobre fútbol, camisetas matchworn y la vida de coleccionista. También me encanta viajar.</p><div class="mk-live"><i aria-hidden="true"></i>Disponible para colaboraciones</div></div>
   <div class="mk-stats">${st.map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
   <details class="mk-more mk-gear"><summary><span>🎥</span><b>Grabo con iPhone 17 Pro Max, estabilizador Hohem y micro Hollyland</b><small>Más detalles de mi equipo</small></summary><div class="mk-eq" id="mk-eq"></div></details>
+  ${REELS.length ? `<h3 class="mk-t"><small>Instagram</small>Mis mejores vídeos</h3><div class="mk-reels">${REELS.map(v => `<a class="mk-reel" href="https://www.instagram.com/reel/${esc(v.id)}/" target="_blank" rel="noopener"><img src="assets/reels/${esc(v.id)}.jpg" alt="${esc(v.t)}" loading="lazy"><span class="mk-play" aria-hidden="true">▶</span><b>${esc(v.t)}</b></a>`).join('')}</div>` : ''}
   <h3 class="mk-t"><small>Para marcas</small>Qué puedo hacer</h3>
   <div class="mk-list">${row('01','Mira mi contenido','Reels de fútbol, camisetas y estadios en Instagram.',IGU,'dark')}<button type="button" class="mk-row" id="mk-open" aria-expanded="false" aria-controls="mk-form"><span class="n">02</span><span class="tx"><h4>Quiero un vídeo para mi marca</h4><p>Reels patrocinados, contenido UGC, anuncios y menciones.</p></span><span class="go" aria-hidden="true">→</span></button>
   ${row('03','Clubes y eventos','Cobertura de partidos, presentaciones y colaboraciones.',MAIL('Club o evento con FitnessDPR'))}</div>
@@ -713,7 +726,7 @@ def portable_patches(code):
                  "  const isMarcas = S.tab === 'marcas'; $('#marcas').hidden = !isMarcas;\n"
                  "  if (isMarcas) { $('#v-list').hidden = true; $('#reto').hidden = true; $('#mapa').hidden = true; $('#equipo').hidden = true; renderEditBar(); renderMarcas(); return; }\n"
                  "  const isEquipo = S.tab === 'equipo';\n", 'mostrar Marcas')
-    code = put_block(code, 'function renderMarcas(){', MARCAS_JS,
+    code = put_block(code, 'function renderMarcas(){', MARCAS_JS.replace('__REELS__', json.dumps(REELS, ensure_ascii=False)),
                      "addEventListener('hashchange', () => setTab(location.hash.slice(1)));", 'código Marcas')
     code = patch(code, '<section class="equipo" id="equipo" hidden></section>',
                  '<section class="equipo" id="equipo" hidden></section>\n  <section class="marcas" id="marcas" hidden></section>', 'sección Marcas')
