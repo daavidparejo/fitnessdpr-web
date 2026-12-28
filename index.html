@@ -23,7 +23,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "FitnessDPR", "url": "https://fitnessdpr.com/", "inLanguage": "es"}, {"@type": "Person", "name": "FitnessDPR", "alternateName": "@fitnessdpr", "url": "https://fitnessdpr.com/", "sameAs": ["https://www.instagram.com/fitnessdpr/", "https://www.tiktok.com/@fitnessdpr", "https://www.youtube.com/@fitnessdpr"]}]}</script>
 <script data-goatcounter="https://fitnessdpr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="/assets/i18n.js?v=bbdea6ad" defer></script>
+<script src="/assets/i18n.js?v=98e08f12" defer></script>
 <script src="/assets/site.js?v=71491140" defer></script>
 <script>window.claude={use:async()=>null};</script>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
@@ -879,10 +879,10 @@ function renderTienda(){
   const sub = renderTienda.sub || 'cuadro', L = CUADROS.filter(c => c.tipo === sub), shown = renderTienda.shown || 3;
   const row = (n, t, d, h, c) => `<a class="mk-row ${c||''}" href="${h}" target="_blank" rel="noopener"><span class="n">${n}</span><span class="tx"><h4>${t}</h4><p>${d}</p></span><span class="go" aria-hidden="true">→</span></a>`;
   const PRODS = [
-    {id:'cuadro', badge:'Personalizado', t:'Cuadro personalizado', short:'Tu jugador, tu equipo o tu foto', price:'Precio según tamaño', btn:'Personalizar y pedir',
+    {id:'cuadro', badge:'Personalizado', t:'Cuadro personalizado', short:'Tu jugador, tu equipo o tu foto', price:'Desde 15 € · envío aparte', btn:'Personalizar y pedir',
      fotos:['assets/cuadros/antonio.jpg','assets/cuadros/jonathan.jpg','assets/cuadros/bourama.jpg','assets/cuadros/antonio-entrega.jpg'],
      d:'Tu jugador, tu equipo o tu propia foto en un cuadro único y personalizado. Cuéntame cómo lo quieres y te contesto con las opciones y el precio.',
-     specs:[['Tamaños','10x15 cm · 20x25 cm · 20x30 cm · a medida'],['Diseño','Con tu jugador, tu equipo o tu propia foto'],['Personalización','Nombre, dorsal, colores, texto o fecha'],['Fotos','Puedes mandarme hasta 3 fotos con el pedido'],['Cómo funciona','1. Me cuentas qué quieres · 2. Te contesto con opciones y precio · 3. Lo preparo para ti'],['Precio','Según el tamaño: te paso presupuesto sin compromiso']]},
+     specs:[['Precios','10x15 cm: 15 € · 20x25 cm: 20 € · 20x30 cm: 25 € · otra medida: te paso presupuesto'],['Diseño','Con tu jugador, tu equipo o tu propia foto'],['Personalización','Nombre, dorsal, colores, texto o fecha'],['Fotos','Puedes mandarme hasta 3 fotos con el pedido'],['Cómo funciona','1. Me cuentas qué quieres · 2. Te confirmo el diseño · 3. Lo preparo para ti'],['Envío','Aparte, según dónde se envíe']]},
     {id:'taza', badge:'Nuevo', t:'Taza FitnessDPR', short:'Negra con el logo FitnessDPR', price:'20 € · envío aparte', btn:'Pedir taza', contain:true,
      fotos:['assets/cuadros/taza-izq.jpg','assets/cuadros/taza-der.jpg'],
      d:'Taza negra con el logo de FitnessDPR y @fitnessdpr. Para el café de antes del partido o para regalar a un futbolero.',
@@ -901,7 +901,7 @@ function renderTienda(){
   <form class="mk-form" id="tn-form" name="encargo-cuadro" hidden><p hidden><input name="bot-field"></p><button type="button" class="mk-back" id="tn-back">← Volver a la tienda</button><input type="hidden" name="producto" value="Cuadro personalizado"><div class="mk-fk" id="tn-fk">Cuadro personalizado</div><h4 id="tn-ft">Pide tu cuadro personalizado</h4><p class="mk-fi" id="tn-fi">Cuéntame qué cuadro quieres y te contesto yo con las opciones y el precio.</p>
     <div class="mk-f2"><label>Nombre<input name="nombre" required autocomplete="name"></label><label>Email (para contestarte)<input name="email" type="email" required autocomplete="email"></label></div>
     <div id="tn-taza-f" hidden><label>¿Cuántas tazas?<select name="cantidad"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>Más de 5</option></select></label></div>
-    <div id="tn-cuadro-f"><div class="mk-f2"><label>Tipo de cuadro<select name="tipo"><option>Aún no lo sé</option><option>Con camiseta</option><option>Con foto</option><option>Otro</option></select></label><label>Tamaño<select name="tamano"><option>Aún no lo sé</option><option>10x15 cm</option><option>20x25 cm</option><option>20x30 cm</option><option>Otra medida</option></select></label></div>
+    <div id="tn-cuadro-f"><div class="mk-f2"><label>Tipo de cuadro<select name="tipo"><option>Aún no lo sé</option><option>Con camiseta</option><option>Con foto</option><option>Otro</option></select></label><label>Tamaño<select name="tamano"><option>Aún no lo sé</option><option>10x15 cm · 15 €</option><option>20x25 cm · 20 €</option><option>20x30 cm · 25 €</option><option>Otra medida</option></select></label></div>
     <label id="tn-medida" style="display:none">¿Qué medida quieres?<input name="medida" placeholder="Ej.: 30x40 cm"></label>
     <label>Equipo, jugador o tema<input name="tema" required placeholder="Ej.: Pedri, FC Barcelona"></label>
     <label>Fotos para el cuadro<input type="file" name="fotos" id="tn-fotos" accept="image/*" multiple><span class="mk-fsub" id="tn-fotos-n">Opcional · hasta 3 fotos (la tuya, la del jugador, la camiseta…)</span></label></div>
