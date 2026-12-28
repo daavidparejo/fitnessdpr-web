@@ -273,6 +273,8 @@ body.mk-page main > section:not(:has(.mk-form:not([hidden]), #tn-pd:not([hidden]
 .hero .avatar{width:64px!important;height:64px!important}.hero .wordmark{max-width:250px!important}.hero p{font-size:14px!important;max-width:62ch}.hero{padding-bottom:16px!important}
 @media (max-width:600px){.hero .avatar{width:40px!important;height:40px!important;margin:0 9px 0 0!important}.hero .wordmark{max-width:175px!important}.hero p{font-size:12.5px!important;line-height:1.45!important;margin-top:6px!important}.hero .social.ico{width:32px!important;height:32px!important}.hero .social.ico svg{width:16px!important;height:16px!important}.hero{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important;padding-bottom:10px!important}}
 #tienda > #tn-works{display:none}#tn-pd #tn-works{margin-top:28px}
+.mk-gear{margin-top:12px}.mk-gear summary b{font-size:14.5px;line-height:1.3}.mk-gear .mk-eq{margin-top:4px}.mk-gear .eq-h{display:none!important}
+.eq-has-foto{flex-direction:column;align-items:stretch}.eq-foto{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:10px}
 .tn-sent{background:#e5f5d0;border:1px solid #9bd35a;color:#173d00;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px}
 .mk-ok{display:grid;gap:10px;justify-items:start}.mk-ok b{font:800 28px var(--display);text-transform:uppercase;color:var(--accent-text)}.mk-ok p{margin:0}
 body:has(#tienda:not([hidden])) #colab{display:none}
@@ -399,7 +401,7 @@ EQUIPO = [
 EQUIPO_JS = """const EQUIPO = __EQUIPO__;
 function renderEquipo(){
   (arguments[0] || $('#equipo')).innerHTML = `<div class="sec-h eq-h"><h2>Mi equipo</h2><span class="hint">Lo que uso para grabar y editar los vídeos</span></div>
-  <div class="eq-grid">${EQUIPO.map(e => `<div class="eq-card"><div class="eq-ico" aria-hidden="true">${esc(e.icono||'')}</div><div class="eq-txt"><div class="eq-tipo">${esc(e.tipo||'')}</div><h3>${esc(e.nombre)}</h3>${e.uso ? `<p>${esc(e.uso)}</p>` : ''}${/^https:\\/\\//.test(e.link||'') ? `<a class="btn eq-link" href="${esc(e.link)}" target="_blank" rel="noopener sponsored">Ver en tienda</a>` : ''}</div></div>`).join('')}</div>`;
+  <div class="eq-grid">${EQUIPO.map(e => `<div class="eq-card${e.foto ? ' eq-has-foto' : ''}">${e.foto ? `<img class="eq-foto" src="${esc(e.foto)}" alt="${esc(e.nombre)}" loading="lazy">` : `<div class="eq-ico" aria-hidden="true">${esc(e.icono||'')}</div>`}<div class="eq-txt"><div class="eq-tipo">${esc(e.tipo||'')}</div><h3>${esc(e.nombre)}</h3>${e.uso ? `<p>${esc(e.uso)}</p>` : ''}${/^https:\\/\\//.test(e.link||'') ? `<a class="btn eq-link" href="${esc(e.link)}" target="_blank" rel="noopener sponsored">Ver en tienda</a>` : ''}</div></div>`).join('')}</div>`;
 }"""
 
 KINDS_JS = """  const KINDS = [['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['mapa','Mapa'],['reto','Reto 26/27']];
@@ -428,6 +430,7 @@ MARCAS_JS = """function renderMarcas(){
   const vcf = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(['BEGIN:VCARD','VERSION:3.0','FN:FitnessDPR','ORG:FitnessDPR','EMAIL:' + LINKS.email,'URL:https://fitnessdpr.com','X-SOCIALPROFILE;type=instagram:' + IGU,'END:VCARD'].join(String.fromCharCode(13,10)));
   $('#marcas').innerHTML = `<div class="mk-hero"><div class="k">Para marcas y clubes</div><h2>Trabajemos <span>juntos</span></h2><p>Soy de Barcelona y creo contenido sobre fútbol, camisetas matchworn y la vida de coleccionista. También me encanta viajar.</p><div class="mk-live"><i aria-hidden="true"></i>Disponible para colaboraciones</div></div>
   <div class="mk-stats">${st.map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+  <details class="mk-more mk-gear"><summary><span>🎥</span><b>Grabo con iPhone 17 Pro Max, estabilizador Hohem y micro Hollyland</b><small>Más detalles de mi equipo</small></summary><div class="mk-eq" id="mk-eq"></div></details>
   <h3 class="mk-t"><small>Para marcas</small>Qué puedo hacer</h3>
   <div class="mk-list">${row('01','Mira mi contenido','Reels de fútbol, camisetas y estadios en Instagram.',IGU,'dark')}<button type="button" class="mk-row" id="mk-open" aria-expanded="false" aria-controls="mk-form"><span class="n">02</span><span class="tx"><h4>Quiero un vídeo para mi marca</h4><p>Reels patrocinados, contenido UGC, anuncios y menciones.</p></span><span class="go" aria-hidden="true">→</span></button>
   ${row('03','Clubes y eventos','Cobertura de partidos, presentaciones y colaboraciones.',MAIL('Club o evento con FitnessDPR'))}</div>
@@ -440,7 +443,6 @@ MARCAS_JS = """function renderMarcas(){
   <h3 class="mk-t mk-more-t"><small>Más sobre mí</small>Conóceme</h3>
   <details class="mk-more"><summary><span>📱</span><b>Mis redes</b><small>Instagram, TikTok y YouTube</small></summary><div class="mk-soc">${soc('ig',IGU,'1.425 seguidores')}${soc('tt','https://www.tiktok.com/@' + encodeURIComponent(tt),'@' + esc(tt))}${soc('yt','https://www.youtube.com/@' + encodeURIComponent(yt),'@' + esc(yt))}</div></details>
   <details class="mk-more"><summary><span>🎙</span><b>Entrevistas</b><small>${LINKS.entrevistas.length} entrevistas sobre mi colección</small></summary><div class="mk-list">${LINKS.entrevistas.map(([t,h]) => row('🎙', t, 'Entrevista sobre mi colección.', h)).join('')}</div></details>
-  <details class="mk-more"><summary><span>🎥</span><b>Mi equipo</b><small>Lo que uso para grabar y editar</small></summary><div class="mk-eq" id="mk-eq"></div></details>
   <form class="mk-form" id="mk-form" name="marcas" hidden><p hidden><input name="bot-field"></p><button type="button" class="mk-back" id="mk-back">← Volver a Colabora</button><div class="mk-fk">Para marcas y agencias</div><h4>Cuéntame tu proyecto</h4><p class="mk-fi">Rellena esto y te contesto yo con ideas y presupuesto.</p>
     <div class="mk-f2"><label>Nombre<input name="nombre" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
     <label>Marca o web<input name="marca" placeholder="Opcional"></label>
