@@ -23,7 +23,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "FitnessDPR", "url": "https://fitnessdpr.com/", "inLanguage": "es"}, {"@type": "Person", "name": "FitnessDPR", "alternateName": "@fitnessdpr", "url": "https://fitnessdpr.com/", "sameAs": ["https://www.instagram.com/fitnessdpr/", "https://www.tiktok.com/@fitnessdpr", "https://www.youtube.com/@fitnessdpr"]}]}</script>
 <script data-goatcounter="https://fitnessdpr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="/assets/i18n.js?v=e18611af" defer></script>
+<script src="/assets/i18n.js?v=45003613" defer></script>
 <script src="/assets/site.js?v=71491140" defer></script>
 <script>window.claude={use:async()=>null};</script>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
@@ -409,6 +409,11 @@ body.mk-page main > section:not(:has(.mk-form:not([hidden]))){display:none!impor
 .in-kinds{display:flex;flex-wrap:wrap;gap:6px}.in-kinds button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600}.in-kinds button:hover{border-color:var(--accent)}
 .in-all{align-self:flex-start}
 @media (max-width:760px){.in-col{grid-template-columns:1fr}.in-col-img{min-height:0;aspect-ratio:16/10}}
+.tn-merch{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0;background:var(--surface,#fff);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:8px}
+.tn-merch-img{display:grid;grid-template-columns:1fr 1fr;background:#fff}.tn-merch-img img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.tn-merch-tx{padding:20px 22px;display:flex;flex-direction:column;gap:8px;justify-content:center}.tn-merch-tx h4{font:800 26px/1 var(--display);text-transform:uppercase;margin:0}.tn-merch-tx p{margin:0;opacity:.8;line-height:1.5}
+.tn-new{align-self:flex-start;background:var(--accent);color:#111;font:800 12px var(--display);letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+@media (max-width:760px){.tn-merch{grid-template-columns:1fr}}
 .tn-sent{background:#e5f5d0;border:1px solid #9bd35a;color:#173d00;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px}
 .mk-ok{display:grid;gap:10px;justify-items:start}.mk-ok b{font:800 28px var(--display);text-transform:uppercase;color:var(--accent-text)}.mk-ok p{margin:0}
 body:has(#tienda:not([hidden])) #colab{display:none}
@@ -842,6 +847,8 @@ function renderTienda(){
   $('#tienda').innerHTML = `<div class="mk-hero"><div class="k">Tienda</div><h2>Cuadros <span>hechos por mí</span></h2><p>Cada cuadro es único y lo preparo a mano. Si quieres uno a tu gusto, hazme tu encargo.</p></div>
   <h3 class="mk-t"><small>A medida</small>Haz tu encargo</h3>
   <div class="mk-list"><button type="button" class="mk-row dark" id="tn-open"><span class="n">01</span><span class="tx"><h4>Haz tu encargo de cuadro</h4><p>Cuéntame cómo lo quieres y te lo hago.</p></span><span class="go" aria-hidden="true">→</span></button>${row('02','Escríbeme por Instagram','Si lo prefieres, cuéntamelo por mensaje.',LINKS.dm,'lime')}</div>
+  <h3 class="mk-t"><small>Merch</small>Tazas FitnessDPR</h3>
+  <div class="tn-merch"><div class="tn-merch-img"><img src="assets/cuadros/taza-izq.jpg" alt="Taza FitnessDPR" loading="lazy"><img src="assets/cuadros/taza-der.jpg" alt="Taza FitnessDPR, otro lado" loading="lazy"></div><div class="tn-merch-tx"><span class="tn-new">Nuevo</span><h4>Taza FitnessDPR</h4><p>Taza negra con el logo de FitnessDPR y @fitnessdpr. Para el café de antes del partido o para regalar a un futbolero.</p><div class="mk-btns"><a href="${LINKS.dm}" target="_blank" rel="noopener">💬 Pedir por Instagram</a><a href="mailto:${LINKS.email}?subject=${encodeURIComponent('Quiero una taza FitnessDPR')}">✉️ Pedir por email</a></div></div></div>
   <h3 class="mk-t"><small>Galería</small>Mis cuadros</h3>
   <div class="kinds tn-subs">${SUBS.map(([k,l]) => `<button class="kind" data-s="${k}" aria-pressed="${k===sub}">${l}<span>${CUADROS.filter(c => c.tipo===k).length}</span></button>`).join('')}</div>
   <p class="tn-sub-txt">${SUBS.find(x => x[0]===sub)[2]}</p>
