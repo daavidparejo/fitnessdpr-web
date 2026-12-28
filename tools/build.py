@@ -386,7 +386,7 @@ MARCAS_JS = """function renderMarcas(){
   const ig = (S.cfg.instagram||'fitnessdpr').replace(/^@/,''), tt = (S.cfg.tiktok||'fitnessdpr').replace(/^@/,''), yt = (S.cfg.youtube||'fitnessdpr').replace(/^@/,'');
   const IGU = 'https://www.instagram.com/' + encodeURIComponent(ig) + '/';
   const MAIL = s => 'mailto:' + LINKS.email + '?subject=' + encodeURIComponent(s);
-  const st = [['198K','visualizaciones en un solo reel'],['1.392','seguidores en Instagram'],['+100','piezas en la colección'],['15','países visitados']];
+  const st = [['198K','visualizaciones en un solo reel'],['1.425','seguidores en Instagram'],['+100','piezas en la colección'],['15','países visitados']];
   const row = (n, t, d, h, c) => `<a class="mk-row ${c||''}" href="${h}" ${/^http/.test(h) ? 'target="_blank" rel="noopener"' : ''}><span class="n">${n}</span><span class="tx"><h4>${t}</h4><p>${d}</p></span><span class="go" aria-hidden="true">→</span></a>`;
   const SV = {ig:['Instagram','linear-gradient(45deg,#f9a03f,#e1306c 55%,#8a3ab9)','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'],
     tt:['TikTok','#111','<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.4 2.3 1.9 3.9 4.1 4.1v3.2c-1.5 0-2.9-.4-4.1-1.2v6.4a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.3a2.4 2.4 0 1 0 1.5 2.2V3h3.2z"/></svg>'],
@@ -406,7 +406,7 @@ MARCAS_JS = """function renderMarcas(){
   <h3 class="mk-t"><small>Prensa</small>Entrevistas</h3>
   <div class="mk-list">${LINKS.entrevistas.map(([t,h]) => row('🎙', t, 'Entrevista sobre mi colección.', h)).join('')}</div>
   <h3 class="mk-t"><small>Mis redes</small>Sígueme</h3>
-  <div class="mk-soc">${soc('ig',IGU,'1.392 seguidores')}${soc('tt','https://www.tiktok.com/@' + encodeURIComponent(tt),'@' + esc(tt))}${soc('yt','https://www.youtube.com/@' + encodeURIComponent(yt),'@' + esc(yt))}</div>
+  <div class="mk-soc">${soc('ig',IGU,'1.425 seguidores')}${soc('tt','https://www.tiktok.com/@' + encodeURIComponent(tt),'@' + esc(tt))}${soc('yt','https://www.youtube.com/@' + encodeURIComponent(yt),'@' + esc(yt))}</div>
   <div class="mk-eq" id="mk-eq"></div>
   <h3 class="mk-t" id="mk-contacto"><small>Hablemos</small>Sin intermediarios</h3>
   <div class="mk-list">${row('04','Escríbeme por Instagram','Te contesto yo, es la vía más rápida.',LINKS.dm,'lime')}${row('05',esc(LINKS.email),'Para marcas, agencias y colaboraciones.',MAIL('Colaboración con FitnessDPR'),'mail')}</div>
@@ -657,7 +657,7 @@ def portable_patches(code):
                  '<section class="equipo" id="equipo" hidden></section>\n  <section class="marcas" id="marcas" hidden></section>', 'sección Marcas')
     code = re.sub(r"\n    <div class=\"row\"><h4>Entrevistas</h4>\$\{LINKS\.entrevistas\.map\(.*?\)\.join\(''\)\}</div>", '', code)  # entrevistas solo en Colabora
     # pestaña Tienda (cuadros y encargos) y envío directo de formularios
-    code = patch(code, "['marcas','Marcas']];", "['marcas','Marcas'],['tienda','Tienda']];", 'pestaña Tienda')
+    if "['tienda','Tienda']" not in code: code = patch(code, "['marcas','Marcas']];", "['marcas','Marcas'],['tienda','Tienda']];", 'pestaña Tienda')
     if "const isTienda" not in code: code = patch(code, "  const isMarcas = S.tab === 'marcas'; $('#marcas').hidden = !isMarcas;\n",
                  "  const isTienda = S.tab === 'tienda'; $('#tienda').hidden = !isTienda;\n"
                  "  if (isTienda) { $('#marcas').hidden = true; $('#v-list').hidden = true; $('#reto').hidden = true; $('#mapa').hidden = true; $('#equipo').hidden = true; renderEditBar(); renderTienda(); return; }\n"
@@ -669,7 +669,9 @@ def portable_patches(code):
     code = put_block(code, 'function renderTienda(){', TIENDA_JS.replace('__CUADROS__', json.dumps(CUADROS, ensure_ascii=False)),
                      "addEventListener('hashchange', () => setTab(location.hash.slice(1)));", 'código Tienda')
     # web de una sola página (David, 28 dic 2026): presentación, cuadros, colección (resumen) y colabora seguidos; la colección completa aparte
-    code = patch(code, "['tienda','Tienda']];", "['tienda','Tienda'],['inicio','Inicio']];", 'vista Inicio')
+    if "['inicio','Inicio']];" not in code: code = patch(code, "['tienda','Tienda']];", "['tienda','Tienda'],['inicio','Inicio']];", 'vista Inicio')
+    # sin botón "De qué va el reto" en la cabecera (David, 28 dic)
+    code = patch(code, "$('#h-soc').innerHTML = socials() + `<a class=\"social hl\" href=\"${LINKS.reto}\" target=\"_blank\" rel=\"noopener\">▶ De qué va el reto</a>`;", "$('#h-soc').innerHTML = socials();", 'quitar De qué va el reto')
     code = patch(code, "function setTab(t){ if (!TABS.some(x => x[0]===t)) t = 'coleccion';",
                  "function setTab(t){ if (['marcas','tienda','equipo'].includes(t)) { const q = t === 'tienda' ? '#tienda' : '#marcas'; t = 'inicio'; setTimeout(() => { const e = $(q); if (e) window.scrollTo(0, Math.max(0, e.getBoundingClientRect().top + scrollY - 60)); }, 40); } if (!TABS.some(x => x[0]===t)) t = 'coleccion';", 'secciones dentro de Inicio')
     if "const isInicio" not in code: code = patch(code, "  const isTienda = S.tab === 'tienda'; $('#tienda').hidden = !isTienda;\n",
