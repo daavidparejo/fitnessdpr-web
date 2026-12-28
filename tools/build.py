@@ -272,6 +272,7 @@ body.mk-page main > section:not(:has(.mk-form:not([hidden]), #tn-pd:not([hidden]
 @media (max-width:600px){.mk-hero{padding:16px 18px!important}.mk-hero h2{font-size:25px!important}.mk-hero p{font-size:14px}.mk-travel h3{font-size:24px!important}}
 .hero .avatar{width:64px!important;height:64px!important}.hero .wordmark{max-width:250px!important}.hero p{font-size:14px!important;max-width:62ch}.hero{padding-bottom:16px!important}
 @media (max-width:600px){.hero .avatar{width:40px!important;height:40px!important;margin:0 9px 0 0!important}.hero .wordmark{max-width:175px!important}.hero p{font-size:12.5px!important;line-height:1.45!important;margin-top:6px!important}.hero .social.ico{width:32px!important;height:32px!important}.hero .social.ico svg{width:16px!important;height:16px!important}.hero{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important;padding-bottom:10px!important}}
+#tienda > #tn-works{display:none}#tn-pd #tn-works{margin-top:28px}
 .tn-sent{background:#e5f5d0;border:1px solid #9bd35a;color:#173d00;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px}
 .mk-ok{display:grid;gap:10px;justify-items:start}.mk-ok b{font:800 28px var(--display);text-transform:uppercase;color:var(--accent-text)}.mk-ok p{margin:0}
 body:has(#tienda:not([hidden])) #colab{display:none}
@@ -523,10 +524,10 @@ TIENDA_JS = """function renderTienda(){
   <div class="tn-shop">${PRODS.map(card).join('')}</div>
   <div class="tn-pd" id="tn-pd" hidden></div>
   <a class="tn-help" href="${LINKS.dm}" target="_blank" rel="noopener">💬 ¿Tienes dudas o prefieres hablarlo? <b>Escríbeme por Instagram →</b></a>
-  <h3 class="mk-t"><small>Galería</small>Trabajos hechos</h3>
+  <div id="tn-works"><h3 class="mk-t"><small>Galería</small>Trabajos hechos</h3>
   <div class="kinds tn-subs">${SUBS.map(([k,l]) => `<button class="kind" data-s="${k}" aria-pressed="${k===sub}">${l}<span>${CUADROS.filter(c => c.tipo===k).length}</span></button>`).join('')}</div>
   <p class="tn-sub-txt">${SUBS.find(x => x[0]===sub)[2]}</p>
-  ${L.length ? `<div class="tn-grid"><div class="tn-gal">${L.slice(0, shown).map((c,i) => `<figure data-i="${i}"><img src="${esc(c.foto)}" alt="${esc(c.titulo || 'Cuadro de FitnessDPR')}" loading="lazy">${c.titulo ? `<figcaption>${esc(c.titulo)}</figcaption>` : ''}</figure>`).join('')}</div>${L.length > shown ? `<button type="button" class="tn-more">Ver más ${sub === 'jugador' ? 'fotos' : 'cuadros'} (${L.length - shown}) ↓</button>` : ''}</div>` : `<div class="tn-soon">💬 Muy pronto, capturas de lo que dicen los jugadores y clientes.</div>`}
+  ${L.length ? `<div class="tn-grid"><div class="tn-gal">${L.slice(0, shown).map((c,i) => `<figure data-i="${i}"><img src="${esc(c.foto)}" alt="${esc(c.titulo || 'Cuadro de FitnessDPR')}" loading="lazy">${c.titulo ? `<figcaption>${esc(c.titulo)}</figcaption>` : ''}</figure>`).join('')}</div>${L.length > shown ? `<button type="button" class="tn-more">Ver más ${sub === 'jugador' ? 'fotos' : 'cuadros'} (${L.length - shown}) ↓</button>` : ''}</div>` : `<div class="tn-soon">💬 Muy pronto, capturas de lo que dicen los jugadores y clientes.</div>`}</div>
   <form class="mk-form" id="tn-form" name="encargo-cuadro" hidden><p hidden><input name="bot-field"></p><button type="button" class="mk-back" id="tn-back">← Volver a la tienda</button><input type="hidden" name="producto" value="Cuadro personalizado"><div class="mk-fk" id="tn-fk">Cuadro personalizado</div><h4 id="tn-ft">Pide tu cuadro personalizado</h4><p class="mk-fi" id="tn-fi">Cuéntame qué cuadro quieres y te contesto yo con las opciones y el precio.</p>
     <div class="mk-f2"><label>Nombre<input name="nombre" required autocomplete="name"></label><label>Email (para contestarte)<input name="email" type="email" required autocomplete="email"></label></div>
     <div id="tn-taza-f" hidden><label>¿Cuántas tazas?<select name="cantidad"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>Más de 5</option></select></label></div>
@@ -536,8 +537,8 @@ TIENDA_JS = """function renderTienda(){
     <label>Fotos para el cuadro<input type="file" name="fotos" id="tn-fotos" accept="image/*" multiple><span class="mk-fsub" id="tn-fotos-n">Opcional · hasta 3 fotos (la tuya, la del jugador, la camiseta…)</span></label></div>
     <label>¿Cómo lo quieres?<textarea name="msg" rows="4" required placeholder="Colores, texto, para quién es, fecha…"></textarea></label>
     <button type="submit" class="mk-send" id="tn-sendb">Enviar pedido →</button><p class="mk-fnote">${FORM_NOTE()}</p></form>`;
-  $('#tienda').querySelectorAll('.tn-subs button').forEach(b => b.onclick = () => { renderTienda.sub = b.dataset.s; renderTienda.shown = 3; renderTienda(); });
-  if ($('#tienda .tn-more')) $('#tienda .tn-more').onclick = () => { const y = scrollY; renderTienda.shown = shown + 6; renderTienda(); window.scrollTo(0, y); };
+  $('#tienda').querySelectorAll('.tn-subs button').forEach(b => b.onclick = () => { renderTienda.sub = b.dataset.s; renderTienda.shown = 3; const y = scrollY; renderTienda(); renderTienda.view('pd', 'cuadro', 1); window.scrollTo(0, y); });
+  if ($('#tienda .tn-more')) $('#tienda .tn-more').onclick = () => { const y = scrollY; renderTienda.shown = shown + 6; renderTienda(); renderTienda.view('pd', 'cuadro', 1); window.scrollTo(0, y); };
   $('#tienda').querySelectorAll('.tn-gal figure').forEach(f => f.onclick = () => { const c = L[+f.dataset.i]; const d = document.createElement('div'); d.className = 'tn-lb'; d.innerHTML = `<img src="${esc(c.foto)}" alt="${esc(c.titulo || '')}"><p>${esc(c.titulo || '')}</p>`; d.onclick = () => d.remove(); document.body.appendChild(d); });
   const fm = $('#tn-form');
   const shrink = f => new Promise(res => { const u = URL.createObjectURL(f), im = new Image(); im.onload = () => { const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => res(b ? new File([b], (f.name || 'foto').replace(/\\.[^.]*$/, '') + '.jpg', {type: 'image/jpeg'}) : f), 'image/jpeg', 0.82); }; im.onerror = () => { URL.revokeObjectURL(u); res(f); }; im.src = u; });
@@ -559,9 +560,10 @@ TIENDA_JS = """function renderTienda(){
     pd.querySelectorAll('.tn-pd-th button').forEach(b => b.onclick = () => { $('#tn-pd-img').src = b.dataset.f; pd.querySelectorAll('.tn-pd-th button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
     $('#tn-pd-back').onclick = () => history.state && history.state.tn ? history.back() : view('none');
     $('#tn-pd-buy').onclick = () => { history.pushState({tn:'form', p:P.id}, ''); view('form', P.id); }; };
-  const view = (mode, id) => { const on = mode !== 'none'; document.body.classList.toggle('mk-page', on);
+  const view = (mode, id, keep) => { const on = mode !== 'none'; document.body.classList.toggle('mk-page', on);
     if (mode === 'pd') showPd(id); pd.hidden = mode !== 'pd'; if (mode === 'form') setProd(id); fm.hidden = mode !== 'form';
-    window.scrollTo(0, Math.max(0, $('#tienda').getBoundingClientRect().top + scrollY - 70)); };
+    if (mode === 'pd' && (id || 'cuadro') === 'cuadro') pd.appendChild($('#tn-works')); else $('#tienda').insertBefore($('#tn-works'), fm);
+    if (!keep) window.scrollTo(0, Math.max(0, $('#tienda').getBoundingClientRect().top + scrollY - 70)); };
   renderTienda.view = view;
   const setProd = p => { const t = p === 'taza'; fm.producto.value = t ? 'Taza FitnessDPR' : 'Cuadro personalizado'; $('#tn-fk').textContent = t ? 'Merch FitnessDPR' : 'Cuadro personalizado'; $('#tn-ft').textContent = t ? 'Pide tu taza FitnessDPR' : 'Pide tu cuadro personalizado';
     $('#tn-fi').textContent = t ? 'Dime cuántas quieres y te contesto yo con el precio y el envío.' : 'Cuéntame qué cuadro quieres y te contesto yo con las opciones y el precio.';
