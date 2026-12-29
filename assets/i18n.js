@@ -9,6 +9,7 @@ try { lang = localStorage.getItem(KEY) || ''; } catch (e) {}
 if (lang !== 'en') lang = 'es'; // siempre en español salvo que se elija inglés
 
 const D = {
+  'Cromos': 'Stickers', 'Mis cromos': 'My stickers', '¿Tienes alguno?': 'Got any?', 'Escríbeme por Instagram y lo hablamos.': 'Message me on Instagram and we’ll talk.', 'Me falta el álbum': 'I’m missing the album',
   'Hablemos': 'Let’s talk', 'Para marcas y clubes': 'For brands and clubs', 'Escríbeme al correo': 'Email me', ' · se abre tu correo en un clic': ' · opens your email in one click', 'Cuéntame tu proyecto': 'Tell me about your project', 'Reels patrocinados, UGC, anuncios, clubes o eventos: rellena el formulario y te contesto.': 'Sponsored reels, UGC, ads, clubs or events: fill in the form and I’ll reply.', 'Ver todo mi contenido en Instagram →': 'See all my content on Instagram →',
   'Prensa': 'Press', 'Me han entrevistado': 'Interviews',
   'Cuadros personalizados desde 15 € y taza FitnessDPR': 'Custom frames from €15 and the FitnessDPR mug', 'Tienda FitnessDPR': 'FitnessDPR Shop',

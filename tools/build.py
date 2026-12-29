@@ -291,6 +291,9 @@ section > .mk-hero:first-child{margin-top:4px!important}
 #tienda:not([hidden]){background:#e9f2da;box-shadow:0 0 0 100vmax #e9f2da;clip-path:inset(0 -100vmax);padding-top:22px!important;padding-bottom:24px!important;margin-top:22px!important}
 body.mk-page #tienda{background:none;box-shadow:none;border-top:0;padding-top:4px!important;margin-top:0!important}
 #col-teaser{margin-top:16px!important}
+@media (max-width:600px){#kinds{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}#kinds::-webkit-scrollbar{display:none}#kinds .kind{flex:none!important}}
+.cr-int{font-size:14.5px;color:var(--muted);margin:4px 0 12px;max-width:62ch}.cr-dm{margin-bottom:14px}
+.cr-items{padding:0 16px 14px}.cr-items p{margin:0 0 8px;font-size:13.5px;line-height:1.5}.cr-items b{font-weight:700}
 .tn-sent{background:#e5f5d0;border:1px solid #9bd35a;color:#173d00;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px}
 .mk-ok{display:grid;gap:10px;justify-items:start}.mk-ok b{font:800 28px var(--display);text-transform:uppercase;color:var(--accent-text)}.mk-ok p{margin:0}
 body:has(#tienda:not([hidden])) #colab{display:none}
@@ -414,6 +417,300 @@ EQUIPO = [
     {"icono": "🎧", "nombre": "Mi rincón de grabación", "tipo": "Espacio para podcast y entrevistas", "uso": "Un sitio preparado para grabar podcasts, entrevistas y charlas con invitados"},
 ]
 
+# cromos Adrenalyn que le faltan a David (29 dic 2026, de su lista CROMOS.pages): t = álbum, f = cuántos faltan, l = [grupo, cromos]
+CROMOS = [
+ {
+  "t": "Adrenalyn LaLiga 2009/2010",
+  "f": "28",
+  "l": [
+   [
+    "Barça",
+    "Abidal 62, Ibrahimovic 71"
+   ],
+   [
+    "Villareal",
+    "Cazorla 319"
+   ],
+   [
+    "Idolos",
+    "Valdes 384, Puyol 385, Lopo 386, Casquero 389, Raul 390, Higuain 391, Jesus Gamez 392, Nekounam 394, Palop 396, Canella 397, Albelda 399, Alvaro Rubio 401, Gonzalo 403, Ponzio 405 (medio)"
+   ],
+   [
+    "Supercrack",
+    "Iniesta 410, Xavi 411"
+   ],
+   [
+    "Balon de oro",
+    "Cristiano 422"
+   ],
+   [
+    "Nuevo Idolo",
+    "Banega 466"
+   ],
+   [
+    "Edición Especial",
+    "Pique, Capdevila, Kanoute, Ibrahimovic, Xabi Alonso, Ramos"
+   ],
+   [
+    "Edición Especial Firma",
+    "Iniesta"
+   ]
+  ]
+ },
+ {
+  "t": "Adrenalyn LaLiga 2010/2011",
+  "f": "12",
+  "l": [
+   [
+    "Sporting",
+    "Ivan Hernandez 292."
+   ],
+   [
+    "Villareal",
+    "Matilla 334"
+   ],
+   [
+    "Supercrack",
+    "Luis Fabiano 422, Mata 423"
+   ],
+   [
+    "Nuevo Supercrack",
+    "Rossi 489"
+   ],
+   [
+    "Edición Especial",
+    "Busquets, Villa, Navas, Di Maria"
+   ],
+   [
+    "Edición Especial Firma",
+    "Forlan, Fernando Llorente, Nilmar"
+   ]
+  ]
+ },
+ {
+  "t": "Adrenalyn LaLiga 2011/2012",
+  "f": "16",
+  "l": [
+   [
+    "",
+    "433, 500, 506, 507, 509, 511, 518, 526"
+   ],
+   [
+    "Edición Limitada",
+    "Valdes, Coentrao, Rami, Diego, Alexis, Pedro Rodriguez, Marcelo"
+   ],
+   [
+    "Edición Especial Firma",
+    "Xavi"
+   ]
+  ]
+ },
+ {
+  "t": "Adrenalyn LaLiga 2012/2013",
+  "f": "album",
+  "l": []
+ },
+ {
+  "t": "Adrenalyn LaLiga 2013/2014",
+  "f": "100",
+  "l": [
+   [
+    "",
+    "7B, 36B, 67B, 69B, 78B, 126B, 144B, 146B, 176B, 193B, 195B, 205, 212B, 213B, 232B, 234B, 251B, 283B, 286B, 290B, 316B, 317B, 358B, 373, 427, 444, 447, 453, 454, 456, 459, 460, 461, 462, 463, 464, 466, 467, 468, 469, 470, 472, 474, 475, 476, 477, 478, 479, 480, 481, 483, 484, 485, 486, 489, 490, 491, 492, 493, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528"
+   ],
+   [
+    "Edición limitada",
+    "Banega, Benzema, Iñigo, Modrić, Ramos"
+   ],
+   [
+    "Promo",
+    "Atlético, Barça, Madrid"
+   ]
+  ]
+ },
+ {
+  "t": "Adrenalyn LaLiga 2014/2015",
+  "f": "36",
+  "l": [
+   [
+    "",
+    "33, 235, 244, 255C, 399, 410C, 442, 448, 449, 454, 456, 458, 459, 463, 464, 465, 466, 467, 496, 521, 525"
+   ],
+   [
+    "Edición limitada",
+    "Bacca, Bale, Pique, Hervias, Juanpi, Juanfran, Leo Baptistao, Mandzukic, Ter Stegen-Bravo, Robert, Varane, Busquets, Sergio Marcos, Kross-Modric"
+   ],
+   [
+    "Premio Premium",
+    "Premio C"
+   ]
+  ]
+ },
+ {
+  "t": "Adrenalyn LaLiga 2015/2016",
+  "f": "30",
+  "l": [
+   [
+    "",
+    "49B, 54, 173, 217, 219, 437, 440, 442, 443, 454, 455, 457, 518, 519"
+   ],
+   [
+    "Edición limitada",
+    "Alves, Fornals, Gayá, Goitom, Isco, Jackson, James, Laporte, Lekue, Modric, Oyarzabal, Ramos, Vitolo"
+   ],
+   [
+    "Premio Premium",
+    "Premio A, Premio B, Premio C"
+   ]
+  ]
+ },
+ {
+  "t": "Adrenalyn LaLiga 2016/2017",
+  "f": "24",
+  "l": [
+   [
+    "",
+    "9, 63, 227, 231, 446, 450, 457, 466, 467, 468, 469, 470"
+   ],
+   [
+    "Edición limitada",
+    "Laporte, Arda Turan/Raphinha, Bruno, Carvajal, Parejo, Alba, Iñigo Martínez, Boateng, Busquets, Nasri, Kroos"
+   ],
+   [
+    "Premio Premium",
+    "Premio A"
+   ]
+  ]
+ },
+ {
+  "t": "Adrenalyn LaLiga 2017/2018",
+  "f": "18",
+  "l": [
+   [
+    "",
+    "460, 463, 465, 467"
+   ],
+   [
+    "Premio premium",
+    "Victor, Varane, Sergi Roberto"
+   ],
+   [
+    "Ediciones limitadas",
+    "Bakambu, Godin, Banega, Bale, Iago, Iñigo, Iñigo, Rakitic, Joaquin, Ramos, Simone"
+   ]
+  ]
+ },
+ {
+  "t": "Adrenalyn LaLiga 2018/2019",
+  "f": "17",
+  "l": [
+   [
+    "",
+    "463, 475B, 483B, 484B, 486B, 515, 520, 521, 522, 523, 524"
+   ],
+   [
+    "Edición limitada",
+    "David Lopez, Koke, Varane"
+   ],
+   [
+    "Edición limitada firmada",
+    "Alba, Koke, Marcelo"
+   ]
+  ]
+ },
+ {
+  "t": "Adrenalyn LaLiga 2019/2020",
+  "f": "16",
+  "l": [
+   [
+    "",
+    "276B, 458, 470, 509, 516, 517"
+   ],
+   [
+    "Edición limitada",
+    "Isco, Iñigo Martínez, Morales, Messi, Monreal, William C"
+   ],
+   [
+    "Edición limitada firmada",
+    "Rodrigo, Varane, Saul"
+   ],
+   [
+    "Premio Premium",
+    "Premio B"
+   ]
+  ]
+ },
+ {
+  "t": "Adrenalyn LaLiga 2020/2021",
+  "f": "104",
+  "l": [
+   [
+    "",
+    "5, 20, 23, 31, 31b, 41b, 43, 45, 46, 49, 51, 54b, 59b, 60, 61, 61b, 66b, 70, 72, 75, 79, 80, 89, 94, 111, 136b, 141, 177, 202, 222, 224, 239b, 240, 244, 245, 248b, 249, 250, 251, 286b, 291, 294, 301b, 309, 318b, 322, 323, 329, 329b, 341, 354, 356b, 408, 410, 412, 416, 420, 422, 424, 429, 430, 431, 435, 448, 449, 450, 458, 459, 461, 464, 466, 467, 468, 469, 472, 478, 497, 498, 500, 502, 503, 504, 505, 507, 509, 510, 511, 512, 513"
+   ],
+   [
+    "",
+    "Card Online"
+   ],
+   [
+    "Edición Limitada",
+    "Griezmann, Diego Carlos, Parejo, Jordi Alba, Gayá, Ter Stegen"
+   ],
+   [
+    "Edición LimitadaSuper Héroes",
+    "Fuoriclase"
+   ],
+   [
+    "Edición Limitada Premium Oro",
+    "Gerard Moreno, Saúl, Ramos"
+   ],
+   [
+    "Edición Limitada Platinum 2021",
+    "Joaquin"
+   ],
+   [
+    "Edición Limitada Rookie",
+    "Milla, Pedri, Guti"
+   ],
+   [
+    "Edición limitada firmada",
+    "Griezmann, Parejo, Odegaard, Ter Stegen"
+   ]
+  ]
+ },
+ {
+  "t": "Adrenalyn LaLiga 2021/2022",
+  "f": "11",
+  "l": [
+   [
+    "Momentum",
+    "Unai Simón, Modric"
+   ],
+   [
+    "Edición limitada",
+    "Coquelin, Calero, Herrera, Marcelo, Kang in Lee"
+   ],
+   [
+    "Edición limitada firmada",
+    "Joao Félix, Courtois, Pau Torres"
+   ],
+   [
+    "Premio Premium",
+    "Premio B"
+   ]
+  ]
+ }
+]
+
+CROMOS_JS = """function renderCromos(){
+  const CROMOS = __CROMOS__;
+  const n = CROMOS.reduce((a, x) => a + (+x.f || 0), 0);
+  $('#cromos').innerHTML = `<div class="sec-h"><h2>Mis cromos</h2><span class="hint">Adrenalyn LaLiga · ${CROMOS.length} álbumes</span></div>
+  <p class="cr-int">Colecciono los cromos de Adrenalyn de LaLiga desde 2009. Estos son los que me faltan (${n} en total). Si tienes alguno para cambiar o vender, escríbeme.</p>
+  <a class="mk-row lime cr-dm" href="${LINKS.dm}" target="_blank" rel="noopener"><span class="n">💬</span><span class="tx"><h4>¿Tienes alguno?</h4><p>Escríbeme por Instagram y lo hablamos.</p></span><span class="go" aria-hidden="true">→</span></a>
+  <div class="cr-list">${CROMOS.map((a, i) => `<details class="mk-more cr-al"${i === 0 ? ' open' : ''}><summary><span>🃏</span><b>${esc(a.t)}</b><small>${/^\\d+$/.test(a.f) ? 'Me faltan ' + a.f : 'Me falta el álbum'}</small></summary>${a.l.length ? `<div class="cr-items">${a.l.map(([k, v]) => `<p>${k ? `<b>${esc(k)}:</b> ` : ''}${esc(v)}</p>`).join('')}</div>` : ''}</details>`).join('')}</div>`;
+}"""
+
 # vídeos destacados en Colabora (David, 28 dic 2026): id del reel, título y portada en assets/reels/<id>.jpg
 REELS = [
     {"id": "DbqpipgqDMA", "t": "Empieza el reto: 98 equipos en 1 temporada"},
@@ -426,12 +723,12 @@ function renderEquipo(){
   <div class="eq-grid">${EQUIPO.map(e => `<div class="eq-card${e.foto ? ' eq-has-foto' : ''}">${e.foto ? `<img class="eq-foto" src="${esc(e.foto)}" alt="${esc(e.nombre)}" loading="lazy">` : `<div class="eq-ico" aria-hidden="true">${esc(e.icono||'')}</div>`}<div class="eq-txt"><div class="eq-tipo">${esc(e.tipo||'')}</div><h3>${esc(e.nombre)}</h3>${e.uso ? `<p>${esc(e.uso)}</p>` : ''}${/^https:\\/\\//.test(e.link||'') ? `<a class="btn eq-link" href="${esc(e.link)}" target="_blank" rel="noopener sponsored">Ver en tienda</a>` : ''}</div></div>`).join('')}</div>`;
 }"""
 
-KINDS_JS = """  const KINDS = [['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['mapa','Mapa'],['reto','Reto 26/27']];
+KINDS_JS = """  const KINDS = [['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['cromos','Cromos'],['mapa','Mapa'],['reto','Reto 26/27']];
   const inCol = KINDS.some(x => x[0]===S.tab);
   $('#tabs').innerHTML = (S.tab === 'inicio' ? [['#marcas','__COLAB_TAB__'],['#tienda','Tienda'],['#col-teaser','Colección'],['#mk-contacto','Contacto']] : [['inicio','← Inicio'],['coleccion','Colección']]).map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k==='coleccion' && inCol}">${l}</button>`).join('');
   $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => { const t = b.dataset.t; if (t[0] !== '#') { setTab(t); return window.scrollTo(0, 0); } const e = $(t); if (e) window.scrollTo(0, Math.max(0, e.getBoundingClientRect().top + scrollY - 60)); });
   $('#kinds').hidden = !inCol;
-  $('#kinds').innerHTML = KINDS.map(([k,l]) => `<button class="kind" data-t="${k}" aria-pressed="${k===S.tab}">${l}${k!=='mapa' && k!=='reto' ? `<span>${V.filter(p => inTab(p,k)).length}</span>` : ''}</button>`).join('');
+  $('#kinds').innerHTML = KINDS.map(([k,l]) => `<button class="kind" data-t="${k}" aria-pressed="${k===S.tab}">${l}${k!=='mapa' && k!=='reto' && k!=='cromos' ? `<span>${V.filter(p => inTab(p,k)).length}</span>` : ''}</button>`).join('');
   $('#kinds').querySelectorAll('button').forEach(b => b.onclick = () => setTab(b.dataset.t));
 """
 
@@ -610,7 +907,7 @@ INICIO_JS = """function renderInicio(){
   $('#col-teaser').innerHTML = `<h3 class="mk-t in-sec"><small>Colección</small>Mi colección matchworn</h3>
   <div class="in-col"><div class="in-col-img"><img src="assets/inicio/coleccion.jpg" alt="Camiseta de la colección de FitnessDPR" loading="lazy"></div><div class="in-col-tx"><p>Camisetas, botas y guantes usados en partido por los propios jugadores, y bufandas de muchos equipos. Todo desde noviembre de 2025.</p>
   <div class="in-nums"><div><b>${C.length}</b><span>piezas matchworn</span></div><div><b>${n('bufandas')}</b><span>bufandas</span></div><div><b>${n('compradas')}</b><span>de tienda</span></div></div>
-  <div class="in-kinds">${[['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['mapa','Mapa'],['reto','Reto 26/27']].map(([k,l]) => `<button type="button" data-t="${k}">${l}</button>`).join('')}</div>
+  <div class="in-kinds">${[['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['cromos','Cromos'],['mapa','Mapa'],['reto','Reto 26/27']].map(([k,l]) => `<button type="button" data-t="${k}">${l}</button>`).join('')}</div>
   <button type="button" class="mk-send in-all" data-t="coleccion">Ver toda la colección →</button></div></div>`;
   const ct = $('#contacto'); ct.innerHTML = ''; ct.hidden = true; const h = null;
   if (h) { const out = []; for (let e = h; e && e.id !== 'mk-form'; e = e.nextElementSibling) out.push(e); out.forEach(e => ct.appendChild(e)); }
@@ -762,6 +1059,17 @@ def portable_patches(code):
                  '<section class="marcas tienda" id="tienda" hidden></section>\n  <section class="marcas inicio" id="inicio" hidden></section>\n  <section class="marcas col-teaser" id="col-teaser" hidden></section>', 'secciones Inicio')
     code = patch(code, "  const isInicio = S.tab === 'inicio'; $('#inicio').hidden = !isInicio; $('#col-teaser').hidden = !isInicio;\n",
                  "  const isInicio = S.tab === 'inicio'; $('#inicio').hidden = !isInicio; $('#col-teaser').hidden = !isInicio; $('#contacto').hidden = !isInicio;\n", 'contacto en Inicio')
+    # Cromos (29 dic 2026): quinto botón de Colección con los cromos que le faltan a David
+    m = re.search(r"const TABS = \[.*?\];", code)
+    if m and "['cromos','Cromos']" not in m[0]: code = code[:m.end() - 2] + ",['cromos','Cromos']];" + code[m.end():]
+    code = patch(code, "  const isReto = S.tab === 'reto', isMapa = S.tab === 'mapa';\n",
+                 "  const isReto = S.tab === 'reto', isMapa = S.tab === 'mapa';\n"
+                 "  $('#cromos').hidden = S.tab !== 'cromos';\n"
+                 "  if (S.tab === 'cromos') { ['#v-list','#reto','#mapa','#equipo','#tienda','#marcas','#inicio','#col-teaser','#contacto'].forEach(q => { const e = $(q); if (e) e.hidden = true; }); renderEditBar(); renderCromos(); return; }\n", 'mostrar Cromos')
+    code = put_block(code, 'function renderCromos(){', CROMOS_JS.replace('__CROMOS__', json.dumps(CROMOS, ensure_ascii=False)),
+                     "addEventListener('hashchange', () => setTab(location.hash.slice(1)));", 'código Cromos')
+    code = patch(code, '<section class="mapa" id="mapa" hidden></section>',
+                 '<section class="mapa" id="mapa" hidden></section>\n  <section class="cromos" id="cromos" hidden></section>', 'sección Cromos')
     code = patch(code, '<section class="marcas col-teaser" id="col-teaser" hidden></section>',
                  '<section class="marcas col-teaser" id="col-teaser" hidden></section>\n  <section class="marcas contacto" id="contacto" hidden></section>', 'sección Contacto')
     code = put_block(code, 'function renderInicio(){', INICIO_JS, "addEventListener('hashchange', () => setTab(location.hash.slice(1)));", 'código Inicio')
