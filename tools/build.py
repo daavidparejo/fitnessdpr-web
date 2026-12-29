@@ -699,6 +699,182 @@ CROMOS = [
     "Premio B"
    ]
   ]
+ },
+ {
+  "t": "Adrenalyn LaLiga 2022/2023",
+  "f": "24",
+  "l": [
+   [
+    "",
+    "469, 510"
+   ],
+   [
+    "Ediciones limitadas",
+    "Alvaro Rodriguez, De Jong, David Silva, Fran Perez, Gavi, Hongla, Marcos Llorente, Terrats"
+   ],
+   [
+    "Edición limitada firmada",
+    "Griezeman"
+   ],
+   [
+    "Momentum",
+    "Nico Williams, Lewandowski, Iago, Joselu, Vinicius"
+   ],
+   [
+    "Mitos Balon de oro",
+    "Benzema, Lewandowski"
+   ],
+   [
+    "",
+    "Miticos invencible"
+   ],
+   [
+    "Autografo original",
+    "Gavi, Busquets, Silva"
+   ],
+   [
+    "Premio Premium",
+    "Premio B, Premio C"
+   ]
+  ]
+ },
+ {
+  "t": "Adrenalyn LaLiga 2023/2024",
+  "f": "70",
+  "l": [
+   [
+    "",
+    "82B, 88B, 263B, 323, 347B, 417, 426, 458, 463, 464, 465, 466, 467, 468, 469, 483, 485, 490, 492, 496, 502, 503, 504, 506, 508, 509, 510, 511"
+   ],
+   [
+    "Ediciones limitadas",
+    "Bakambu, Budimir, Viera, Kounde, Lamine, Modric, Nico Williams, Oyarzabal, Tchouameni, Traore, Unai Gomez, Geremy, Savinho"
+   ],
+   [
+    "Edición limitada firmada",
+    "Lamine, Muriqi, Saul, Tchouameni"
+   ],
+   [
+    "Autografo original",
+    "Todos"
+   ],
+   [
+    "Platinum",
+    "Lamine"
+   ],
+   [
+    "Premium Oro",
+    "Card online 1000000 toques, Gavi, Iago, Pedri"
+   ],
+   [
+    "Revelacion Oro",
+    "Balde"
+   ],
+   [
+    "Momentum",
+    "Griezeman, Marc Guiu, Bryan Zaragoza, Bellingham, Remiro, Rodrygo"
+   ],
+   [
+    "Momentum Oro",
+    "Girona"
+   ],
+   [
+    "Memory Balon de Oro",
+    "Messi, Joaquin, Ronaldo"
+   ],
+   [
+    "Miticos invencible",
+    "Madrid"
+   ],
+   [
+    "Premio Premium",
+    "Premio A, Premio B, Premio C"
+   ],
+   [
+    "Card Unica",
+    "15 aniversario"
+   ],
+   [
+    "Balon de oro edición limitada",
+    "Lamine"
+   ],
+   [
+    "Energy edición limitada",
+    "Brahim, Bailly"
+   ]
+  ]
+ },
+ {
+  "t": "Adrenalyn LaLiga 2024/2025",
+  "f": "21",
+  "l": [
+   [
+    "",
+    "380"
+   ],
+   [
+    "Miticos invencible",
+    "Madrid"
+   ],
+   [
+    "Momentum",
+    "Gazzaniga, Lewandowski, Momentum online"
+   ],
+   [
+    "Panini extra gold",
+    "Lamine"
+   ],
+   [
+    "Ediciones limitadas",
+    "Pepe, Budimir, Raba, Herrando, Zakharyan, Diakhaby, Gerard Martin, Carreira, Olasagasti, Kambwala, Arthur"
+   ],
+   [
+    "Edición limitada firmada",
+    "Mamardashvili"
+   ],
+   [
+    "Premio Premium",
+    "Premio A, Premio C"
+   ]
+  ]
+ },
+ {
+  "t": "Adrenalyn LaLiga 2025/2026",
+  "f": "32",
+  "l": [
+   [
+    "",
+    "89, 201, 468, 469, 470, 472, 473, 474, 476, 478B, 509, 512, 513, 514, 516, 517, 520, 522"
+   ],
+   [
+    "Edición Limitada",
+    "Cubarsi, Ounahi"
+   ],
+   [
+    "Momentum",
+    "Iago Aspas, Etta Eyong, Momentum Online, maximomentum"
+   ],
+   [
+    "Premio Premium",
+    "Premio B"
+   ],
+   [
+    "Miticos Invencibles",
+    "Oro puro, Atleti Atleti"
+   ],
+   [
+    "Panini extra gold",
+    "Lamine Yamal, Mbappe"
+   ],
+   [
+    "Nuevo Momentum",
+    "Joan Garcia, Gonzalo"
+   ],
+   [
+    "Autografo original",
+    "Todos"
+   ]
+  ]
  }
 ]
 
