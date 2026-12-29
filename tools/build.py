@@ -1057,7 +1057,7 @@ def portable_patches(code):
     code = put_block(code, 'function renderTienda(){', TIENDA_JS.replace('__CUADROS__', json.dumps(CUADROS, ensure_ascii=False)),
                      "addEventListener('hashchange', () => setTab(location.hash.slice(1)));", 'código Tienda')
     # web de una sola página (David, 28 dic 2026): presentación, cuadros, colección (resumen) y colabora seguidos; la colección completa aparte
-    if "['inicio','Inicio']];" not in code: code = patch(code, "['tienda','Tienda']];", "['tienda','Tienda'],['inicio','Inicio']];", 'vista Inicio')
+    if "['tienda','Tienda'],['inicio','Inicio']" not in code: code = patch(code, "['tienda','Tienda']];", "['tienda','Tienda'],['inicio','Inicio']];", 'vista Inicio')
     # sin botón "De qué va el reto" en la cabecera (David, 28 dic)
     code = patch(code, "$('#h-soc').innerHTML = socials() + `<a class=\"social hl\" href=\"${LINKS.reto}\" target=\"_blank\" rel=\"noopener\">▶ De qué va el reto</a>`;", "$('#h-soc').innerHTML = socials();", 'quitar De qué va el reto')
     code = patch(code, "function setTab(t){ if (!TABS.some(x => x[0]===t)) t = 'coleccion';",
