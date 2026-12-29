@@ -238,7 +238,7 @@ body.mk-page main > section:not(:has(.mk-form:not([hidden]), #tn-pd:not([hidden]
 #inicio,#tienda,#col-teaser,#marcas,#contacto{scroll-margin-top:60px}#contacto{margin-top:28px}#tienda .mk-hero:first-child{margin-top:28px}#col-teaser{margin-top:28px}
 .in-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:0;background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .in-col-img{position:relative;min-height:240px;background:#ddd}.in-col-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}.in-col-tx{padding:20px 22px;display:flex;flex-direction:column;gap:14px}.in-col-tx p{margin:0;opacity:.8;line-height:1.5}
-.in-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media (max-width:600px){.in-nums{grid-template-columns:repeat(2,1fr)}}.in-nums div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.in-nums b{display:block;font:800 28px/1 var(--display);color:var(--accent-text)}.in-nums span{font-size:12.5px;opacity:.75}
+.in-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.in-nums div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.in-nums b{display:block;font:800 28px/1 var(--display);color:var(--accent-text)}.in-nums span{font-size:12.5px;opacity:.75}
 .in-kinds{display:flex;flex-wrap:wrap;gap:6px}.in-kinds button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600}.in-kinds button:hover{border-color:var(--accent)}
 .in-all{align-self:flex-start}
 @media (max-width:760px){.in-col{grid-template-columns:1fr}.in-col-img{min-height:0;aspect-ratio:16/10}}
@@ -1105,7 +1105,7 @@ INICIO_JS = """function renderInicio(){
   $('#inicio').innerHTML = ''; $('#inicio').hidden = true;
   $('#col-teaser').innerHTML = `<h3 class="mk-t in-sec"><small>Colección</small>Mi colección: matchworn y cromos</h3>
   <div class="in-col"><div class="in-col-img"><img src="assets/inicio/coleccion.jpg" alt="Camiseta de la colección de FitnessDPR" loading="lazy"></div><div class="in-col-tx"><p>Camisetas, botas y guantes usados en partido por los propios jugadores, y bufandas de muchos equipos. También colecciono cromos de fútbol: álbumes Adrenalyn de LaLiga desde 2009/2010. Todo lo matchworn, desde noviembre de 2025.</p>
-  <div class="in-nums"><div><b>${C.length}</b><span>piezas matchworn</span></div><div><b>${n('bufandas')}</b><span>bufandas</span></div><div><b>${n('compradas')}</b><span>de tienda</span></div><div><b>17</b><span>álbumes de cromos</span></div></div>
+  <div class="in-nums"><div><b>${C.length}</b><span>piezas matchworn</span></div><div><b>${n('bufandas')}</b><span>bufandas</span></div></div>
   <div class="in-kinds">${[['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['cromos','Cromos']].map(([k,l]) => `<button type="button" data-t="${k}">${l}</button>`).join('')}</div>
   <button type="button" class="mk-send in-all" data-t="coleccion">Ver toda la colección →</button></div></div>`;
   const ct = $('#contacto'); ct.innerHTML = ''; ct.hidden = true; const h = null;
