@@ -899,7 +899,7 @@ function renderEquipo(){
   <div class="eq-grid">${EQUIPO.map(e => `<div class="eq-card${e.foto ? ' eq-has-foto' : ''}">${e.foto ? `<img class="eq-foto" src="${esc(e.foto)}" alt="${esc(e.nombre)}" loading="lazy">` : `<div class="eq-ico" aria-hidden="true">${esc(e.icono||'')}</div>`}<div class="eq-txt"><div class="eq-tipo">${esc(e.tipo||'')}</div><h3>${esc(e.nombre)}</h3>${e.uso ? `<p>${esc(e.uso)}</p>` : ''}${/^https:\\/\\//.test(e.link||'') ? `<a class="btn eq-link" href="${esc(e.link)}" target="_blank" rel="noopener sponsored">Ver en tienda</a>` : ''}</div></div>`).join('')}</div>`;
 }"""
 
-KINDS_JS = """  const KINDS = [['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['cromos','Cromos'],['mapa','Mapa'],['reto','Reto 26/27']];
+KINDS_JS = """  const KINDS = [['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['cromos','Cromos']];
   const inCol = KINDS.some(x => x[0]===S.tab);
   $('#tabs').innerHTML = (S.tab === 'inicio' ? [['#marcas','__COLAB_TAB__'],['#tienda','Tienda'],['#col-teaser','Colección'],['#mk-contacto','Contacto']] : [['inicio','← Inicio'],['coleccion','Colección']]).map(([k,l]) => `<button role="tab" data-t="${k}" aria-selected="${k==='coleccion' && inCol}">${l}</button>`).join('');
   $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => { const t = b.dataset.t; if (t[0] !== '#') { setTab(t); return window.scrollTo(0, 0); } const e = $(t); if (e) window.scrollTo(0, Math.max(0, e.getBoundingClientRect().top + scrollY - 60)); });
@@ -1094,7 +1094,7 @@ INICIO_JS = """function renderInicio(){
   $('#col-teaser').innerHTML = `<h3 class="mk-t in-sec"><small>Colección</small>Mi colección matchworn</h3>
   <div class="in-col"><div class="in-col-img"><img src="assets/inicio/coleccion.jpg" alt="Camiseta de la colección de FitnessDPR" loading="lazy"></div><div class="in-col-tx"><p>Camisetas, botas y guantes usados en partido por los propios jugadores, y bufandas de muchos equipos. Todo desde noviembre de 2025.</p>
   <div class="in-nums"><div><b>${C.length}</b><span>piezas matchworn</span></div><div><b>${n('bufandas')}</b><span>bufandas</span></div><div><b>${n('compradas')}</b><span>de tienda</span></div></div>
-  <div class="in-kinds">${[['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['cromos','Cromos'],['mapa','Mapa'],['reto','Reto 26/27']].map(([k,l]) => `<button type="button" data-t="${k}">${l}</button>`).join('')}</div>
+  <div class="in-kinds">${[['coleccion','Matchworn'],['bufandas','Bufandas'],['compradas','De tienda'],['cromos','Cromos']].map(([k,l]) => `<button type="button" data-t="${k}">${l}</button>`).join('')}</div>
   <button type="button" class="mk-send in-all" data-t="coleccion">Ver toda la colección →</button></div></div>`;
   const ct = $('#contacto'); ct.innerHTML = ''; ct.hidden = true; const h = null;
   if (h) { const out = []; for (let e = h; e && e.id !== 'mk-form'; e = e.nextElementSibling) out.push(e); out.forEach(e => ct.appendChild(e)); }
