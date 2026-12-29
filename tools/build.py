@@ -834,9 +834,19 @@ TIENDA_JS = """function renderTienda(){
     {id:'taza', badge:'Nuevo', t:'Taza FitnessDPR', short:'Negra con el logo FitnessDPR', price:'20 € · envío aparte', btn:'Pedir taza', contain:true,
      fotos:['assets/cuadros/taza-izq.jpg','assets/cuadros/taza-der.jpg'],
      d:'Taza negra con el logo de FitnessDPR y @fitnessdpr. Para el café de antes del partido o para regalar a un futbolero.',
-     specs:[['Color','Negra'],['Diseño','Logo FitnessDPR a los dos lados, con @fitnessdpr'],['Cantidad','Desde 1 unidad'],['Precio','20 € por taza'],['Envío','Aparte, según dónde se envíe']]}];
+     specs:[['Color','Negra'],['Diseño','Logo FitnessDPR a los dos lados, con @fitnessdpr'],['Cantidad','Desde 1 unidad'],['Precio','20 € por taza'],['Envío','Aparte, según dónde se envíe']]},
+    {id:'marcos', badge:'Stock limitado', t:'Marcos para cuadros', short:'Para camisetas, fotos y pósters', price:'Desde 10 € · envío aparte', btn:'Pedir marco',
+     fotos:['assets/cuadros/marcos.jpg'], fk:'Marcos', ft:'Pide tu marco', fi:'Dime qué marco y cuántos quieres y te contesto yo con el envío.',
+     opts:['RODALM 40x50 · nuevo (con plástico) · 12 €','RODALM 40x50 · segunda mano, como nuevo · 10 €','RODALM 61x91 · segunda mano, como nuevo · 22 €','Chidu 50x70 · segunda mano, como nuevo · 15 €'],
+     d:'Marcos negros, ideales para enmarcar camisetas, fotos o pósters. Los vendo por falta de espacio. Si quieres varios, te hago oferta.',
+     specs:[['RODALM 40x50','Nuevo, con plástico · 12 € · quedan 8'],['RODALM 40x50','Segunda mano, como nuevo · 10 € · quedan 10'],['RODALM 61x91','Segunda mano, como nuevo · 22 € · quedan 6'],['Chidu 50x70','Segunda mano, como nuevo · 15 € · quedan 5'],['Varios','Si quieres varios, te hago oferta'],['Envío','Aparte, según dónde se envíe']]},
+    {id:'cromos', badge:'Lotes y sueltos', t:'Cromos de fútbol', short:'Adrenalyn de muchas temporadas', price:'Pregúntame el precio', btn:'Pedir cromos',
+     fotos:['assets/cuadros/cromos-caja.jpg'], fk:'Cromos', ft:'Pide tus cromos', fi:'Dime qué temporada y qué cromos buscas, o si quieres un lote, y te contesto yo con el precio.',
+     opts:['Lote de cromos','Cromos sueltos'],
+     d:'Vendo cromos de todas las temporadas, desde 2011/2012 hasta 2025/2026, en lotes o sueltos. Dime cuáles buscas y te digo si los tengo.',
+     specs:[['Temporadas','De 2011/2012 a 2025/2026'],['Formato','Lotes o cromos sueltos'],['Precio','Según el lote o los cromos: pregúntame'],['Envío','Aparte, según dónde se envíe']]}];
   const card = P => `<button type="button" class="tn-prod" data-p="${P.id}"${P.id === 'cuadro' ? ' id="tn-open"' : ''}><span class="tn-prod-img"><img src="${P.fotos[0]}" alt="${esc(P.t)}" loading="lazy"${P.contain ? ' class="tn-contain"' : ''}><span class="tn-badge">${P.badge}</span></span><span class="tn-prod-tx"><b>${P.t}</b><small>${P.short}</small><span class="tn-price">${P.price}</span><span class="tn-see">Ver producto →</span></span></button>`;
-  $('#tienda').innerHTML = `<div class="mk-hero"><div class="k">Cuadros y merch</div><h2>Tienda <span>FitnessDPR</span></h2><p>Cuadros personalizados y merch de FitnessDPR. Elige tu producto y pídelo en un minuto.</p></div>
+  $('#tienda').innerHTML = `<div class="mk-hero"><div class="k">Cuadros, merch y cromos</div><h2>Tienda <span>FitnessDPR</span></h2><p>Cuadros personalizados, merch, marcos y cromos. Elige tu producto y pídelo en un minuto.</p></div>
   <h3 class="mk-t"><small>Productos</small>Elige el tuyo</h3>
   <div class="tn-shop">${PRODS.map(card).join('')}</div>
   <div class="tn-pd" id="tn-pd" hidden></div>
@@ -847,7 +857,7 @@ TIENDA_JS = """function renderTienda(){
   ${L.length ? `<div class="tn-grid"><div class="tn-gal">${L.slice(0, shown).map((c,i) => `<figure data-i="${i}"><img src="${esc(c.foto)}" alt="${esc(c.titulo || 'Cuadro de FitnessDPR')}" loading="lazy">${c.titulo ? `<figcaption>${esc(c.titulo)}</figcaption>` : ''}</figure>`).join('')}</div>${L.length > shown ? `<button type="button" class="tn-more">Ver más ${sub === 'jugador' ? 'fotos' : 'cuadros'} (${L.length - shown}) ↓</button>` : ''}</div>` : `<div class="tn-soon">💬 Muy pronto, capturas de lo que dicen los jugadores y clientes.</div>`}</div>
   <form class="mk-form" id="tn-form" name="encargo-cuadro" hidden><p hidden><input name="bot-field"></p><button type="button" class="mk-back" id="tn-back">← Volver a la tienda</button><input type="hidden" name="producto" value="Cuadro personalizado"><div class="mk-fk" id="tn-fk">Cuadro personalizado</div><h4 id="tn-ft">Pide tu cuadro personalizado</h4><p class="mk-fi" id="tn-fi">Cuéntame qué cuadro quieres y te contesto yo con las opciones y el precio.</p>
     <div class="mk-f2"><label>Nombre<input name="nombre" required autocomplete="name"></label><label>Email (para contestarte)<input name="email" type="email" required autocomplete="email"></label></div>
-    <div id="tn-taza-f" hidden><label>¿Cuántas tazas?<select name="cantidad"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>Más de 5</option></select></label></div>
+    <div id="tn-taza-f" hidden><label id="tn-modelo">¿Cuál quieres?<select name="modelo"></select></label><label><span id="tn-qty">¿Cuántas tazas?</span><select name="cantidad"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>Más de 5</option></select></label></div>
     <div id="tn-cuadro-f"><div class="mk-f2"><label>Tipo de cuadro<select name="tipo"><option>Aún no lo sé</option><option>Con camiseta</option><option>Con foto</option><option>Otro</option></select></label><label>Tamaño<select name="tamano"><option>Aún no lo sé</option><option>10x15 cm · 15 €</option><option>20x25 cm · 20 €</option><option>20x30 cm · 25 €</option><option>Otra medida</option></select></label></div>
     <label id="tn-medida" style="display:none">¿Qué medida quieres?<input name="medida" placeholder="Ej.: 30x40 cm"></label>
     <label>Equipo, jugador o tema<input name="tema" required placeholder="Ej.: Pedri, FC Barcelona"></label>
@@ -882,15 +892,16 @@ TIENDA_JS = """function renderTienda(){
     if (mode === 'pd' && (id || 'cuadro') === 'cuadro') pd.appendChild($('#tn-works')); else $('#tienda').insertBefore($('#tn-works'), fm);
     if (!keep) window.scrollTo(0, Math.max(0, $('#tienda').getBoundingClientRect().top + scrollY - 70)); };
   renderTienda.view = view;
-  const setProd = p => { const t = p === 'taza'; fm.producto.value = t ? 'Taza FitnessDPR' : 'Cuadro personalizado'; $('#tn-fk').textContent = t ? 'Merch FitnessDPR' : 'Cuadro personalizado'; $('#tn-ft').textContent = t ? 'Pide tu taza FitnessDPR' : 'Pide tu cuadro personalizado';
-    $('#tn-fi').textContent = t ? 'Dime cuántas quieres y te contesto yo con el precio y el envío.' : 'Cuéntame qué cuadro quieres y te contesto yo con las opciones y el precio.';
+  const setProd = p => { const P = PRODS.find(x => x.id === p) || PRODS[0], t = P.id !== 'cuadro'; fm.producto.value = P.t; $('#tn-fk').textContent = P.fk || (t ? 'Merch FitnessDPR' : 'Cuadro personalizado'); $('#tn-ft').textContent = P.ft || (t ? 'Pide tu taza FitnessDPR' : 'Pide tu cuadro personalizado');
+    $('#tn-fi').textContent = P.fi || (t ? 'Dime cuántas quieres y te contesto yo con el precio y el envío.' : 'Cuéntame qué cuadro quieres y te contesto yo con las opciones y el precio.');
+    $('#tn-modelo').hidden = !P.opts; fm.modelo.innerHTML = (P.opts || []).map(o => `<option>${esc(o)}</option>`).join(''); $('#tn-qty').textContent = P.id === 'taza' ? '¿Cuántas tazas?' : P.id === 'cromos' ? '¿Cuántos lotes o cromos?' : '¿Cuántos?';
     $('#tn-taza-f').hidden = !t; $('#tn-cuadro-f').hidden = t; fm.tema.required = !t; fm.msg.required = !t; fm.msg.placeholder = t ? 'Opcional: para quién es, dirección de envío aproximada…' : 'Colores, texto, para quién es, fecha…'; if (t) fm.medida.required = false; };
   $('#tienda').querySelectorAll('.tn-prod').forEach(b => b.onclick = () => { history.pushState({tn:'pd', p:b.dataset.p}, ''); view('pd', b.dataset.p); });
   $('#tn-back').onclick = () => history.state && history.state.tn ? history.back() : view('none');
   window.onpopstate = () => { const st = history.state; if (st && st.tn) view(st.tn, st.p); else if (document.body.classList.contains('mk-page')) view('none'); };
   document.body.classList.remove('mk-page');
   fm.onsubmit = e => { e.preventDefault(); const v = Object.fromEntries(new FormData(fm));
-    if (v.producto === 'Taza FitnessDPR') { ['tipo','tamano','medida','tema','fotos'].forEach(k => delete v[k]); return sendForm(fm, 'pedido-taza', v, 'Pedido de taza FitnessDPR · ' + v.cantidad, [v.msg || '', '', 'Nombre: ' + v.nombre, 'Email: ' + v.email, 'Producto: Taza FitnessDPR', 'Cantidad: ' + v.cantidad]); }
+    if (v.producto !== 'Cuadro personalizado') { ['tipo','tamano','medida','tema','fotos'].forEach(k => delete v[k]); if (!v.modelo) delete v.modelo; const P = PRODS.find(x => x.t === v.producto) || {id:'taza'}; return sendForm(fm, 'pedido-' + P.id, v, (P.id === 'taza' ? 'Pedido de taza FitnessDPR · ' : 'Pedido ' + v.producto + (v.modelo ? ' · ' + v.modelo : '') + ' · ') + v.cantidad, [v.msg || '', '', 'Nombre: ' + v.nombre, 'Email: ' + v.email, 'Producto: ' + v.producto, ...(v.modelo ? ['Cuál: ' + v.modelo] : []), 'Cantidad: ' + v.cantidad]); }
     delete v.cantidad;
     if (v.tamano === 'Otra medida') v.tamano = 'Otra medida: ' + (v.medida || 'sin indicar'); delete v.medida; delete v.fotos;
     const files = [...$('#tn-fotos').files].slice(0, 3); const h = location.hostname;
